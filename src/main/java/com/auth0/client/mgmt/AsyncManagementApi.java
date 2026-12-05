@@ -8,7 +8,7 @@ import com.auth0.client.mgmt.attackprotection.AsyncAttackProtectionClient;
 import com.auth0.client.mgmt.core.ClientOptions;
 import com.auth0.client.mgmt.core.Suppliers;
 import com.auth0.client.mgmt.emails.AsyncEmailsClient;
-import com.auth0.client.mgmt.guardian.AsyncGuardianClient;
+import com.auth0.client.mgmt.experimentation.AsyncExperimentationClient;
 import com.auth0.client.mgmt.keys.AsyncKeysClient;
 import com.auth0.client.mgmt.riskassessments.AsyncRiskAssessmentsClient;
 import com.auth0.client.mgmt.tenants.AsyncTenantsClient;
@@ -25,6 +25,8 @@ public class AsyncManagementApi {
     protected final Supplier<AsyncBrandingClient> brandingClient;
 
     protected final Supplier<AsyncClientGrantsClient> clientGrantsClient;
+
+    protected final Supplier<AsyncClientProfilesClient> clientProfilesClient;
 
     protected final Supplier<AsyncClientsClient> clientsClient;
 
@@ -50,6 +52,8 @@ public class AsyncManagementApi {
 
     protected final Supplier<AsyncGroupsClient> groupsClient;
 
+    protected final Supplier<AsyncGuardianClient> guardianClient;
+
     protected final Supplier<AsyncHooksClient> hooksClient;
 
     protected final Supplier<AsyncJobsClient> jobsClient;
@@ -61,6 +65,8 @@ public class AsyncManagementApi {
     protected final Supplier<AsyncNetworkAclsClient> networkAclsClient;
 
     protected final Supplier<AsyncOrganizationsClient> organizationsClient;
+
+    protected final Supplier<AsyncPortalsClient> portalsClient;
 
     protected final Supplier<AsyncPromptsClient> promptsClient;
 
@@ -100,7 +106,7 @@ public class AsyncManagementApi {
 
     protected final Supplier<AsyncEmailsClient> emailsClient;
 
-    protected final Supplier<AsyncGuardianClient> guardianClient;
+    protected final Supplier<AsyncExperimentationClient> experimentationClient;
 
     protected final Supplier<AsyncKeysClient> keysClient;
 
@@ -116,6 +122,7 @@ public class AsyncManagementApi {
         this.agentsClient = Suppliers.memoize(() -> new AsyncAgentsClient(clientOptions));
         this.brandingClient = Suppliers.memoize(() -> new AsyncBrandingClient(clientOptions));
         this.clientGrantsClient = Suppliers.memoize(() -> new AsyncClientGrantsClient(clientOptions));
+        this.clientProfilesClient = Suppliers.memoize(() -> new AsyncClientProfilesClient(clientOptions));
         this.clientsClient = Suppliers.memoize(() -> new AsyncClientsClient(clientOptions));
         this.connectionProfilesClient = Suppliers.memoize(() -> new AsyncConnectionProfilesClient(clientOptions));
         this.connectionsClient = Suppliers.memoize(() -> new AsyncConnectionsClient(clientOptions));
@@ -128,12 +135,14 @@ public class AsyncManagementApi {
         this.formsClient = Suppliers.memoize(() -> new AsyncFormsClient(clientOptions));
         this.userGrantsClient = Suppliers.memoize(() -> new AsyncUserGrantsClient(clientOptions));
         this.groupsClient = Suppliers.memoize(() -> new AsyncGroupsClient(clientOptions));
+        this.guardianClient = Suppliers.memoize(() -> new AsyncGuardianClient(clientOptions));
         this.hooksClient = Suppliers.memoize(() -> new AsyncHooksClient(clientOptions));
         this.jobsClient = Suppliers.memoize(() -> new AsyncJobsClient(clientOptions));
         this.logStreamsClient = Suppliers.memoize(() -> new AsyncLogStreamsClient(clientOptions));
         this.logsClient = Suppliers.memoize(() -> new AsyncLogsClient(clientOptions));
         this.networkAclsClient = Suppliers.memoize(() -> new AsyncNetworkAclsClient(clientOptions));
         this.organizationsClient = Suppliers.memoize(() -> new AsyncOrganizationsClient(clientOptions));
+        this.portalsClient = Suppliers.memoize(() -> new AsyncPortalsClient(clientOptions));
         this.promptsClient = Suppliers.memoize(() -> new AsyncPromptsClient(clientOptions));
         this.rateLimitPoliciesClient = Suppliers.memoize(() -> new AsyncRateLimitPoliciesClient(clientOptions));
         this.refreshTokensClient = Suppliers.memoize(() -> new AsyncRefreshTokensClient(clientOptions));
@@ -153,7 +162,7 @@ public class AsyncManagementApi {
         this.anomalyClient = Suppliers.memoize(() -> new AsyncAnomalyClient(clientOptions));
         this.attackProtectionClient = Suppliers.memoize(() -> new AsyncAttackProtectionClient(clientOptions));
         this.emailsClient = Suppliers.memoize(() -> new AsyncEmailsClient(clientOptions));
-        this.guardianClient = Suppliers.memoize(() -> new AsyncGuardianClient(clientOptions));
+        this.experimentationClient = Suppliers.memoize(() -> new AsyncExperimentationClient(clientOptions));
         this.keysClient = Suppliers.memoize(() -> new AsyncKeysClient(clientOptions));
         this.riskAssessmentsClient = Suppliers.memoize(() -> new AsyncRiskAssessmentsClient(clientOptions));
         this.tenantsClient = Suppliers.memoize(() -> new AsyncTenantsClient(clientOptions));
@@ -174,6 +183,10 @@ public class AsyncManagementApi {
 
     public AsyncClientGrantsClient clientGrants() {
         return this.clientGrantsClient.get();
+    }
+
+    public AsyncClientProfilesClient clientProfiles() {
+        return this.clientProfilesClient.get();
     }
 
     public AsyncClientsClient clients() {
@@ -224,6 +237,10 @@ public class AsyncManagementApi {
         return this.groupsClient.get();
     }
 
+    public AsyncGuardianClient guardian() {
+        return this.guardianClient.get();
+    }
+
     public AsyncHooksClient hooks() {
         return this.hooksClient.get();
     }
@@ -246,6 +263,10 @@ public class AsyncManagementApi {
 
     public AsyncOrganizationsClient organizations() {
         return this.organizationsClient.get();
+    }
+
+    public AsyncPortalsClient portals() {
+        return this.portalsClient.get();
     }
 
     public AsyncPromptsClient prompts() {
@@ -324,8 +345,8 @@ public class AsyncManagementApi {
         return this.emailsClient.get();
     }
 
-    public AsyncGuardianClient guardian() {
-        return this.guardianClient.get();
+    public AsyncExperimentationClient experimentation() {
+        return this.experimentationClient.get();
     }
 
     public AsyncKeysClient keys() {

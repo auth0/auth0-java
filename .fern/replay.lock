@@ -36,5 +36,47 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-java-sdk: 4.11.1
-current_generation: 91cdb7769f3d5d9facbd490ac199b4e030630b00
+  - commit_sha: 6981a2ead10a6b0f4d15c2b21942acdb6de4a930
+    tree_hash: 9051bc49b73ae30d9d0d3bcd3655848a16e60442
+    timestamp: 2026-09-02T09:23:31.722Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: b97372b9f40b0341aa2ac580fa64488e2ad2aff2
+    tree_hash: 9904aaf894abb20b613cbd03d6e2fea95e28de1f
+    timestamp: 2026-09-11T02:55:27.155Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: 52b481b4c8ac54e43f7ad6639899321570ea73b3
+    tree_hash: abd8d0c430153dc3513b9c5fcb33ff1af8b5c573
+    timestamp: 2026-09-15T11:43:42.039Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: 72c6c335cb93c52314a459f895a03fa2a0730e87
+    tree_hash: e485efdbc833d45f6f6c69c79cbff62e8a99bfa4
+    timestamp: 2026-09-29T05:57:51.188Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: aea2edeb38693d237fd526174237509079d38899
+    tree_hash: 6f9dcd3a746086fe8195691a55f3e6a9bc3a8fd8
+    timestamp: 2026-10-27T05:56:52.912Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: eb0e87eec2d01cbd9dba8048da5a2d95d09c5806
+    tree_hash: 87289d68b4802c8950169e6defe403f52779352c
+    timestamp: 2026-11-04T04:00:02.404Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+  - commit_sha: c771d9f172f57e90591b182dd2c6153912570c46
+    tree_hash: b10804652a1ba45705da95fe802972b8186c967f
+    timestamp: 2026-11-20T04:41:07.109Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.11.1
+current_generation: c771d9f172f57e90591b182dd2c6153912570c46
 patches: []

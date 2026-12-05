@@ -84,6 +84,10 @@ public final class UpdateClientRequestContent {
 
     private final OptionalNullable<UpdateIdentityAssertionAuthorizationGrant> identityAssertionAuthorizationGrant;
 
+    private final OptionalNullable<UpdateAnonymousSessions> anonymousSessions;
+
+    private final Optional<ClientAnonymousSessionTransferNetworkBindingEnum> enforceAnonSessionTransferNetworkBinding;
+
     private final Optional<String> formTemplate;
 
     private final Optional<ClientAddons> addons;
@@ -128,13 +132,21 @@ public final class UpdateClientRequestContent {
 
     private final OptionalNullable<ExpressConfigurationOrNull> expressConfiguration;
 
+    private final Optional<B2BIntegrationConfiguration> b2BIntegrationConfiguration;
+
     private final OptionalNullable<ClientMyOrganizationPatchConfiguration> myOrganizationConfiguration;
+
+    private final OptionalNullable<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking;
 
     private final OptionalNullable<List<AsyncApprovalNotificationsChannelsEnum>> asyncApprovalNotificationChannels;
 
     private final Optional<ClientThirdPartySecurityModeEnum> thirdPartySecurityMode;
 
     private final Optional<ClientRedirectionPolicyEnum> redirectionPolicy;
+
+    private final OptionalNullable<String> agentId;
+
+    private final OptionalNullable<ClientOidcSupportPatch> oidcSupport;
 
     private final Map<String, Object> additionalProperties;
 
@@ -169,6 +181,8 @@ public final class UpdateClientRequestContent {
             Optional<String> customLoginPagePreview,
             OptionalNullable<UpdateTokenQuota> tokenQuota,
             OptionalNullable<UpdateIdentityAssertionAuthorizationGrant> identityAssertionAuthorizationGrant,
+            OptionalNullable<UpdateAnonymousSessions> anonymousSessions,
+            Optional<ClientAnonymousSessionTransferNetworkBindingEnum> enforceAnonSessionTransferNetworkBinding,
             Optional<String> formTemplate,
             Optional<ClientAddons> addons,
             Optional<Map<String, Object>> clientMetadata,
@@ -191,10 +205,14 @@ public final class UpdateClientRequestContent {
             OptionalNullable<ClientTokenExchangeConfigurationOrNull> tokenExchange,
             OptionalNullable<Integer> parRequestExpiry,
             OptionalNullable<ExpressConfigurationOrNull> expressConfiguration,
+            Optional<B2BIntegrationConfiguration> b2BIntegrationConfiguration,
             OptionalNullable<ClientMyOrganizationPatchConfiguration> myOrganizationConfiguration,
+            OptionalNullable<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking,
             OptionalNullable<List<AsyncApprovalNotificationsChannelsEnum>> asyncApprovalNotificationChannels,
             Optional<ClientThirdPartySecurityModeEnum> thirdPartySecurityMode,
             Optional<ClientRedirectionPolicyEnum> redirectionPolicy,
+            OptionalNullable<String> agentId,
+            OptionalNullable<ClientOidcSupportPatch> oidcSupport,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.description = description;
@@ -226,6 +244,8 @@ public final class UpdateClientRequestContent {
         this.customLoginPagePreview = customLoginPagePreview;
         this.tokenQuota = tokenQuota;
         this.identityAssertionAuthorizationGrant = identityAssertionAuthorizationGrant;
+        this.anonymousSessions = anonymousSessions;
+        this.enforceAnonSessionTransferNetworkBinding = enforceAnonSessionTransferNetworkBinding;
         this.formTemplate = formTemplate;
         this.addons = addons;
         this.clientMetadata = clientMetadata;
@@ -248,10 +268,14 @@ public final class UpdateClientRequestContent {
         this.tokenExchange = tokenExchange;
         this.parRequestExpiry = parRequestExpiry;
         this.expressConfiguration = expressConfiguration;
+        this.b2BIntegrationConfiguration = b2BIntegrationConfiguration;
         this.myOrganizationConfiguration = myOrganizationConfiguration;
+        this.googleAccountLinking = googleAccountLinking;
         this.asyncApprovalNotificationChannels = asyncApprovalNotificationChannels;
         this.thirdPartySecurityMode = thirdPartySecurityMode;
         this.redirectionPolicy = redirectionPolicy;
+        this.agentId = agentId;
+        this.oidcSupport = oidcSupport;
         this.additionalProperties = additionalProperties;
     }
 
@@ -498,6 +522,20 @@ public final class UpdateClientRequestContent {
         return identityAssertionAuthorizationGrant;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("anonymous_sessions")
+    public OptionalNullable<UpdateAnonymousSessions> getAnonymousSessions() {
+        if (anonymousSessions == null) {
+            return OptionalNullable.absent();
+        }
+        return anonymousSessions;
+    }
+
+    @JsonProperty("enforce_anon_session_transfer_network_binding")
+    public Optional<ClientAnonymousSessionTransferNetworkBindingEnum> getEnforceAnonSessionTransferNetworkBinding() {
+        return enforceAnonSessionTransferNetworkBinding;
+    }
+
     /**
      * @return Form template for WS-Federation protocol
      */
@@ -686,6 +724,11 @@ public final class UpdateClientRequestContent {
         return expressConfiguration;
     }
 
+    @JsonProperty("b2b_integration_configuration")
+    public Optional<B2BIntegrationConfiguration> getB2BIntegrationConfiguration() {
+        return b2BIntegrationConfiguration;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("my_organization_configuration")
     public OptionalNullable<ClientMyOrganizationPatchConfiguration> getMyOrganizationConfiguration() {
@@ -693,6 +736,15 @@ public final class UpdateClientRequestContent {
             return OptionalNullable.absent();
         }
         return myOrganizationConfiguration;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("google_account_linking")
+    public OptionalNullable<GoogleAccountLinkingConfigurationOrNull> getGoogleAccountLinking() {
+        if (googleAccountLinking == null) {
+            return OptionalNullable.absent();
+        }
+        return googleAccountLinking;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -712,6 +764,27 @@ public final class UpdateClientRequestContent {
     @JsonProperty("redirection_policy")
     public Optional<ClientRedirectionPolicyEnum> getRedirectionPolicy() {
         return redirectionPolicy;
+    }
+
+    /**
+     * @return ID of the agent to associate with this client, or null to remove the association.
+     */
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("agent_id")
+    public OptionalNullable<String> getAgentId() {
+        if (agentId == null) {
+            return OptionalNullable.absent();
+        }
+        return agentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("oidc_support")
+    public OptionalNullable<ClientOidcSupportPatch> getOidcSupport() {
+        if (oidcSupport == null) {
+            return OptionalNullable.absent();
+        }
+        return oidcSupport;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -748,6 +821,12 @@ public final class UpdateClientRequestContent {
     @JsonProperty("identity_assertion_authorization_grant")
     private OptionalNullable<UpdateIdentityAssertionAuthorizationGrant> _getIdentityAssertionAuthorizationGrant() {
         return identityAssertionAuthorizationGrant;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("anonymous_sessions")
+    private OptionalNullable<UpdateAnonymousSessions> _getAnonymousSessions() {
+        return anonymousSessions;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -835,9 +914,27 @@ public final class UpdateClientRequestContent {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("google_account_linking")
+    private OptionalNullable<GoogleAccountLinkingConfigurationOrNull> _getGoogleAccountLinking() {
+        return googleAccountLinking;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("async_approval_notification_channels")
     private OptionalNullable<List<AsyncApprovalNotificationsChannelsEnum>> _getAsyncApprovalNotificationChannels() {
         return asyncApprovalNotificationChannels;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("agent_id")
+    private OptionalNullable<String> _getAgentId() {
+        return agentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("oidc_support")
+    private OptionalNullable<ClientOidcSupportPatch> _getOidcSupport() {
+        return oidcSupport;
     }
 
     @java.lang.Override
@@ -882,6 +979,8 @@ public final class UpdateClientRequestContent {
                 && customLoginPagePreview.equals(other.customLoginPagePreview)
                 && tokenQuota.equals(other.tokenQuota)
                 && identityAssertionAuthorizationGrant.equals(other.identityAssertionAuthorizationGrant)
+                && anonymousSessions.equals(other.anonymousSessions)
+                && enforceAnonSessionTransferNetworkBinding.equals(other.enforceAnonSessionTransferNetworkBinding)
                 && formTemplate.equals(other.formTemplate)
                 && addons.equals(other.addons)
                 && clientMetadata.equals(other.clientMetadata)
@@ -905,10 +1004,14 @@ public final class UpdateClientRequestContent {
                 && tokenExchange.equals(other.tokenExchange)
                 && parRequestExpiry.equals(other.parRequestExpiry)
                 && expressConfiguration.equals(other.expressConfiguration)
+                && b2BIntegrationConfiguration.equals(other.b2BIntegrationConfiguration)
                 && myOrganizationConfiguration.equals(other.myOrganizationConfiguration)
+                && googleAccountLinking.equals(other.googleAccountLinking)
                 && asyncApprovalNotificationChannels.equals(other.asyncApprovalNotificationChannels)
                 && thirdPartySecurityMode.equals(other.thirdPartySecurityMode)
-                && redirectionPolicy.equals(other.redirectionPolicy);
+                && redirectionPolicy.equals(other.redirectionPolicy)
+                && agentId.equals(other.agentId)
+                && oidcSupport.equals(other.oidcSupport);
     }
 
     @java.lang.Override
@@ -944,6 +1047,8 @@ public final class UpdateClientRequestContent {
                 this.customLoginPagePreview,
                 this.tokenQuota,
                 this.identityAssertionAuthorizationGrant,
+                this.anonymousSessions,
+                this.enforceAnonSessionTransferNetworkBinding,
                 this.formTemplate,
                 this.addons,
                 this.clientMetadata,
@@ -966,10 +1071,14 @@ public final class UpdateClientRequestContent {
                 this.tokenExchange,
                 this.parRequestExpiry,
                 this.expressConfiguration,
+                this.b2BIntegrationConfiguration,
                 this.myOrganizationConfiguration,
+                this.googleAccountLinking,
                 this.asyncApprovalNotificationChannels,
                 this.thirdPartySecurityMode,
-                this.redirectionPolicy);
+                this.redirectionPolicy,
+                this.agentId,
+                this.oidcSupport);
     }
 
     @java.lang.Override
@@ -1045,6 +1154,11 @@ public final class UpdateClientRequestContent {
         private OptionalNullable<UpdateIdentityAssertionAuthorizationGrant> identityAssertionAuthorizationGrant =
                 OptionalNullable.absent();
 
+        private OptionalNullable<UpdateAnonymousSessions> anonymousSessions = OptionalNullable.absent();
+
+        private Optional<ClientAnonymousSessionTransferNetworkBindingEnum> enforceAnonSessionTransferNetworkBinding =
+                Optional.empty();
+
         private Optional<String> formTemplate = Optional.empty();
 
         private Optional<ClientAddons> addons = Optional.empty();
@@ -1092,7 +1206,12 @@ public final class UpdateClientRequestContent {
 
         private OptionalNullable<ExpressConfigurationOrNull> expressConfiguration = OptionalNullable.absent();
 
+        private Optional<B2BIntegrationConfiguration> b2BIntegrationConfiguration = Optional.empty();
+
         private OptionalNullable<ClientMyOrganizationPatchConfiguration> myOrganizationConfiguration =
+                OptionalNullable.absent();
+
+        private OptionalNullable<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking =
                 OptionalNullable.absent();
 
         private OptionalNullable<List<AsyncApprovalNotificationsChannelsEnum>> asyncApprovalNotificationChannels =
@@ -1101,6 +1220,10 @@ public final class UpdateClientRequestContent {
         private Optional<ClientThirdPartySecurityModeEnum> thirdPartySecurityMode = Optional.empty();
 
         private Optional<ClientRedirectionPolicyEnum> redirectionPolicy = Optional.empty();
+
+        private OptionalNullable<String> agentId = OptionalNullable.absent();
+
+        private OptionalNullable<ClientOidcSupportPatch> oidcSupport = OptionalNullable.absent();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -1138,6 +1261,8 @@ public final class UpdateClientRequestContent {
             customLoginPagePreview(other.getCustomLoginPagePreview());
             tokenQuota(other.getTokenQuota());
             identityAssertionAuthorizationGrant(other.getIdentityAssertionAuthorizationGrant());
+            anonymousSessions(other.getAnonymousSessions());
+            enforceAnonSessionTransferNetworkBinding(other.getEnforceAnonSessionTransferNetworkBinding());
             formTemplate(other.getFormTemplate());
             addons(other.getAddons());
             clientMetadata(other.getClientMetadata());
@@ -1160,10 +1285,14 @@ public final class UpdateClientRequestContent {
             tokenExchange(other.getTokenExchange());
             parRequestExpiry(other.getParRequestExpiry());
             expressConfiguration(other.getExpressConfiguration());
+            b2BIntegrationConfiguration(other.getB2BIntegrationConfiguration());
             myOrganizationConfiguration(other.getMyOrganizationConfiguration());
+            googleAccountLinking(other.getGoogleAccountLinking());
             asyncApprovalNotificationChannels(other.getAsyncApprovalNotificationChannels());
             thirdPartySecurityMode(other.getThirdPartySecurityMode());
             redirectionPolicy(other.getRedirectionPolicy());
+            agentId(other.getAgentId());
+            oidcSupport(other.getOidcSupport());
             return this;
         }
 
@@ -1696,6 +1825,52 @@ public final class UpdateClientRequestContent {
                 this.identityAssertionAuthorizationGrant =
                         OptionalNullable.of(identityAssertionAuthorizationGrant.get());
             }
+            return this;
+        }
+
+        @JsonSetter(value = "anonymous_sessions", nulls = Nulls.SKIP)
+        public Builder anonymousSessions(@Nullable OptionalNullable<UpdateAnonymousSessions> anonymousSessions) {
+            this.anonymousSessions = anonymousSessions;
+            return this;
+        }
+
+        public Builder anonymousSessions(UpdateAnonymousSessions anonymousSessions) {
+            this.anonymousSessions = OptionalNullable.of(anonymousSessions);
+            return this;
+        }
+
+        public Builder anonymousSessions(Optional<UpdateAnonymousSessions> anonymousSessions) {
+            if (anonymousSessions.isPresent()) {
+                this.anonymousSessions = OptionalNullable.of(anonymousSessions.get());
+            } else {
+                this.anonymousSessions = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder anonymousSessions(
+                com.auth0.client.mgmt.core.Nullable<UpdateAnonymousSessions> anonymousSessions) {
+            if (anonymousSessions.isNull()) {
+                this.anonymousSessions = OptionalNullable.ofNull();
+            } else if (anonymousSessions.isEmpty()) {
+                this.anonymousSessions = OptionalNullable.absent();
+            } else {
+                this.anonymousSessions = OptionalNullable.of(anonymousSessions.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "enforce_anon_session_transfer_network_binding", nulls = Nulls.SKIP)
+        public Builder enforceAnonSessionTransferNetworkBinding(
+                Optional<ClientAnonymousSessionTransferNetworkBindingEnum> enforceAnonSessionTransferNetworkBinding) {
+            this.enforceAnonSessionTransferNetworkBinding = enforceAnonSessionTransferNetworkBinding;
+            return this;
+        }
+
+        public Builder enforceAnonSessionTransferNetworkBinding(
+                ClientAnonymousSessionTransferNetworkBindingEnum enforceAnonSessionTransferNetworkBinding) {
+            this.enforceAnonSessionTransferNetworkBinding =
+                    Optional.ofNullable(enforceAnonSessionTransferNetworkBinding);
             return this;
         }
 
@@ -2255,6 +2430,17 @@ public final class UpdateClientRequestContent {
             return this;
         }
 
+        @JsonSetter(value = "b2b_integration_configuration", nulls = Nulls.SKIP)
+        public Builder b2BIntegrationConfiguration(Optional<B2BIntegrationConfiguration> b2BIntegrationConfiguration) {
+            this.b2BIntegrationConfiguration = b2BIntegrationConfiguration;
+            return this;
+        }
+
+        public Builder b2BIntegrationConfiguration(B2BIntegrationConfiguration b2BIntegrationConfiguration) {
+            this.b2BIntegrationConfiguration = Optional.ofNullable(b2BIntegrationConfiguration);
+            return this;
+        }
+
         @JsonSetter(value = "my_organization_configuration", nulls = Nulls.SKIP)
         public Builder myOrganizationConfiguration(
                 @Nullable OptionalNullable<ClientMyOrganizationPatchConfiguration> myOrganizationConfiguration) {
@@ -2286,6 +2472,39 @@ public final class UpdateClientRequestContent {
                 this.myOrganizationConfiguration = OptionalNullable.absent();
             } else {
                 this.myOrganizationConfiguration = OptionalNullable.of(myOrganizationConfiguration.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "google_account_linking", nulls = Nulls.SKIP)
+        public Builder googleAccountLinking(
+                @Nullable OptionalNullable<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking) {
+            this.googleAccountLinking = googleAccountLinking;
+            return this;
+        }
+
+        public Builder googleAccountLinking(GoogleAccountLinkingConfigurationOrNull googleAccountLinking) {
+            this.googleAccountLinking = OptionalNullable.of(googleAccountLinking);
+            return this;
+        }
+
+        public Builder googleAccountLinking(Optional<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking) {
+            if (googleAccountLinking.isPresent()) {
+                this.googleAccountLinking = OptionalNullable.of(googleAccountLinking.get());
+            } else {
+                this.googleAccountLinking = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder googleAccountLinking(
+                com.auth0.client.mgmt.core.Nullable<GoogleAccountLinkingConfigurationOrNull> googleAccountLinking) {
+            if (googleAccountLinking.isNull()) {
+                this.googleAccountLinking = OptionalNullable.ofNull();
+            } else if (googleAccountLinking.isEmpty()) {
+                this.googleAccountLinking = OptionalNullable.absent();
+            } else {
+                this.googleAccountLinking = OptionalNullable.of(googleAccountLinking.get());
             }
             return this;
         }
@@ -2350,6 +2569,71 @@ public final class UpdateClientRequestContent {
             return this;
         }
 
+        /**
+         * <p>ID of the agent to associate with this client, or null to remove the association.</p>
+         */
+        @JsonSetter(value = "agent_id", nulls = Nulls.SKIP)
+        public Builder agentId(@Nullable OptionalNullable<String> agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+
+        public Builder agentId(String agentId) {
+            this.agentId = OptionalNullable.of(agentId);
+            return this;
+        }
+
+        public Builder agentId(Optional<String> agentId) {
+            if (agentId.isPresent()) {
+                this.agentId = OptionalNullable.of(agentId.get());
+            } else {
+                this.agentId = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder agentId(com.auth0.client.mgmt.core.Nullable<String> agentId) {
+            if (agentId.isNull()) {
+                this.agentId = OptionalNullable.ofNull();
+            } else if (agentId.isEmpty()) {
+                this.agentId = OptionalNullable.absent();
+            } else {
+                this.agentId = OptionalNullable.of(agentId.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "oidc_support", nulls = Nulls.SKIP)
+        public Builder oidcSupport(@Nullable OptionalNullable<ClientOidcSupportPatch> oidcSupport) {
+            this.oidcSupport = oidcSupport;
+            return this;
+        }
+
+        public Builder oidcSupport(ClientOidcSupportPatch oidcSupport) {
+            this.oidcSupport = OptionalNullable.of(oidcSupport);
+            return this;
+        }
+
+        public Builder oidcSupport(Optional<ClientOidcSupportPatch> oidcSupport) {
+            if (oidcSupport.isPresent()) {
+                this.oidcSupport = OptionalNullable.of(oidcSupport.get());
+            } else {
+                this.oidcSupport = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder oidcSupport(com.auth0.client.mgmt.core.Nullable<ClientOidcSupportPatch> oidcSupport) {
+            if (oidcSupport.isNull()) {
+                this.oidcSupport = OptionalNullable.ofNull();
+            } else if (oidcSupport.isEmpty()) {
+                this.oidcSupport = OptionalNullable.absent();
+            } else {
+                this.oidcSupport = OptionalNullable.of(oidcSupport.get());
+            }
+            return this;
+        }
+
         public UpdateClientRequestContent build() {
             return new UpdateClientRequestContent(
                     name,
@@ -2382,6 +2666,8 @@ public final class UpdateClientRequestContent {
                     customLoginPagePreview,
                     tokenQuota,
                     identityAssertionAuthorizationGrant,
+                    anonymousSessions,
+                    enforceAnonSessionTransferNetworkBinding,
                     formTemplate,
                     addons,
                     clientMetadata,
@@ -2404,10 +2690,14 @@ public final class UpdateClientRequestContent {
                     tokenExchange,
                     parRequestExpiry,
                     expressConfiguration,
+                    b2BIntegrationConfiguration,
                     myOrganizationConfiguration,
+                    googleAccountLinking,
                     asyncApprovalNotificationChannels,
                     thirdPartySecurityMode,
                     redirectionPolicy,
+                    agentId,
+                    oidcSupport,
                     additionalProperties);
         }
 

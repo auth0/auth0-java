@@ -8,7 +8,7 @@ import com.auth0.client.mgmt.attackprotection.AttackProtectionClient;
 import com.auth0.client.mgmt.core.ClientOptions;
 import com.auth0.client.mgmt.core.Suppliers;
 import com.auth0.client.mgmt.emails.EmailsClient;
-import com.auth0.client.mgmt.guardian.GuardianClient;
+import com.auth0.client.mgmt.experimentation.ExperimentationClient;
 import com.auth0.client.mgmt.keys.KeysClient;
 import com.auth0.client.mgmt.riskassessments.RiskAssessmentsClient;
 import com.auth0.client.mgmt.tenants.TenantsClient;
@@ -25,6 +25,8 @@ public class ManagementApi {
     protected final Supplier<BrandingClient> brandingClient;
 
     protected final Supplier<ClientGrantsClient> clientGrantsClient;
+
+    protected final Supplier<ClientProfilesClient> clientProfilesClient;
 
     protected final Supplier<ClientsClient> clientsClient;
 
@@ -50,6 +52,8 @@ public class ManagementApi {
 
     protected final Supplier<GroupsClient> groupsClient;
 
+    protected final Supplier<GuardianClient> guardianClient;
+
     protected final Supplier<HooksClient> hooksClient;
 
     protected final Supplier<JobsClient> jobsClient;
@@ -61,6 +65,8 @@ public class ManagementApi {
     protected final Supplier<NetworkAclsClient> networkAclsClient;
 
     protected final Supplier<OrganizationsClient> organizationsClient;
+
+    protected final Supplier<PortalsClient> portalsClient;
 
     protected final Supplier<PromptsClient> promptsClient;
 
@@ -100,7 +106,7 @@ public class ManagementApi {
 
     protected final Supplier<EmailsClient> emailsClient;
 
-    protected final Supplier<GuardianClient> guardianClient;
+    protected final Supplier<ExperimentationClient> experimentationClient;
 
     protected final Supplier<KeysClient> keysClient;
 
@@ -116,6 +122,7 @@ public class ManagementApi {
         this.agentsClient = Suppliers.memoize(() -> new AgentsClient(clientOptions));
         this.brandingClient = Suppliers.memoize(() -> new BrandingClient(clientOptions));
         this.clientGrantsClient = Suppliers.memoize(() -> new ClientGrantsClient(clientOptions));
+        this.clientProfilesClient = Suppliers.memoize(() -> new ClientProfilesClient(clientOptions));
         this.clientsClient = Suppliers.memoize(() -> new ClientsClient(clientOptions));
         this.connectionProfilesClient = Suppliers.memoize(() -> new ConnectionProfilesClient(clientOptions));
         this.connectionsClient = Suppliers.memoize(() -> new ConnectionsClient(clientOptions));
@@ -128,12 +135,14 @@ public class ManagementApi {
         this.formsClient = Suppliers.memoize(() -> new FormsClient(clientOptions));
         this.userGrantsClient = Suppliers.memoize(() -> new UserGrantsClient(clientOptions));
         this.groupsClient = Suppliers.memoize(() -> new GroupsClient(clientOptions));
+        this.guardianClient = Suppliers.memoize(() -> new GuardianClient(clientOptions));
         this.hooksClient = Suppliers.memoize(() -> new HooksClient(clientOptions));
         this.jobsClient = Suppliers.memoize(() -> new JobsClient(clientOptions));
         this.logStreamsClient = Suppliers.memoize(() -> new LogStreamsClient(clientOptions));
         this.logsClient = Suppliers.memoize(() -> new LogsClient(clientOptions));
         this.networkAclsClient = Suppliers.memoize(() -> new NetworkAclsClient(clientOptions));
         this.organizationsClient = Suppliers.memoize(() -> new OrganizationsClient(clientOptions));
+        this.portalsClient = Suppliers.memoize(() -> new PortalsClient(clientOptions));
         this.promptsClient = Suppliers.memoize(() -> new PromptsClient(clientOptions));
         this.rateLimitPoliciesClient = Suppliers.memoize(() -> new RateLimitPoliciesClient(clientOptions));
         this.refreshTokensClient = Suppliers.memoize(() -> new RefreshTokensClient(clientOptions));
@@ -153,7 +162,7 @@ public class ManagementApi {
         this.anomalyClient = Suppliers.memoize(() -> new AnomalyClient(clientOptions));
         this.attackProtectionClient = Suppliers.memoize(() -> new AttackProtectionClient(clientOptions));
         this.emailsClient = Suppliers.memoize(() -> new EmailsClient(clientOptions));
-        this.guardianClient = Suppliers.memoize(() -> new GuardianClient(clientOptions));
+        this.experimentationClient = Suppliers.memoize(() -> new ExperimentationClient(clientOptions));
         this.keysClient = Suppliers.memoize(() -> new KeysClient(clientOptions));
         this.riskAssessmentsClient = Suppliers.memoize(() -> new RiskAssessmentsClient(clientOptions));
         this.tenantsClient = Suppliers.memoize(() -> new TenantsClient(clientOptions));
@@ -174,6 +183,10 @@ public class ManagementApi {
 
     public ClientGrantsClient clientGrants() {
         return this.clientGrantsClient.get();
+    }
+
+    public ClientProfilesClient clientProfiles() {
+        return this.clientProfilesClient.get();
     }
 
     public ClientsClient clients() {
@@ -224,6 +237,10 @@ public class ManagementApi {
         return this.groupsClient.get();
     }
 
+    public GuardianClient guardian() {
+        return this.guardianClient.get();
+    }
+
     public HooksClient hooks() {
         return this.hooksClient.get();
     }
@@ -246,6 +263,10 @@ public class ManagementApi {
 
     public OrganizationsClient organizations() {
         return this.organizationsClient.get();
+    }
+
+    public PortalsClient portals() {
+        return this.portalsClient.get();
     }
 
     public PromptsClient prompts() {
@@ -324,8 +345,8 @@ public class ManagementApi {
         return this.emailsClient.get();
     }
 
-    public GuardianClient guardian() {
-        return this.guardianClient.get();
+    public ExperimentationClient experimentation() {
+        return this.experimentationClient.get();
     }
 
     public KeysClient keys() {

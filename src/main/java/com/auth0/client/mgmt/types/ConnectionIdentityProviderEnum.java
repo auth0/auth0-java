@@ -56,7 +56,13 @@ public final class ConnectionIdentityProviderEnum {
 
     public static final ConnectionIdentityProviderEnum IP = new ConnectionIdentityProviderEnum(Value.IP, "ip");
 
+    public static final ConnectionIdentityProviderEnum ATLASSIAN =
+            new ConnectionIdentityProviderEnum(Value.ATLASSIAN, "atlassian");
+
     public static final ConnectionIdentityProviderEnum ADFS = new ConnectionIdentityProviderEnum(Value.ADFS, "adfs");
+
+    public static final ConnectionIdentityProviderEnum GITLAB =
+            new ConnectionIdentityProviderEnum(Value.GITLAB, "gitlab");
 
     public static final ConnectionIdentityProviderEnum EMAIL = new ConnectionIdentityProviderEnum(Value.EMAIL, "email");
 
@@ -70,6 +76,12 @@ public final class ConnectionIdentityProviderEnum {
     public static final ConnectionIdentityProviderEnum PAYPAL =
             new ConnectionIdentityProviderEnum(Value.PAYPAL, "paypal");
 
+    public static final ConnectionIdentityProviderEnum HUBSPOT_MCP =
+            new ConnectionIdentityProviderEnum(Value.HUBSPOT_MCP, "hubspot-mcp");
+
+    public static final ConnectionIdentityProviderEnum LINEAR_MCP =
+            new ConnectionIdentityProviderEnum(Value.LINEAR_MCP, "linear-mcp");
+
     public static final ConnectionIdentityProviderEnum LINKEDIN =
             new ConnectionIdentityProviderEnum(Value.LINKEDIN, "linkedin");
 
@@ -79,7 +91,13 @@ public final class ConnectionIdentityProviderEnum {
     public static final ConnectionIdentityProviderEnum DWOLLA =
             new ConnectionIdentityProviderEnum(Value.DWOLLA, "dwolla");
 
+    public static final ConnectionIdentityProviderEnum NOTION_MCP =
+            new ConnectionIdentityProviderEnum(Value.NOTION_MCP, "notion-mcp");
+
     public static final ConnectionIdentityProviderEnum SHOP = new ConnectionIdentityProviderEnum(Value.SHOP, "shop");
+
+    public static final ConnectionIdentityProviderEnum CLOUDFLARE_MCP =
+            new ConnectionIdentityProviderEnum(Value.CLOUDFLARE_MCP, "cloudflare-mcp");
 
     public static final ConnectionIdentityProviderEnum AUTH0OIDC =
             new ConnectionIdentityProviderEnum(Value.AUTH0OIDC, "auth0-oidc");
@@ -99,6 +117,8 @@ public final class ConnectionIdentityProviderEnum {
 
     public static final ConnectionIdentityProviderEnum EXACT = new ConnectionIdentityProviderEnum(Value.EXACT, "exact");
 
+    public static final ConnectionIdentityProviderEnum ASANA = new ConnectionIdentityProviderEnum(Value.ASANA, "asana");
+
     public static final ConnectionIdentityProviderEnum FITBIT =
             new ConnectionIdentityProviderEnum(Value.FITBIT, "fitbit");
 
@@ -113,6 +133,11 @@ public final class ConnectionIdentityProviderEnum {
 
     public static final ConnectionIdentityProviderEnum SALESFORCE_SANDBOX =
             new ConnectionIdentityProviderEnum(Value.SALESFORCE_SANDBOX, "salesforce-sandbox");
+
+    public static final ConnectionIdentityProviderEnum SLACK = new ConnectionIdentityProviderEnum(Value.SLACK, "slack");
+
+    public static final ConnectionIdentityProviderEnum SENTRY_MCP =
+            new ConnectionIdentityProviderEnum(Value.SENTRY_MCP, "sentry-mcp");
 
     public static final ConnectionIdentityProviderEnum FACEBOOK =
             new ConnectionIdentityProviderEnum(Value.FACEBOOK, "facebook");
@@ -224,8 +249,12 @@ public final class ConnectionIdentityProviderEnum {
                 return visitor.visitBox();
             case IP:
                 return visitor.visitIp();
+            case ATLASSIAN:
+                return visitor.visitAtlassian();
             case ADFS:
                 return visitor.visitAdfs();
+            case GITLAB:
+                return visitor.visitGitlab();
             case EMAIL:
                 return visitor.visitEmail();
             case YAHOO:
@@ -236,14 +265,22 @@ public final class ConnectionIdentityProviderEnum {
                 return visitor.visitCustom();
             case PAYPAL:
                 return visitor.visitPaypal();
+            case HUBSPOT_MCP:
+                return visitor.visitHubspotMcp();
+            case LINEAR_MCP:
+                return visitor.visitLinearMcp();
             case LINKEDIN:
                 return visitor.visitLinkedin();
             case GOOGLE_APPS:
                 return visitor.visitGoogleApps();
             case DWOLLA:
                 return visitor.visitDwolla();
+            case NOTION_MCP:
+                return visitor.visitNotionMcp();
             case SHOP:
                 return visitor.visitShop();
+            case CLOUDFLARE_MCP:
+                return visitor.visitCloudflareMcp();
             case AUTH0OIDC:
                 return visitor.visitAuth0Oidc();
             case PLANNINGCENTER:
@@ -258,6 +295,8 @@ public final class ConnectionIdentityProviderEnum {
                 return visitor.visitWordpress();
             case EXACT:
                 return visitor.visitExact();
+            case ASANA:
+                return visitor.visitAsana();
             case FITBIT:
                 return visitor.visitFitbit();
             case EVERNOTE:
@@ -268,6 +307,10 @@ public final class ConnectionIdentityProviderEnum {
                 return visitor.visitShopify();
             case SALESFORCE_SANDBOX:
                 return visitor.visitSalesforceSandbox();
+            case SLACK:
+                return visitor.visitSlack();
+            case SENTRY_MCP:
+                return visitor.visitSentryMcp();
             case FACEBOOK:
                 return visitor.visitFacebook();
             case APPLE:
@@ -343,8 +386,12 @@ public final class ConnectionIdentityProviderEnum {
                 return BOX;
             case "ip":
                 return IP;
+            case "atlassian":
+                return ATLASSIAN;
             case "adfs":
                 return ADFS;
+            case "gitlab":
+                return GITLAB;
             case "email":
                 return EMAIL;
             case "yahoo":
@@ -355,14 +402,22 @@ public final class ConnectionIdentityProviderEnum {
                 return CUSTOM;
             case "paypal":
                 return PAYPAL;
+            case "hubspot-mcp":
+                return HUBSPOT_MCP;
+            case "linear-mcp":
+                return LINEAR_MCP;
             case "linkedin":
                 return LINKEDIN;
             case "google-apps":
                 return GOOGLE_APPS;
             case "dwolla":
                 return DWOLLA;
+            case "notion-mcp":
+                return NOTION_MCP;
             case "shop":
                 return SHOP;
+            case "cloudflare-mcp":
+                return CLOUDFLARE_MCP;
             case "auth0-oidc":
                 return AUTH0OIDC;
             case "planningcenter":
@@ -377,6 +432,8 @@ public final class ConnectionIdentityProviderEnum {
                 return WORDPRESS;
             case "exact":
                 return EXACT;
+            case "asana":
+                return ASANA;
             case "fitbit":
                 return FITBIT;
             case "evernote":
@@ -387,6 +444,10 @@ public final class ConnectionIdentityProviderEnum {
                 return SHOPIFY;
             case "salesforce-sandbox":
                 return SALESFORCE_SANDBOX;
+            case "slack":
+                return SLACK;
+            case "sentry-mcp":
+                return SENTRY_MCP;
             case "facebook":
                 return FACEBOOK;
             case "apple":
@@ -531,6 +592,24 @@ public final class ConnectionIdentityProviderEnum {
 
         YANDEX,
 
+        NOTION_MCP,
+
+        ASANA,
+
+        ATLASSIAN,
+
+        CLOUDFLARE_MCP,
+
+        GITLAB,
+
+        HUBSPOT_MCP,
+
+        LINEAR_MCP,
+
+        SENTRY_MCP,
+
+        SLACK,
+
         UNKNOWN
     }
 
@@ -644,6 +723,24 @@ public final class ConnectionIdentityProviderEnum {
         T visitYahoo();
 
         T visitYandex();
+
+        T visitNotionMcp();
+
+        T visitAsana();
+
+        T visitAtlassian();
+
+        T visitCloudflareMcp();
+
+        T visitGitlab();
+
+        T visitHubspotMcp();
+
+        T visitLinearMcp();
+
+        T visitSentryMcp();
+
+        T visitSlack();
 
         T visitUnknown(String unknownType);
     }

@@ -3,6 +3,7 @@
  */
 package com.auth0.client.mgmt.types;
 
+import com.auth0.client.mgmt.core.NullableNonemptyFilter;
 import com.auth0.client.mgmt.core.ObjectMappers;
 import com.auth0.client.mgmt.core.OptionalNullable;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -19,6 +20,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreateConnectionRequestContentSaml.Builder.class)
@@ -35,6 +37,10 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
 
     private final CreateConnectionRequestContentSamlStrategy strategy;
 
+    private final Optional<CrossAppAccessRequestingApp> crossAppAccessRequestingApp;
+
+    private final OptionalNullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp;
+
     private final Optional<ConnectionOptionsSaml> options;
 
     private final Optional<Boolean> showAsButton;
@@ -48,6 +54,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
             Optional<Boolean> isDomainConnection,
             Optional<Map<String, OptionalNullable<String>>> metadata,
             CreateConnectionRequestContentSamlStrategy strategy,
+            Optional<CrossAppAccessRequestingApp> crossAppAccessRequestingApp,
+            OptionalNullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp,
             Optional<ConnectionOptionsSaml> options,
             Optional<Boolean> showAsButton,
             Map<String, Object> additionalProperties) {
@@ -57,6 +65,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
         this.isDomainConnection = isDomainConnection;
         this.metadata = metadata;
         this.strategy = strategy;
+        this.crossAppAccessRequestingApp = crossAppAccessRequestingApp;
+        this.crossAppAccessResourceApp = crossAppAccessResourceApp;
         this.options = options;
         this.showAsButton = showAsButton;
         this.additionalProperties = additionalProperties;
@@ -100,6 +110,20 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
         return strategy;
     }
 
+    @JsonProperty("cross_app_access_requesting_app")
+    public Optional<CrossAppAccessRequestingApp> getCrossAppAccessRequestingApp() {
+        return crossAppAccessRequestingApp;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cross_app_access_resource_app")
+    public OptionalNullable<ConnectionCrossAppAccessResourceApp> getCrossAppAccessResourceApp() {
+        if (crossAppAccessResourceApp == null) {
+            return OptionalNullable.absent();
+        }
+        return crossAppAccessResourceApp;
+    }
+
     @JsonProperty("options")
     public Optional<ConnectionOptionsSaml> getOptions() {
         return options;
@@ -108,6 +132,12 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
     @JsonProperty("show_as_button")
     public Optional<Boolean> getShowAsButton() {
         return showAsButton;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cross_app_access_resource_app")
+    private OptionalNullable<ConnectionCrossAppAccessResourceApp> _getCrossAppAccessResourceApp() {
+        return crossAppAccessResourceApp;
     }
 
     @java.lang.Override
@@ -129,6 +159,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
                 && isDomainConnection.equals(other.isDomainConnection)
                 && metadata.equals(other.metadata)
                 && strategy.equals(other.strategy)
+                && crossAppAccessRequestingApp.equals(other.crossAppAccessRequestingApp)
+                && crossAppAccessResourceApp.equals(other.crossAppAccessResourceApp)
                 && options.equals(other.options)
                 && showAsButton.equals(other.showAsButton);
     }
@@ -142,6 +174,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
                 this.isDomainConnection,
                 this.metadata,
                 this.strategy,
+                this.crossAppAccessRequestingApp,
+                this.crossAppAccessResourceApp,
                 this.options,
                 this.showAsButton);
     }
@@ -191,6 +225,20 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
 
         _FinalStage metadata(Map<String, OptionalNullable<String>> metadata);
 
+        _FinalStage crossAppAccessRequestingApp(Optional<CrossAppAccessRequestingApp> crossAppAccessRequestingApp);
+
+        _FinalStage crossAppAccessRequestingApp(CrossAppAccessRequestingApp crossAppAccessRequestingApp);
+
+        _FinalStage crossAppAccessResourceApp(
+                @Nullable OptionalNullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp);
+
+        _FinalStage crossAppAccessResourceApp(ConnectionCrossAppAccessResourceApp crossAppAccessResourceApp);
+
+        _FinalStage crossAppAccessResourceApp(Optional<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp);
+
+        _FinalStage crossAppAccessResourceApp(
+                com.auth0.client.mgmt.core.Nullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp);
+
         _FinalStage options(Optional<ConnectionOptionsSaml> options);
 
         _FinalStage options(ConnectionOptionsSaml options);
@@ -209,6 +257,11 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
         private Optional<Boolean> showAsButton = Optional.empty();
 
         private Optional<ConnectionOptionsSaml> options = Optional.empty();
+
+        private OptionalNullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp =
+                OptionalNullable.absent();
+
+        private Optional<CrossAppAccessRequestingApp> crossAppAccessRequestingApp = Optional.empty();
 
         private Optional<Map<String, OptionalNullable<String>>> metadata = Optional.empty();
 
@@ -231,6 +284,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
             isDomainConnection(other.getIsDomainConnection());
             metadata(other.getMetadata());
             strategy(other.getStrategy());
+            crossAppAccessRequestingApp(other.getCrossAppAccessRequestingApp());
+            crossAppAccessResourceApp(other.getCrossAppAccessResourceApp());
             options(other.getOptions());
             showAsButton(other.getShowAsButton());
             return this;
@@ -273,6 +328,58 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
         @JsonSetter(value = "options", nulls = Nulls.SKIP)
         public _FinalStage options(Optional<ConnectionOptionsSaml> options) {
             this.options = options;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage crossAppAccessResourceApp(
+                com.auth0.client.mgmt.core.Nullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp) {
+            if (crossAppAccessResourceApp.isNull()) {
+                this.crossAppAccessResourceApp = OptionalNullable.ofNull();
+            } else if (crossAppAccessResourceApp.isEmpty()) {
+                this.crossAppAccessResourceApp = OptionalNullable.absent();
+            } else {
+                this.crossAppAccessResourceApp = OptionalNullable.of(crossAppAccessResourceApp.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage crossAppAccessResourceApp(
+                Optional<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp) {
+            if (crossAppAccessResourceApp.isPresent()) {
+                this.crossAppAccessResourceApp = OptionalNullable.of(crossAppAccessResourceApp.get());
+            } else {
+                this.crossAppAccessResourceApp = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage crossAppAccessResourceApp(ConnectionCrossAppAccessResourceApp crossAppAccessResourceApp) {
+            this.crossAppAccessResourceApp = OptionalNullable.of(crossAppAccessResourceApp);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "cross_app_access_resource_app", nulls = Nulls.SKIP)
+        public _FinalStage crossAppAccessResourceApp(
+                @Nullable OptionalNullable<ConnectionCrossAppAccessResourceApp> crossAppAccessResourceApp) {
+            this.crossAppAccessResourceApp = crossAppAccessResourceApp;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage crossAppAccessRequestingApp(CrossAppAccessRequestingApp crossAppAccessRequestingApp) {
+            this.crossAppAccessRequestingApp = Optional.ofNullable(crossAppAccessRequestingApp);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "cross_app_access_requesting_app", nulls = Nulls.SKIP)
+        public _FinalStage crossAppAccessRequestingApp(
+                Optional<CrossAppAccessRequestingApp> crossAppAccessRequestingApp) {
+            this.crossAppAccessRequestingApp = crossAppAccessRequestingApp;
             return this;
         }
 
@@ -344,6 +451,8 @@ public final class CreateConnectionRequestContentSaml implements ICreateConnecti
                     isDomainConnection,
                     metadata,
                     strategy,
+                    crossAppAccessRequestingApp,
+                    crossAppAccessResourceApp,
                     options,
                     showAsButton,
                     additionalProperties);

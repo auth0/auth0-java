@@ -42,13 +42,19 @@ public final class UpdateResourceServerRequestContent {
 
     private final Optional<Integer> tokenLifetime;
 
+    private final OptionalNullable<Integer> tokenLifetimeForAnonymousAccessTokens;
+
     private final Optional<ResourceServerTokenDialectSchemaEnum> tokenDialect;
 
     private final Optional<Boolean> enforcePolicies;
 
+    private final OptionalNullable<ResourceServerAccessToken> accessToken;
+
     private final OptionalNullable<ResourceServerTokenEncryption> tokenEncryption;
 
     private final OptionalNullable<ResourceServerConsentPolicyEnum> consentPolicy;
+
+    private final Optional<Boolean> requireConsentNonRepudiation;
 
     private final OptionalNullable<List<Object>> authorizationDetails;
 
@@ -57,6 +63,10 @@ public final class UpdateResourceServerRequestContent {
     private final Optional<ResourceServerSubjectTypeAuthorization> subjectTypeAuthorization;
 
     private final OptionalNullable<ResourceServerAuthorizationPolicy> authorizationPolicy;
+
+    private final Optional<ResourceServerAgentSubjectClaimsSchemaEnum> agentSubjectClaims;
+
+    private final OptionalNullable<ResourceServerTypeEnum> type;
 
     private final Map<String, Object> additionalProperties;
 
@@ -70,14 +80,19 @@ public final class UpdateResourceServerRequestContent {
             Optional<Boolean> allowOnlineAccess,
             Optional<Boolean> allowOnlineAccessWithEphemeralSessions,
             Optional<Integer> tokenLifetime,
+            OptionalNullable<Integer> tokenLifetimeForAnonymousAccessTokens,
             Optional<ResourceServerTokenDialectSchemaEnum> tokenDialect,
             Optional<Boolean> enforcePolicies,
+            OptionalNullable<ResourceServerAccessToken> accessToken,
             OptionalNullable<ResourceServerTokenEncryption> tokenEncryption,
             OptionalNullable<ResourceServerConsentPolicyEnum> consentPolicy,
+            Optional<Boolean> requireConsentNonRepudiation,
             OptionalNullable<List<Object>> authorizationDetails,
             OptionalNullable<ResourceServerProofOfPossession> proofOfPossession,
             Optional<ResourceServerSubjectTypeAuthorization> subjectTypeAuthorization,
             OptionalNullable<ResourceServerAuthorizationPolicy> authorizationPolicy,
+            Optional<ResourceServerAgentSubjectClaimsSchemaEnum> agentSubjectClaims,
+            OptionalNullable<ResourceServerTypeEnum> type,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.scopes = scopes;
@@ -88,14 +103,19 @@ public final class UpdateResourceServerRequestContent {
         this.allowOnlineAccess = allowOnlineAccess;
         this.allowOnlineAccessWithEphemeralSessions = allowOnlineAccessWithEphemeralSessions;
         this.tokenLifetime = tokenLifetime;
+        this.tokenLifetimeForAnonymousAccessTokens = tokenLifetimeForAnonymousAccessTokens;
         this.tokenDialect = tokenDialect;
         this.enforcePolicies = enforcePolicies;
+        this.accessToken = accessToken;
         this.tokenEncryption = tokenEncryption;
         this.consentPolicy = consentPolicy;
+        this.requireConsentNonRepudiation = requireConsentNonRepudiation;
         this.authorizationDetails = authorizationDetails;
         this.proofOfPossession = proofOfPossession;
         this.subjectTypeAuthorization = subjectTypeAuthorization;
         this.authorizationPolicy = authorizationPolicy;
+        this.agentSubjectClaims = agentSubjectClaims;
+        this.type = type;
         this.additionalProperties = additionalProperties;
     }
 
@@ -168,6 +188,18 @@ public final class UpdateResourceServerRequestContent {
         return tokenLifetime;
     }
 
+    /**
+     * @return Expiration value (in seconds) for anonymous-session access tokens issued for this API.
+     */
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("token_lifetime_for_anonymous_access_tokens")
+    public OptionalNullable<Integer> getTokenLifetimeForAnonymousAccessTokens() {
+        if (tokenLifetimeForAnonymousAccessTokens == null) {
+            return OptionalNullable.absent();
+        }
+        return tokenLifetimeForAnonymousAccessTokens;
+    }
+
     @JsonProperty("token_dialect")
     public Optional<ResourceServerTokenDialectSchemaEnum> getTokenDialect() {
         return tokenDialect;
@@ -179,6 +211,15 @@ public final class UpdateResourceServerRequestContent {
     @JsonProperty("enforce_policies")
     public Optional<Boolean> getEnforcePolicies() {
         return enforcePolicies;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("access_token")
+    public OptionalNullable<ResourceServerAccessToken> getAccessToken() {
+        if (accessToken == null) {
+            return OptionalNullable.absent();
+        }
+        return accessToken;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -197,6 +238,14 @@ public final class UpdateResourceServerRequestContent {
             return OptionalNullable.absent();
         }
         return consentPolicy;
+    }
+
+    /**
+     * @return When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.
+     */
+    @JsonProperty("require_consent_non_repudiation")
+    public Optional<Boolean> getRequireConsentNonRepudiation() {
+        return requireConsentNonRepudiation;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -231,6 +280,32 @@ public final class UpdateResourceServerRequestContent {
         return authorizationPolicy;
     }
 
+    @JsonProperty("agent_subject_claims")
+    public Optional<ResourceServerAgentSubjectClaimsSchemaEnum> getAgentSubjectClaims() {
+        return agentSubjectClaims;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("type")
+    public OptionalNullable<ResourceServerTypeEnum> getType() {
+        if (type == null) {
+            return OptionalNullable.absent();
+        }
+        return type;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("token_lifetime_for_anonymous_access_tokens")
+    private OptionalNullable<Integer> _getTokenLifetimeForAnonymousAccessTokens() {
+        return tokenLifetimeForAnonymousAccessTokens;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("access_token")
+    private OptionalNullable<ResourceServerAccessToken> _getAccessToken() {
+        return accessToken;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("token_encryption")
     private OptionalNullable<ResourceServerTokenEncryption> _getTokenEncryption() {
@@ -261,6 +336,12 @@ public final class UpdateResourceServerRequestContent {
         return authorizationPolicy;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("type")
+    private OptionalNullable<ResourceServerTypeEnum> _getType() {
+        return type;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -283,14 +364,19 @@ public final class UpdateResourceServerRequestContent {
                 && allowOnlineAccess.equals(other.allowOnlineAccess)
                 && allowOnlineAccessWithEphemeralSessions.equals(other.allowOnlineAccessWithEphemeralSessions)
                 && tokenLifetime.equals(other.tokenLifetime)
+                && tokenLifetimeForAnonymousAccessTokens.equals(other.tokenLifetimeForAnonymousAccessTokens)
                 && tokenDialect.equals(other.tokenDialect)
                 && enforcePolicies.equals(other.enforcePolicies)
+                && accessToken.equals(other.accessToken)
                 && tokenEncryption.equals(other.tokenEncryption)
                 && consentPolicy.equals(other.consentPolicy)
+                && requireConsentNonRepudiation.equals(other.requireConsentNonRepudiation)
                 && authorizationDetails.equals(other.authorizationDetails)
                 && proofOfPossession.equals(other.proofOfPossession)
                 && subjectTypeAuthorization.equals(other.subjectTypeAuthorization)
-                && authorizationPolicy.equals(other.authorizationPolicy);
+                && authorizationPolicy.equals(other.authorizationPolicy)
+                && agentSubjectClaims.equals(other.agentSubjectClaims)
+                && type.equals(other.type);
     }
 
     @java.lang.Override
@@ -305,14 +391,19 @@ public final class UpdateResourceServerRequestContent {
                 this.allowOnlineAccess,
                 this.allowOnlineAccessWithEphemeralSessions,
                 this.tokenLifetime,
+                this.tokenLifetimeForAnonymousAccessTokens,
                 this.tokenDialect,
                 this.enforcePolicies,
+                this.accessToken,
                 this.tokenEncryption,
                 this.consentPolicy,
+                this.requireConsentNonRepudiation,
                 this.authorizationDetails,
                 this.proofOfPossession,
                 this.subjectTypeAuthorization,
-                this.authorizationPolicy);
+                this.authorizationPolicy,
+                this.agentSubjectClaims,
+                this.type);
     }
 
     @java.lang.Override
@@ -344,13 +435,19 @@ public final class UpdateResourceServerRequestContent {
 
         private Optional<Integer> tokenLifetime = Optional.empty();
 
+        private OptionalNullable<Integer> tokenLifetimeForAnonymousAccessTokens = OptionalNullable.absent();
+
         private Optional<ResourceServerTokenDialectSchemaEnum> tokenDialect = Optional.empty();
 
         private Optional<Boolean> enforcePolicies = Optional.empty();
 
+        private OptionalNullable<ResourceServerAccessToken> accessToken = OptionalNullable.absent();
+
         private OptionalNullable<ResourceServerTokenEncryption> tokenEncryption = OptionalNullable.absent();
 
         private OptionalNullable<ResourceServerConsentPolicyEnum> consentPolicy = OptionalNullable.absent();
+
+        private Optional<Boolean> requireConsentNonRepudiation = Optional.empty();
 
         private OptionalNullable<List<Object>> authorizationDetails = OptionalNullable.absent();
 
@@ -359,6 +456,10 @@ public final class UpdateResourceServerRequestContent {
         private Optional<ResourceServerSubjectTypeAuthorization> subjectTypeAuthorization = Optional.empty();
 
         private OptionalNullable<ResourceServerAuthorizationPolicy> authorizationPolicy = OptionalNullable.absent();
+
+        private Optional<ResourceServerAgentSubjectClaimsSchemaEnum> agentSubjectClaims = Optional.empty();
+
+        private OptionalNullable<ResourceServerTypeEnum> type = OptionalNullable.absent();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -375,14 +476,19 @@ public final class UpdateResourceServerRequestContent {
             allowOnlineAccess(other.getAllowOnlineAccess());
             allowOnlineAccessWithEphemeralSessions(other.getAllowOnlineAccessWithEphemeralSessions());
             tokenLifetime(other.getTokenLifetime());
+            tokenLifetimeForAnonymousAccessTokens(other.getTokenLifetimeForAnonymousAccessTokens());
             tokenDialect(other.getTokenDialect());
             enforcePolicies(other.getEnforcePolicies());
+            accessToken(other.getAccessToken());
             tokenEncryption(other.getTokenEncryption());
             consentPolicy(other.getConsentPolicy());
+            requireConsentNonRepudiation(other.getRequireConsentNonRepudiation());
             authorizationDetails(other.getAuthorizationDetails());
             proofOfPossession(other.getProofOfPossession());
             subjectTypeAuthorization(other.getSubjectTypeAuthorization());
             authorizationPolicy(other.getAuthorizationPolicy());
+            agentSubjectClaims(other.getAgentSubjectClaims());
+            type(other.getType());
             return this;
         }
 
@@ -512,6 +618,44 @@ public final class UpdateResourceServerRequestContent {
             return this;
         }
 
+        /**
+         * <p>Expiration value (in seconds) for anonymous-session access tokens issued for this API.</p>
+         */
+        @JsonSetter(value = "token_lifetime_for_anonymous_access_tokens", nulls = Nulls.SKIP)
+        public Builder tokenLifetimeForAnonymousAccessTokens(
+                @Nullable OptionalNullable<Integer> tokenLifetimeForAnonymousAccessTokens) {
+            this.tokenLifetimeForAnonymousAccessTokens = tokenLifetimeForAnonymousAccessTokens;
+            return this;
+        }
+
+        public Builder tokenLifetimeForAnonymousAccessTokens(Integer tokenLifetimeForAnonymousAccessTokens) {
+            this.tokenLifetimeForAnonymousAccessTokens = OptionalNullable.of(tokenLifetimeForAnonymousAccessTokens);
+            return this;
+        }
+
+        public Builder tokenLifetimeForAnonymousAccessTokens(Optional<Integer> tokenLifetimeForAnonymousAccessTokens) {
+            if (tokenLifetimeForAnonymousAccessTokens.isPresent()) {
+                this.tokenLifetimeForAnonymousAccessTokens =
+                        OptionalNullable.of(tokenLifetimeForAnonymousAccessTokens.get());
+            } else {
+                this.tokenLifetimeForAnonymousAccessTokens = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder tokenLifetimeForAnonymousAccessTokens(
+                com.auth0.client.mgmt.core.Nullable<Integer> tokenLifetimeForAnonymousAccessTokens) {
+            if (tokenLifetimeForAnonymousAccessTokens.isNull()) {
+                this.tokenLifetimeForAnonymousAccessTokens = OptionalNullable.ofNull();
+            } else if (tokenLifetimeForAnonymousAccessTokens.isEmpty()) {
+                this.tokenLifetimeForAnonymousAccessTokens = OptionalNullable.absent();
+            } else {
+                this.tokenLifetimeForAnonymousAccessTokens =
+                        OptionalNullable.of(tokenLifetimeForAnonymousAccessTokens.get());
+            }
+            return this;
+        }
+
         @JsonSetter(value = "token_dialect", nulls = Nulls.SKIP)
         public Builder tokenDialect(Optional<ResourceServerTokenDialectSchemaEnum> tokenDialect) {
             this.tokenDialect = tokenDialect;
@@ -534,6 +678,37 @@ public final class UpdateResourceServerRequestContent {
 
         public Builder enforcePolicies(Boolean enforcePolicies) {
             this.enforcePolicies = Optional.ofNullable(enforcePolicies);
+            return this;
+        }
+
+        @JsonSetter(value = "access_token", nulls = Nulls.SKIP)
+        public Builder accessToken(@Nullable OptionalNullable<ResourceServerAccessToken> accessToken) {
+            this.accessToken = accessToken;
+            return this;
+        }
+
+        public Builder accessToken(ResourceServerAccessToken accessToken) {
+            this.accessToken = OptionalNullable.of(accessToken);
+            return this;
+        }
+
+        public Builder accessToken(Optional<ResourceServerAccessToken> accessToken) {
+            if (accessToken.isPresent()) {
+                this.accessToken = OptionalNullable.of(accessToken.get());
+            } else {
+                this.accessToken = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder accessToken(com.auth0.client.mgmt.core.Nullable<ResourceServerAccessToken> accessToken) {
+            if (accessToken.isNull()) {
+                this.accessToken = OptionalNullable.ofNull();
+            } else if (accessToken.isEmpty()) {
+                this.accessToken = OptionalNullable.absent();
+            } else {
+                this.accessToken = OptionalNullable.of(accessToken.get());
+            }
             return this;
         }
 
@@ -598,6 +773,20 @@ public final class UpdateResourceServerRequestContent {
             } else {
                 this.consentPolicy = OptionalNullable.of(consentPolicy.get());
             }
+            return this;
+        }
+
+        /**
+         * <p>When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.</p>
+         */
+        @JsonSetter(value = "require_consent_non_repudiation", nulls = Nulls.SKIP)
+        public Builder requireConsentNonRepudiation(Optional<Boolean> requireConsentNonRepudiation) {
+            this.requireConsentNonRepudiation = requireConsentNonRepudiation;
+            return this;
+        }
+
+        public Builder requireConsentNonRepudiation(Boolean requireConsentNonRepudiation) {
+            this.requireConsentNonRepudiation = Optional.ofNullable(requireConsentNonRepudiation);
             return this;
         }
 
@@ -710,6 +899,48 @@ public final class UpdateResourceServerRequestContent {
             return this;
         }
 
+        @JsonSetter(value = "agent_subject_claims", nulls = Nulls.SKIP)
+        public Builder agentSubjectClaims(Optional<ResourceServerAgentSubjectClaimsSchemaEnum> agentSubjectClaims) {
+            this.agentSubjectClaims = agentSubjectClaims;
+            return this;
+        }
+
+        public Builder agentSubjectClaims(ResourceServerAgentSubjectClaimsSchemaEnum agentSubjectClaims) {
+            this.agentSubjectClaims = Optional.ofNullable(agentSubjectClaims);
+            return this;
+        }
+
+        @JsonSetter(value = "type", nulls = Nulls.SKIP)
+        public Builder type(@Nullable OptionalNullable<ResourceServerTypeEnum> type) {
+            this.type = type;
+            return this;
+        }
+
+        public Builder type(ResourceServerTypeEnum type) {
+            this.type = OptionalNullable.of(type);
+            return this;
+        }
+
+        public Builder type(Optional<ResourceServerTypeEnum> type) {
+            if (type.isPresent()) {
+                this.type = OptionalNullable.of(type.get());
+            } else {
+                this.type = OptionalNullable.absent();
+            }
+            return this;
+        }
+
+        public Builder type(com.auth0.client.mgmt.core.Nullable<ResourceServerTypeEnum> type) {
+            if (type.isNull()) {
+                this.type = OptionalNullable.ofNull();
+            } else if (type.isEmpty()) {
+                this.type = OptionalNullable.absent();
+            } else {
+                this.type = OptionalNullable.of(type.get());
+            }
+            return this;
+        }
+
         public UpdateResourceServerRequestContent build() {
             return new UpdateResourceServerRequestContent(
                     name,
@@ -721,14 +952,19 @@ public final class UpdateResourceServerRequestContent {
                     allowOnlineAccess,
                     allowOnlineAccessWithEphemeralSessions,
                     tokenLifetime,
+                    tokenLifetimeForAnonymousAccessTokens,
                     tokenDialect,
                     enforcePolicies,
+                    accessToken,
                     tokenEncryption,
                     consentPolicy,
+                    requireConsentNonRepudiation,
                     authorizationDetails,
                     proofOfPossession,
                     subjectTypeAuthorization,
                     authorizationPolicy,
+                    agentSubjectClaims,
+                    type,
                     additionalProperties);
         }
 
