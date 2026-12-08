@@ -62,7 +62,11 @@ public class AsyncManagementApi {
 
     protected final Supplier<AsyncLogsClient> logsClient;
 
+    protected final Supplier<AsyncMetricStreamsClient> metricStreamsClient;
+
     protected final Supplier<AsyncNetworkAclsClient> networkAclsClient;
+
+    protected final Supplier<AsyncOrganizationTemplatesClient> organizationTemplatesClient;
 
     protected final Supplier<AsyncOrganizationsClient> organizationsClient;
 
@@ -99,6 +103,8 @@ public class AsyncManagementApi {
     protected final Supplier<AsyncUserBlocksClient> userBlocksClient;
 
     protected final Supplier<AsyncUsersClient> usersClient;
+
+    protected final Supplier<AsyncWorkloadIdentityIssuersClient> workloadIdentityIssuersClient;
 
     protected final Supplier<AsyncAnomalyClient> anomalyClient;
 
@@ -140,7 +146,9 @@ public class AsyncManagementApi {
         this.jobsClient = Suppliers.memoize(() -> new AsyncJobsClient(clientOptions));
         this.logStreamsClient = Suppliers.memoize(() -> new AsyncLogStreamsClient(clientOptions));
         this.logsClient = Suppliers.memoize(() -> new AsyncLogsClient(clientOptions));
+        this.metricStreamsClient = Suppliers.memoize(() -> new AsyncMetricStreamsClient(clientOptions));
         this.networkAclsClient = Suppliers.memoize(() -> new AsyncNetworkAclsClient(clientOptions));
+        this.organizationTemplatesClient = Suppliers.memoize(() -> new AsyncOrganizationTemplatesClient(clientOptions));
         this.organizationsClient = Suppliers.memoize(() -> new AsyncOrganizationsClient(clientOptions));
         this.portalsClient = Suppliers.memoize(() -> new AsyncPortalsClient(clientOptions));
         this.promptsClient = Suppliers.memoize(() -> new AsyncPromptsClient(clientOptions));
@@ -159,6 +167,8 @@ public class AsyncManagementApi {
         this.userAttributeProfilesClient = Suppliers.memoize(() -> new AsyncUserAttributeProfilesClient(clientOptions));
         this.userBlocksClient = Suppliers.memoize(() -> new AsyncUserBlocksClient(clientOptions));
         this.usersClient = Suppliers.memoize(() -> new AsyncUsersClient(clientOptions));
+        this.workloadIdentityIssuersClient =
+                Suppliers.memoize(() -> new AsyncWorkloadIdentityIssuersClient(clientOptions));
         this.anomalyClient = Suppliers.memoize(() -> new AsyncAnomalyClient(clientOptions));
         this.attackProtectionClient = Suppliers.memoize(() -> new AsyncAttackProtectionClient(clientOptions));
         this.emailsClient = Suppliers.memoize(() -> new AsyncEmailsClient(clientOptions));
@@ -257,8 +267,16 @@ public class AsyncManagementApi {
         return this.logsClient.get();
     }
 
+    public AsyncMetricStreamsClient metricStreams() {
+        return this.metricStreamsClient.get();
+    }
+
     public AsyncNetworkAclsClient networkAcls() {
         return this.networkAclsClient.get();
+    }
+
+    public AsyncOrganizationTemplatesClient organizationTemplates() {
+        return this.organizationTemplatesClient.get();
     }
 
     public AsyncOrganizationsClient organizations() {
@@ -331,6 +349,10 @@ public class AsyncManagementApi {
 
     public AsyncUsersClient users() {
         return this.usersClient.get();
+    }
+
+    public AsyncWorkloadIdentityIssuersClient workloadIdentityIssuers() {
+        return this.workloadIdentityIssuersClient.get();
     }
 
     public AsyncAnomalyClient anomaly() {

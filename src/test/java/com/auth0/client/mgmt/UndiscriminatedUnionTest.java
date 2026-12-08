@@ -16,6 +16,8 @@ import com.auth0.client.mgmt.types.AculOrganizationFilter;
 import com.auth0.client.mgmt.types.AculOrganizationFilterById;
 import com.auth0.client.mgmt.types.AculOrganizationFilterByMetadata;
 import com.auth0.client.mgmt.types.CreateEventStreamWebHookRequestContent;
+import com.auth0.client.mgmt.types.CreateMetricStreamDatadogRequestContent;
+import com.auth0.client.mgmt.types.CreateMetricStreamRequestContent;
 import com.auth0.client.mgmt.types.CustomProviderConfiguration;
 import com.auth0.client.mgmt.types.EventStreamsCreateRequest;
 import com.auth0.client.mgmt.types.FlowActionMailjetSendEmailParams;
@@ -94,6 +96,16 @@ public final class UndiscriminatedUnionTest {
         assertTrue(
                 union.get() instanceof AculOrganizationFilterByMetadata,
                 "Expected AculOrganizationFilterByMetadata but got different variant");
+    }
+
+    @Test
+    public void testCreateMetricStreamRequestContent_CreateMetricStreamDatadogRequestContent() throws Exception {
+        String json = "{\"name\":\"test\",\"subscriptions\":[],\"destination\":{}}";
+        CreateMetricStreamRequestContent union =
+                ObjectMappers.JSON_MAPPER.readValue(json, CreateMetricStreamRequestContent.class);
+        assertTrue(
+                union.get() instanceof CreateMetricStreamDatadogRequestContent,
+                "Expected CreateMetricStreamDatadogRequestContent but got different variant");
     }
 
     @Test

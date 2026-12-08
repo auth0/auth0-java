@@ -26,16 +26,20 @@ public final class ClientAuthenticationMethod {
 
     private final Optional<ClientAuthenticationMethodSelfSignedTlsClientAuth> selfSignedTlsClientAuth;
 
+    private final Optional<ClientAuthenticationMethodWorkloadFederation> workloadFederation;
+
     private final Map<String, Object> additionalProperties;
 
     private ClientAuthenticationMethod(
             Optional<ClientAuthenticationMethodPrivateKeyJwt> privateKeyJwt,
             Optional<ClientAuthenticationMethodTlsClientAuth> tlsClientAuth,
             Optional<ClientAuthenticationMethodSelfSignedTlsClientAuth> selfSignedTlsClientAuth,
+            Optional<ClientAuthenticationMethodWorkloadFederation> workloadFederation,
             Map<String, Object> additionalProperties) {
         this.privateKeyJwt = privateKeyJwt;
         this.tlsClientAuth = tlsClientAuth;
         this.selfSignedTlsClientAuth = selfSignedTlsClientAuth;
+        this.workloadFederation = workloadFederation;
         this.additionalProperties = additionalProperties;
     }
 
@@ -54,6 +58,11 @@ public final class ClientAuthenticationMethod {
         return selfSignedTlsClientAuth;
     }
 
+    @JsonProperty("workload_federation")
+    public Optional<ClientAuthenticationMethodWorkloadFederation> getWorkloadFederation() {
+        return workloadFederation;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -68,12 +77,14 @@ public final class ClientAuthenticationMethod {
     private boolean equalTo(ClientAuthenticationMethod other) {
         return privateKeyJwt.equals(other.privateKeyJwt)
                 && tlsClientAuth.equals(other.tlsClientAuth)
-                && selfSignedTlsClientAuth.equals(other.selfSignedTlsClientAuth);
+                && selfSignedTlsClientAuth.equals(other.selfSignedTlsClientAuth)
+                && workloadFederation.equals(other.workloadFederation);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.privateKeyJwt, this.tlsClientAuth, this.selfSignedTlsClientAuth);
+        return Objects.hash(
+                this.privateKeyJwt, this.tlsClientAuth, this.selfSignedTlsClientAuth, this.workloadFederation);
     }
 
     @java.lang.Override
@@ -93,6 +104,8 @@ public final class ClientAuthenticationMethod {
 
         private Optional<ClientAuthenticationMethodSelfSignedTlsClientAuth> selfSignedTlsClientAuth = Optional.empty();
 
+        private Optional<ClientAuthenticationMethodWorkloadFederation> workloadFederation = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -102,6 +115,7 @@ public final class ClientAuthenticationMethod {
             privateKeyJwt(other.getPrivateKeyJwt());
             tlsClientAuth(other.getTlsClientAuth());
             selfSignedTlsClientAuth(other.getSelfSignedTlsClientAuth());
+            workloadFederation(other.getWorkloadFederation());
             return this;
         }
 
@@ -140,9 +154,20 @@ public final class ClientAuthenticationMethod {
             return this;
         }
 
+        @JsonSetter(value = "workload_federation", nulls = Nulls.SKIP)
+        public Builder workloadFederation(Optional<ClientAuthenticationMethodWorkloadFederation> workloadFederation) {
+            this.workloadFederation = workloadFederation;
+            return this;
+        }
+
+        public Builder workloadFederation(ClientAuthenticationMethodWorkloadFederation workloadFederation) {
+            this.workloadFederation = Optional.ofNullable(workloadFederation);
+            return this;
+        }
+
         public ClientAuthenticationMethod build() {
             return new ClientAuthenticationMethod(
-                    privateKeyJwt, tlsClientAuth, selfSignedTlsClientAuth, additionalProperties);
+                    privateKeyJwt, tlsClientAuth, selfSignedTlsClientAuth, workloadFederation, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

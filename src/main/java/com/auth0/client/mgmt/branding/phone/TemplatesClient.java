@@ -6,6 +6,7 @@ package com.auth0.client.mgmt.branding.phone;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateTestNotificationRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.ListPhoneTemplatesRequestParameters;
+import com.auth0.client.mgmt.branding.phone.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.UpdatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.core.ClientOptions;
 import com.auth0.client.mgmt.core.RequestOptions;
@@ -13,7 +14,6 @@ import com.auth0.client.mgmt.types.CreatePhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.CreatePhoneTemplateTestNotificationResponseContent;
 import com.auth0.client.mgmt.types.GetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.ListPhoneTemplatesResponseContent;
-import com.auth0.client.mgmt.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.types.ResetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.UpdatePhoneTemplateResponseContent;
 
@@ -99,6 +99,14 @@ public class TemplatesClient {
     public UpdatePhoneTemplateResponseContent update(
             String id, UpdatePhoneTemplateRequestContent request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
+    }
+
+    public ResetPhoneTemplateResponseContent reset(String id) {
+        return this.rawClient.reset(id).body();
+    }
+
+    public ResetPhoneTemplateResponseContent reset(String id, RequestOptions requestOptions) {
+        return this.rawClient.reset(id, requestOptions).body();
     }
 
     public ResetPhoneTemplateResponseContent reset(String id, ResetPhoneTemplateRequestContent request) {

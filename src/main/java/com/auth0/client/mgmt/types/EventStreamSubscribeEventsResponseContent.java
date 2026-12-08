@@ -73,6 +73,21 @@ public final class EventStreamSubscribeEventsResponseContent {
         return new EventStreamSubscribeEventsResponseContent(new GroupUpdatedValue(value));
     }
 
+    public static EventStreamSubscribeEventsResponseContent organizationClientAdded(
+            EventStreamCloudEventOrgClientAdded value) {
+        return new EventStreamSubscribeEventsResponseContent(new OrganizationClientAddedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent organizationClientRemoved(
+            EventStreamCloudEventOrgClientRemoved value) {
+        return new EventStreamSubscribeEventsResponseContent(new OrganizationClientRemovedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent organizationClientUpdated(
+            EventStreamCloudEventOrgClientUpdated value) {
+        return new EventStreamSubscribeEventsResponseContent(new OrganizationClientUpdatedValue(value));
+    }
+
     public static EventStreamSubscribeEventsResponseContent organizationConnectionAdded(
             EventStreamCloudEventOrgConnectionAdded value) {
         return new EventStreamSubscribeEventsResponseContent(new OrganizationConnectionAddedValue(value));
@@ -130,12 +145,34 @@ public final class EventStreamSubscribeEventsResponseContent {
         return new EventStreamSubscribeEventsResponseContent(new OrganizationUpdatedValue(value));
     }
 
+    public static EventStreamSubscribeEventsResponseContent roleCreated(EventStreamCloudEventRoleCreated value) {
+        return new EventStreamSubscribeEventsResponseContent(new RoleCreatedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent roleDeleted(EventStreamCloudEventRoleDeleted value) {
+        return new EventStreamSubscribeEventsResponseContent(new RoleDeletedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent roleUpdated(EventStreamCloudEventRoleUpdated value) {
+        return new EventStreamSubscribeEventsResponseContent(new RoleUpdatedValue(value));
+    }
+
     public static EventStreamSubscribeEventsResponseContent userCreated(EventStreamCloudEventUserCreated value) {
         return new EventStreamSubscribeEventsResponseContent(new UserCreatedValue(value));
     }
 
     public static EventStreamSubscribeEventsResponseContent userDeleted(EventStreamCloudEventUserDeleted value) {
         return new EventStreamSubscribeEventsResponseContent(new UserDeletedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent userRoleAssigned(
+            EventStreamCloudEventUserRoleAssigned value) {
+        return new EventStreamSubscribeEventsResponseContent(new UserRoleAssignedValue(value));
+    }
+
+    public static EventStreamSubscribeEventsResponseContent userRoleDeleted(
+            EventStreamCloudEventUserRoleDeleted value) {
+        return new EventStreamSubscribeEventsResponseContent(new UserRoleDeletedValue(value));
     }
 
     public static EventStreamSubscribeEventsResponseContent userUpdated(EventStreamCloudEventUserUpdated value) {
@@ -190,6 +227,18 @@ public final class EventStreamSubscribeEventsResponseContent {
         return value instanceof GroupUpdatedValue;
     }
 
+    public boolean isOrganizationClientAdded() {
+        return value instanceof OrganizationClientAddedValue;
+    }
+
+    public boolean isOrganizationClientRemoved() {
+        return value instanceof OrganizationClientRemovedValue;
+    }
+
+    public boolean isOrganizationClientUpdated() {
+        return value instanceof OrganizationClientUpdatedValue;
+    }
+
     public boolean isOrganizationConnectionAdded() {
         return value instanceof OrganizationConnectionAddedValue;
     }
@@ -238,12 +287,32 @@ public final class EventStreamSubscribeEventsResponseContent {
         return value instanceof OrganizationUpdatedValue;
     }
 
+    public boolean isRoleCreated() {
+        return value instanceof RoleCreatedValue;
+    }
+
+    public boolean isRoleDeleted() {
+        return value instanceof RoleDeletedValue;
+    }
+
+    public boolean isRoleUpdated() {
+        return value instanceof RoleUpdatedValue;
+    }
+
     public boolean isUserCreated() {
         return value instanceof UserCreatedValue;
     }
 
     public boolean isUserDeleted() {
         return value instanceof UserDeletedValue;
+    }
+
+    public boolean isUserRoleAssigned() {
+        return value instanceof UserRoleAssignedValue;
+    }
+
+    public boolean isUserRoleDeleted() {
+        return value instanceof UserRoleDeletedValue;
     }
 
     public boolean isUserUpdated() {
@@ -332,6 +401,27 @@ public final class EventStreamSubscribeEventsResponseContent {
         return Optional.empty();
     }
 
+    public Optional<EventStreamCloudEventOrgClientAdded> getOrganizationClientAdded() {
+        if (isOrganizationClientAdded()) {
+            return Optional.of(((OrganizationClientAddedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventOrgClientRemoved> getOrganizationClientRemoved() {
+        if (isOrganizationClientRemoved()) {
+            return Optional.of(((OrganizationClientRemovedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventOrgClientUpdated> getOrganizationClientUpdated() {
+        if (isOrganizationClientUpdated()) {
+            return Optional.of(((OrganizationClientUpdatedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
     public Optional<EventStreamCloudEventOrgConnectionAdded> getOrganizationConnectionAdded() {
         if (isOrganizationConnectionAdded()) {
             return Optional.of(((OrganizationConnectionAddedValue) value).value);
@@ -416,6 +506,27 @@ public final class EventStreamSubscribeEventsResponseContent {
         return Optional.empty();
     }
 
+    public Optional<EventStreamCloudEventRoleCreated> getRoleCreated() {
+        if (isRoleCreated()) {
+            return Optional.of(((RoleCreatedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventRoleDeleted> getRoleDeleted() {
+        if (isRoleDeleted()) {
+            return Optional.of(((RoleDeletedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventRoleUpdated> getRoleUpdated() {
+        if (isRoleUpdated()) {
+            return Optional.of(((RoleUpdatedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
     public Optional<EventStreamCloudEventUserCreated> getUserCreated() {
         if (isUserCreated()) {
             return Optional.of(((UserCreatedValue) value).value);
@@ -426,6 +537,20 @@ public final class EventStreamSubscribeEventsResponseContent {
     public Optional<EventStreamCloudEventUserDeleted> getUserDeleted() {
         if (isUserDeleted()) {
             return Optional.of(((UserDeletedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventUserRoleAssigned> getUserRoleAssigned() {
+        if (isUserRoleAssigned()) {
+            return Optional.of(((UserRoleAssignedValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<EventStreamCloudEventUserRoleDeleted> getUserRoleDeleted() {
+        if (isUserRoleDeleted()) {
+            return Optional.of(((UserRoleDeletedValue) value).value);
         }
         return Optional.empty();
     }
@@ -501,6 +626,12 @@ public final class EventStreamSubscribeEventsResponseContent {
 
         T visitGroupUpdated(EventStreamCloudEventGroupUpdated groupUpdated);
 
+        T visitOrganizationClientAdded(EventStreamCloudEventOrgClientAdded organizationClientAdded);
+
+        T visitOrganizationClientRemoved(EventStreamCloudEventOrgClientRemoved organizationClientRemoved);
+
+        T visitOrganizationClientUpdated(EventStreamCloudEventOrgClientUpdated organizationClientUpdated);
+
         T visitOrganizationConnectionAdded(EventStreamCloudEventOrgConnectionAdded organizationConnectionAdded);
 
         T visitOrganizationConnectionRemoved(EventStreamCloudEventOrgConnectionRemoved organizationConnectionRemoved);
@@ -526,9 +657,19 @@ public final class EventStreamSubscribeEventsResponseContent {
 
         T visitOrganizationUpdated(EventStreamCloudEventOrgUpdated organizationUpdated);
 
+        T visitRoleCreated(EventStreamCloudEventRoleCreated roleCreated);
+
+        T visitRoleDeleted(EventStreamCloudEventRoleDeleted roleDeleted);
+
+        T visitRoleUpdated(EventStreamCloudEventRoleUpdated roleUpdated);
+
         T visitUserCreated(EventStreamCloudEventUserCreated userCreated);
 
         T visitUserDeleted(EventStreamCloudEventUserDeleted userDeleted);
+
+        T visitUserRoleAssigned(EventStreamCloudEventUserRoleAssigned userRoleAssigned);
+
+        T visitUserRoleDeleted(EventStreamCloudEventUserRoleDeleted userRoleDeleted);
 
         T visitUserUpdated(EventStreamCloudEventUserUpdated userUpdated);
 
@@ -551,6 +692,9 @@ public final class EventStreamSubscribeEventsResponseContent {
         @JsonSubTypes.Type(GroupRoleAssignedValue.class),
         @JsonSubTypes.Type(GroupRoleDeletedValue.class),
         @JsonSubTypes.Type(GroupUpdatedValue.class),
+        @JsonSubTypes.Type(OrganizationClientAddedValue.class),
+        @JsonSubTypes.Type(OrganizationClientRemovedValue.class),
+        @JsonSubTypes.Type(OrganizationClientUpdatedValue.class),
         @JsonSubTypes.Type(OrganizationConnectionAddedValue.class),
         @JsonSubTypes.Type(OrganizationConnectionRemovedValue.class),
         @JsonSubTypes.Type(OrganizationConnectionUpdatedValue.class),
@@ -563,8 +707,13 @@ public final class EventStreamSubscribeEventsResponseContent {
         @JsonSubTypes.Type(OrganizationMemberRoleAssignedValue.class),
         @JsonSubTypes.Type(OrganizationMemberRoleDeletedValue.class),
         @JsonSubTypes.Type(OrganizationUpdatedValue.class),
+        @JsonSubTypes.Type(RoleCreatedValue.class),
+        @JsonSubTypes.Type(RoleDeletedValue.class),
+        @JsonSubTypes.Type(RoleUpdatedValue.class),
         @JsonSubTypes.Type(UserCreatedValue.class),
         @JsonSubTypes.Type(UserDeletedValue.class),
+        @JsonSubTypes.Type(UserRoleAssignedValue.class),
+        @JsonSubTypes.Type(UserRoleDeletedValue.class),
         @JsonSubTypes.Type(UserUpdatedValue.class),
         @JsonSubTypes.Type(ErrorValue.class),
         @JsonSubTypes.Type(OffsetOnlyValue.class)
@@ -960,6 +1109,126 @@ public final class EventStreamSubscribeEventsResponseContent {
         }
 
         private boolean equalTo(GroupUpdatedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("organization.client.added")
+    @JsonIgnoreProperties("type")
+    private static final class OrganizationClientAddedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventOrgClientAdded value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private OrganizationClientAddedValue() {}
+
+        private OrganizationClientAddedValue(EventStreamCloudEventOrgClientAdded value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitOrganizationClientAdded(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof OrganizationClientAddedValue && equalTo((OrganizationClientAddedValue) other);
+        }
+
+        private boolean equalTo(OrganizationClientAddedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("organization.client.removed")
+    @JsonIgnoreProperties("type")
+    private static final class OrganizationClientRemovedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventOrgClientRemoved value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private OrganizationClientRemovedValue() {}
+
+        private OrganizationClientRemovedValue(EventStreamCloudEventOrgClientRemoved value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitOrganizationClientRemoved(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof OrganizationClientRemovedValue && equalTo((OrganizationClientRemovedValue) other);
+        }
+
+        private boolean equalTo(OrganizationClientRemovedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("organization.client.updated")
+    @JsonIgnoreProperties("type")
+    private static final class OrganizationClientUpdatedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventOrgClientUpdated value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private OrganizationClientUpdatedValue() {}
+
+        private OrganizationClientUpdatedValue(EventStreamCloudEventOrgClientUpdated value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitOrganizationClientUpdated(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof OrganizationClientUpdatedValue && equalTo((OrganizationClientUpdatedValue) other);
+        }
+
+        private boolean equalTo(OrganizationClientUpdatedValue other) {
             return value.equals(other.value);
         }
 
@@ -1461,6 +1730,126 @@ public final class EventStreamSubscribeEventsResponseContent {
         }
     }
 
+    @JsonTypeName("role.created")
+    @JsonIgnoreProperties("type")
+    private static final class RoleCreatedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventRoleCreated value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private RoleCreatedValue() {}
+
+        private RoleCreatedValue(EventStreamCloudEventRoleCreated value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitRoleCreated(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof RoleCreatedValue && equalTo((RoleCreatedValue) other);
+        }
+
+        private boolean equalTo(RoleCreatedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("role.deleted")
+    @JsonIgnoreProperties("type")
+    private static final class RoleDeletedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventRoleDeleted value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private RoleDeletedValue() {}
+
+        private RoleDeletedValue(EventStreamCloudEventRoleDeleted value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitRoleDeleted(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof RoleDeletedValue && equalTo((RoleDeletedValue) other);
+        }
+
+        private boolean equalTo(RoleDeletedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("role.updated")
+    @JsonIgnoreProperties("type")
+    private static final class RoleUpdatedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventRoleUpdated value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private RoleUpdatedValue() {}
+
+        private RoleUpdatedValue(EventStreamCloudEventRoleUpdated value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitRoleUpdated(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof RoleUpdatedValue && equalTo((RoleUpdatedValue) other);
+        }
+
+        private boolean equalTo(RoleUpdatedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
     @JsonTypeName("user.created")
     @JsonIgnoreProperties("type")
     private static final class UserCreatedValue implements Value {
@@ -1527,6 +1916,86 @@ public final class EventStreamSubscribeEventsResponseContent {
         }
 
         private boolean equalTo(UserDeletedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("user.role.assigned")
+    @JsonIgnoreProperties("type")
+    private static final class UserRoleAssignedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventUserRoleAssigned value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private UserRoleAssignedValue() {}
+
+        private UserRoleAssignedValue(EventStreamCloudEventUserRoleAssigned value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitUserRoleAssigned(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof UserRoleAssignedValue && equalTo((UserRoleAssignedValue) other);
+        }
+
+        private boolean equalTo(UserRoleAssignedValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "EventStreamSubscribeEventsResponseContent{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("user.role.deleted")
+    @JsonIgnoreProperties("type")
+    private static final class UserRoleDeletedValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private EventStreamCloudEventUserRoleDeleted value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private UserRoleDeletedValue() {}
+
+        private UserRoleDeletedValue(EventStreamCloudEventUserRoleDeleted value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitUserRoleDeleted(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof UserRoleDeletedValue && equalTo((UserRoleDeletedValue) other);
+        }
+
+        private boolean equalTo(UserRoleDeletedValue other) {
             return value.equals(other.value);
         }
 

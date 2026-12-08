@@ -66,6 +66,7 @@ public class ClientsWireTest {
                         .appType("app_type")
                         .externalClientId("external_client_id")
                         .agentId("agent_id")
+                        .workloadIdentityIssuerId("workload_identity_issuer_id")
                         .q("q")
                         .build());
         RecordedRequest request = server.takeRequest();

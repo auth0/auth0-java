@@ -36,6 +36,8 @@ public final class CreateConnectionProfileRequestContent {
 
     private final Optional<ConnectionProfileProvisioning> provisioning;
 
+    private final Optional<ConnectionProfileDomainAliasesConfig> domainAliasesConfig;
+
     private final Optional<ConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApp;
 
     private final Map<String, Object> additionalProperties;
@@ -48,6 +50,7 @@ public final class CreateConnectionProfileRequestContent {
             Optional<ConnectionProfileConfig> connectionConfig,
             Optional<ConnectionProfileStrategyOverrides> strategyOverrides,
             Optional<ConnectionProfileProvisioning> provisioning,
+            Optional<ConnectionProfileDomainAliasesConfig> domainAliasesConfig,
             Optional<ConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApp,
             Map<String, Object> additionalProperties) {
         this.name = name;
@@ -57,6 +60,7 @@ public final class CreateConnectionProfileRequestContent {
         this.connectionConfig = connectionConfig;
         this.strategyOverrides = strategyOverrides;
         this.provisioning = provisioning;
+        this.domainAliasesConfig = domainAliasesConfig;
         this.crossAppAccessResourceApp = crossAppAccessResourceApp;
         this.additionalProperties = additionalProperties;
     }
@@ -96,6 +100,11 @@ public final class CreateConnectionProfileRequestContent {
         return provisioning;
     }
 
+    @JsonProperty("domain_aliases_config")
+    public Optional<ConnectionProfileDomainAliasesConfig> getDomainAliasesConfig() {
+        return domainAliasesConfig;
+    }
+
     @JsonProperty("cross_app_access_resource_app")
     public Optional<ConnectionProfileCrossAppAccessResourceApp> getCrossAppAccessResourceApp() {
         return crossAppAccessResourceApp;
@@ -121,6 +130,7 @@ public final class CreateConnectionProfileRequestContent {
                 && connectionConfig.equals(other.connectionConfig)
                 && strategyOverrides.equals(other.strategyOverrides)
                 && provisioning.equals(other.provisioning)
+                && domainAliasesConfig.equals(other.domainAliasesConfig)
                 && crossAppAccessResourceApp.equals(other.crossAppAccessResourceApp);
     }
 
@@ -134,6 +144,7 @@ public final class CreateConnectionProfileRequestContent {
                 this.connectionConfig,
                 this.strategyOverrides,
                 this.provisioning,
+                this.domainAliasesConfig,
                 this.crossAppAccessResourceApp);
     }
 
@@ -183,6 +194,10 @@ public final class CreateConnectionProfileRequestContent {
 
         _FinalStage provisioning(ConnectionProfileProvisioning provisioning);
 
+        _FinalStage domainAliasesConfig(Optional<ConnectionProfileDomainAliasesConfig> domainAliasesConfig);
+
+        _FinalStage domainAliasesConfig(ConnectionProfileDomainAliasesConfig domainAliasesConfig);
+
         _FinalStage crossAppAccessResourceApp(
                 Optional<ConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApp);
 
@@ -194,6 +209,8 @@ public final class CreateConnectionProfileRequestContent {
         private String name;
 
         private Optional<ConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApp = Optional.empty();
+
+        private Optional<ConnectionProfileDomainAliasesConfig> domainAliasesConfig = Optional.empty();
 
         private Optional<ConnectionProfileProvisioning> provisioning = Optional.empty();
 
@@ -221,6 +238,7 @@ public final class CreateConnectionProfileRequestContent {
             connectionConfig(other.getConnectionConfig());
             strategyOverrides(other.getStrategyOverrides());
             provisioning(other.getProvisioning());
+            domainAliasesConfig(other.getDomainAliasesConfig());
             crossAppAccessResourceApp(other.getCrossAppAccessResourceApp());
             return this;
         }
@@ -244,6 +262,19 @@ public final class CreateConnectionProfileRequestContent {
         public _FinalStage crossAppAccessResourceApp(
                 Optional<ConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApp) {
             this.crossAppAccessResourceApp = crossAppAccessResourceApp;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage domainAliasesConfig(ConnectionProfileDomainAliasesConfig domainAliasesConfig) {
+            this.domainAliasesConfig = Optional.ofNullable(domainAliasesConfig);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "domain_aliases_config", nulls = Nulls.SKIP)
+        public _FinalStage domainAliasesConfig(Optional<ConnectionProfileDomainAliasesConfig> domainAliasesConfig) {
+            this.domainAliasesConfig = domainAliasesConfig;
             return this;
         }
 
@@ -335,6 +366,7 @@ public final class CreateConnectionProfileRequestContent {
                     connectionConfig,
                     strategyOverrides,
                     provisioning,
+                    domainAliasesConfig,
                     crossAppAccessResourceApp,
                     additionalProperties);
         }
