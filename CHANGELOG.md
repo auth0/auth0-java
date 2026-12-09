@@ -1,5 +1,22 @@
 # Change Log
 
+## [5.7.0](https://github.com/auth0/auth0-java/tree/5.7.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/auth0-java/compare/5.6.0...5.7.0)
+
+**Added**
+- feat: add Metric Streams, Organization Templates and Workload Identity Issuers [\#955](https://github.com/auth0/auth0-java/pull/955) ([fern-api[bot]](https://github.com/apps/fern-api))
+    - **Metric Streams:** adds the `metricStreams()` client (list, create, get, update, delete) with Datadog, CloudWatch and OTLP destinations.
+    - **Organization Templates:** adds the `organizationTemplates()` client (list, create, get, update, `listOrganizations`) and `organizations().organizationTemplate()` to get, assign and unassign the template of an organization.
+    - **Workload Identity Issuers:** adds the `workloadIdentityIssuers()` client (list, create, get, update, delete), the `workload_federation` client authentication method, and a `workload_identity_issuer_id` filter on `clients().list`.
+    - **Event Streams:** adds cloud-event types for `org.client.added|removed|updated`, `role.created|updated|deleted` and `user.role.assigned|deleted`, and `is_app_entitlement_active` on the org events.
+    - **Other:** adds `subject_type` and `allow_all_scopes` to organization client grants, `created_at` and `updated_at` to phone templates (plus `reset(id)` overloads), `domain_aliases_config` to connection profiles, and `total_is_capped` to role lists.
+
+**Breaking changes**
+- feat: add Metric Streams, Organization Templates and Workload Identity Issuers [\#955](https://github.com/auth0/auth0-java/pull/955) ([fern-api[bot]](https://github.com/apps/fern-api))
+    - **`ResetPhoneTemplateRequestContent` moved** from `com.auth0.client.mgmt.types` to `com.auth0.client.mgmt.branding.phone.types`, and is now an empty object with a builder instead of a wrapped `Object` alias (`core/WrappedAlias` is removed). Update the import, or use the new `reset(id)` overload.
+    - **Branding theme `displayName` is now optional.** `getDisplayName()` returns `Optional<String>` instead of `String` on the get, create, update and get-default responses, so callers must unwrap the `Optional`.
+    - **`AssociateOrganizationClientGrantResponseContent.getId()` is replaced by `getGrantId()`** (JSON `grant_id`). The API returns `grant_id` and never returned `id`, so `getId()` was always empty.
+
 ## [5.6.0](https://github.com/auth0/auth0-java/tree/5.6.0) (2026-11-23)
 [Full Changelog](https://github.com/auth0/auth0-java/compare/5.5.0...5.6.0)
 
