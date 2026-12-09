@@ -17,11 +17,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = AssociateOrganizationClientGrantResponseContent.Builder.class)
 public final class AssociateOrganizationClientGrantResponseContent {
-    private final Optional<String> id;
+    private final Optional<String> grantId;
 
     private final Optional<String> clientId;
 
@@ -33,31 +34,39 @@ public final class AssociateOrganizationClientGrantResponseContent {
 
     private final Optional<Boolean> allowAnyOrganization;
 
+    private final ClientGrantSubjectTypeEnum subjectType;
+
+    private final Optional<Boolean> allowAllScopes;
+
     private final Map<String, Object> additionalProperties;
 
     private AssociateOrganizationClientGrantResponseContent(
-            Optional<String> id,
+            Optional<String> grantId,
             Optional<String> clientId,
             Optional<String> audience,
             Optional<List<String>> scope,
             Optional<OrganizationUsageEnum> organizationUsage,
             Optional<Boolean> allowAnyOrganization,
+            ClientGrantSubjectTypeEnum subjectType,
+            Optional<Boolean> allowAllScopes,
             Map<String, Object> additionalProperties) {
-        this.id = id;
+        this.grantId = grantId;
         this.clientId = clientId;
         this.audience = audience;
         this.scope = scope;
         this.organizationUsage = organizationUsage;
         this.allowAnyOrganization = allowAnyOrganization;
+        this.subjectType = subjectType;
+        this.allowAllScopes = allowAllScopes;
         this.additionalProperties = additionalProperties;
     }
 
     /**
      * @return ID of the client grant.
      */
-    @JsonProperty("id")
-    public Optional<String> getId() {
-        return id;
+    @JsonProperty("grant_id")
+    public Optional<String> getGrantId() {
+        return grantId;
     }
 
     /**
@@ -97,6 +106,19 @@ public final class AssociateOrganizationClientGrantResponseContent {
         return allowAnyOrganization;
     }
 
+    @JsonProperty("subject_type")
+    public ClientGrantSubjectTypeEnum getSubjectType() {
+        return subjectType;
+    }
+
+    /**
+     * @return If enabled, all scopes configured on the resource server are allowed for this grant.
+     */
+    @JsonProperty("allow_all_scopes")
+    public Optional<Boolean> getAllowAllScopes() {
+        return allowAllScopes;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -110,18 +132,27 @@ public final class AssociateOrganizationClientGrantResponseContent {
     }
 
     private boolean equalTo(AssociateOrganizationClientGrantResponseContent other) {
-        return id.equals(other.id)
+        return grantId.equals(other.grantId)
                 && clientId.equals(other.clientId)
                 && audience.equals(other.audience)
                 && scope.equals(other.scope)
                 && organizationUsage.equals(other.organizationUsage)
-                && allowAnyOrganization.equals(other.allowAnyOrganization);
+                && allowAnyOrganization.equals(other.allowAnyOrganization)
+                && subjectType.equals(other.subjectType)
+                && allowAllScopes.equals(other.allowAllScopes);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.id, this.clientId, this.audience, this.scope, this.organizationUsage, this.allowAnyOrganization);
+                this.grantId,
+                this.clientId,
+                this.audience,
+                this.scope,
+                this.organizationUsage,
+                this.allowAnyOrganization,
+                this.subjectType,
+                this.allowAllScopes);
     }
 
     @java.lang.Override
@@ -129,130 +160,267 @@ public final class AssociateOrganizationClientGrantResponseContent {
         return ObjectMappers.stringify(this);
     }
 
-    public static Builder builder() {
+    public static SubjectTypeStage builder() {
         return new Builder();
     }
 
+    public interface SubjectTypeStage {
+        _FinalStage subjectType(@NotNull ClientGrantSubjectTypeEnum subjectType);
+
+        Builder from(AssociateOrganizationClientGrantResponseContent other);
+    }
+
+    public interface _FinalStage {
+        AssociateOrganizationClientGrantResponseContent build();
+
+        _FinalStage additionalProperty(String key, Object value);
+
+        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>ID of the client grant.</p>
+         */
+        _FinalStage grantId(Optional<String> grantId);
+
+        _FinalStage grantId(String grantId);
+
+        /**
+         * <p>ID of the client.</p>
+         */
+        _FinalStage clientId(Optional<String> clientId);
+
+        _FinalStage clientId(String clientId);
+
+        /**
+         * <p>The audience (API identifier) of this client grant</p>
+         */
+        _FinalStage audience(Optional<String> audience);
+
+        _FinalStage audience(String audience);
+
+        /**
+         * <p>Scopes allowed for this client grant.</p>
+         */
+        _FinalStage scope(Optional<List<String>> scope);
+
+        _FinalStage scope(List<String> scope);
+
+        _FinalStage organizationUsage(Optional<OrganizationUsageEnum> organizationUsage);
+
+        _FinalStage organizationUsage(OrganizationUsageEnum organizationUsage);
+
+        /**
+         * <p>If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.</p>
+         */
+        _FinalStage allowAnyOrganization(Optional<Boolean> allowAnyOrganization);
+
+        _FinalStage allowAnyOrganization(Boolean allowAnyOrganization);
+
+        /**
+         * <p>If enabled, all scopes configured on the resource server are allowed for this grant.</p>
+         */
+        _FinalStage allowAllScopes(Optional<Boolean> allowAllScopes);
+
+        _FinalStage allowAllScopes(Boolean allowAllScopes);
+    }
+
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder {
-        private Optional<String> id = Optional.empty();
+    public static final class Builder implements SubjectTypeStage, _FinalStage {
+        private ClientGrantSubjectTypeEnum subjectType;
 
-        private Optional<String> clientId = Optional.empty();
+        private Optional<Boolean> allowAllScopes = Optional.empty();
 
-        private Optional<String> audience = Optional.empty();
-
-        private Optional<List<String>> scope = Optional.empty();
+        private Optional<Boolean> allowAnyOrganization = Optional.empty();
 
         private Optional<OrganizationUsageEnum> organizationUsage = Optional.empty();
 
-        private Optional<Boolean> allowAnyOrganization = Optional.empty();
+        private Optional<List<String>> scope = Optional.empty();
+
+        private Optional<String> audience = Optional.empty();
+
+        private Optional<String> clientId = Optional.empty();
+
+        private Optional<String> grantId = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
+        @java.lang.Override
         public Builder from(AssociateOrganizationClientGrantResponseContent other) {
-            id(other.getId());
+            grantId(other.getGrantId());
             clientId(other.getClientId());
             audience(other.getAudience());
             scope(other.getScope());
             organizationUsage(other.getOrganizationUsage());
             allowAnyOrganization(other.getAllowAnyOrganization());
+            subjectType(other.getSubjectType());
+            allowAllScopes(other.getAllowAllScopes());
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("subject_type")
+        public _FinalStage subjectType(@NotNull ClientGrantSubjectTypeEnum subjectType) {
+            this.subjectType = Objects.requireNonNull(subjectType, "subjectType must not be null");
             return this;
         }
 
         /**
-         * <p>ID of the client grant.</p>
+         * <p>If enabled, all scopes configured on the resource server are allowed for this grant.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @JsonSetter(value = "id", nulls = Nulls.SKIP)
-        public Builder id(Optional<String> id) {
-            this.id = id;
-            return this;
-        }
-
-        public Builder id(String id) {
-            this.id = Optional.ofNullable(id);
+        @java.lang.Override
+        public _FinalStage allowAllScopes(Boolean allowAllScopes) {
+            this.allowAllScopes = Optional.ofNullable(allowAllScopes);
             return this;
         }
 
         /**
-         * <p>ID of the client.</p>
+         * <p>If enabled, all scopes configured on the resource server are allowed for this grant.</p>
          */
-        @JsonSetter(value = "client_id", nulls = Nulls.SKIP)
-        public Builder clientId(Optional<String> clientId) {
-            this.clientId = clientId;
-            return this;
-        }
-
-        public Builder clientId(String clientId) {
-            this.clientId = Optional.ofNullable(clientId);
+        @java.lang.Override
+        @JsonSetter(value = "allow_all_scopes", nulls = Nulls.SKIP)
+        public _FinalStage allowAllScopes(Optional<Boolean> allowAllScopes) {
+            this.allowAllScopes = allowAllScopes;
             return this;
         }
 
         /**
-         * <p>The audience (API identifier) of this client grant</p>
+         * <p>If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @JsonSetter(value = "audience", nulls = Nulls.SKIP)
-        public Builder audience(Optional<String> audience) {
-            this.audience = audience;
-            return this;
-        }
-
-        public Builder audience(String audience) {
-            this.audience = Optional.ofNullable(audience);
-            return this;
-        }
-
-        /**
-         * <p>Scopes allowed for this client grant.</p>
-         */
-        @JsonSetter(value = "scope", nulls = Nulls.SKIP)
-        public Builder scope(Optional<List<String>> scope) {
-            this.scope = scope;
-            return this;
-        }
-
-        public Builder scope(List<String> scope) {
-            this.scope = Optional.ofNullable(scope);
-            return this;
-        }
-
-        @JsonSetter(value = "organization_usage", nulls = Nulls.SKIP)
-        public Builder organizationUsage(Optional<OrganizationUsageEnum> organizationUsage) {
-            this.organizationUsage = organizationUsage;
-            return this;
-        }
-
-        public Builder organizationUsage(OrganizationUsageEnum organizationUsage) {
-            this.organizationUsage = Optional.ofNullable(organizationUsage);
+        @java.lang.Override
+        public _FinalStage allowAnyOrganization(Boolean allowAnyOrganization) {
+            this.allowAnyOrganization = Optional.ofNullable(allowAnyOrganization);
             return this;
         }
 
         /**
          * <p>If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.</p>
          */
+        @java.lang.Override
         @JsonSetter(value = "allow_any_organization", nulls = Nulls.SKIP)
-        public Builder allowAnyOrganization(Optional<Boolean> allowAnyOrganization) {
+        public _FinalStage allowAnyOrganization(Optional<Boolean> allowAnyOrganization) {
             this.allowAnyOrganization = allowAnyOrganization;
             return this;
         }
 
-        public Builder allowAnyOrganization(Boolean allowAnyOrganization) {
-            this.allowAnyOrganization = Optional.ofNullable(allowAnyOrganization);
+        @java.lang.Override
+        public _FinalStage organizationUsage(OrganizationUsageEnum organizationUsage) {
+            this.organizationUsage = Optional.ofNullable(organizationUsage);
             return this;
         }
 
-        public AssociateOrganizationClientGrantResponseContent build() {
-            return new AssociateOrganizationClientGrantResponseContent(
-                    id, clientId, audience, scope, organizationUsage, allowAnyOrganization, additionalProperties);
+        @java.lang.Override
+        @JsonSetter(value = "organization_usage", nulls = Nulls.SKIP)
+        public _FinalStage organizationUsage(Optional<OrganizationUsageEnum> organizationUsage) {
+            this.organizationUsage = organizationUsage;
+            return this;
         }
 
+        /**
+         * <p>Scopes allowed for this client grant.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scope(List<String> scope) {
+            this.scope = Optional.ofNullable(scope);
+            return this;
+        }
+
+        /**
+         * <p>Scopes allowed for this client grant.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scope", nulls = Nulls.SKIP)
+        public _FinalStage scope(Optional<List<String>> scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * <p>The audience (API identifier) of this client grant</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage audience(String audience) {
+            this.audience = Optional.ofNullable(audience);
+            return this;
+        }
+
+        /**
+         * <p>The audience (API identifier) of this client grant</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "audience", nulls = Nulls.SKIP)
+        public _FinalStage audience(Optional<String> audience) {
+            this.audience = audience;
+            return this;
+        }
+
+        /**
+         * <p>ID of the client.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage clientId(String clientId) {
+            this.clientId = Optional.ofNullable(clientId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the client.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "client_id", nulls = Nulls.SKIP)
+        public _FinalStage clientId(Optional<String> clientId) {
+            this.clientId = clientId;
+            return this;
+        }
+
+        /**
+         * <p>ID of the client grant.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage grantId(String grantId) {
+            this.grantId = Optional.ofNullable(grantId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the client grant.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "grant_id", nulls = Nulls.SKIP)
+        public _FinalStage grantId(Optional<String> grantId) {
+            this.grantId = grantId;
+            return this;
+        }
+
+        @java.lang.Override
+        public AssociateOrganizationClientGrantResponseContent build() {
+            return new AssociateOrganizationClientGrantResponseContent(
+                    grantId,
+                    clientId,
+                    audience,
+                    scope,
+                    organizationUsage,
+                    allowAnyOrganization,
+                    subjectType,
+                    allowAllScopes,
+                    additionalProperties);
+        }
+
+        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
+        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

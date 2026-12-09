@@ -3,18 +3,17 @@ package com.auth0.client.mgmt;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateTestNotificationRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.ListPhoneTemplatesRequestParameters;
+import com.auth0.client.mgmt.branding.phone.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.UpdatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.core.ObjectMappers;
 import com.auth0.client.mgmt.types.CreatePhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.CreatePhoneTemplateTestNotificationResponseContent;
 import com.auth0.client.mgmt.types.GetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.ListPhoneTemplatesResponseContent;
-import com.auth0.client.mgmt.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.types.ResetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.UpdatePhoneTemplateResponseContent;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.HashMap;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
@@ -49,7 +48,7 @@ public class BrandingPhoneTemplatesWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"templates\":[{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{},\"type\":\"otp_verify\",\"disabled\":true}]}"));
+                                "{\"templates\":[{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{},\"type\":\"otp_verify\",\"disabled\":true,\"created_at\":\"2024-01-15T09:30:00Z\",\"updated_at\":\"2024-01-15T09:30:00Z\"}]}"));
         ListPhoneTemplatesResponseContent response = client.branding()
                 .phone()
                 .templates()
@@ -73,7 +72,9 @@ public class BrandingPhoneTemplatesWireTest {
                 + "      \"tenant\": \"tenant\",\n"
                 + "      \"content\": {},\n"
                 + "      \"type\": \"otp_verify\",\n"
-                + "      \"disabled\": true\n"
+                + "      \"disabled\": true,\n"
+                + "      \"created_at\": \"2024-01-15T09:30:00Z\",\n"
+                + "      \"updated_at\": \"2024-01-15T09:30:00Z\"\n"
                 + "    }\n"
                 + "  ]\n"
                 + "}";
@@ -114,7 +115,7 @@ public class BrandingPhoneTemplatesWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true}"));
+                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true,\"created_at\":\"2024-01-15T09:30:00Z\",\"updated_at\":\"2024-01-15T09:30:00Z\"}"));
         CreatePhoneTemplateResponseContent response = client.branding()
                 .phone()
                 .templates()
@@ -170,7 +171,9 @@ public class BrandingPhoneTemplatesWireTest {
                 + "    }\n"
                 + "  },\n"
                 + "  \"type\": \"otp_verify\",\n"
-                + "  \"disabled\": true\n"
+                + "  \"disabled\": true,\n"
+                + "  \"created_at\": \"2024-01-15T09:30:00Z\",\n"
+                + "  \"updated_at\": \"2024-01-15T09:30:00Z\"\n"
                 + "}";
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
@@ -209,7 +212,7 @@ public class BrandingPhoneTemplatesWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true}"));
+                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true,\"created_at\":\"2024-01-15T09:30:00Z\",\"updated_at\":\"2024-01-15T09:30:00Z\"}"));
         GetPhoneTemplateResponseContent response =
                 client.branding().phone().templates().get("id");
         RecordedRequest request = server.takeRequest();
@@ -234,7 +237,9 @@ public class BrandingPhoneTemplatesWireTest {
                 + "    }\n"
                 + "  },\n"
                 + "  \"type\": \"otp_verify\",\n"
-                + "  \"disabled\": true\n"
+                + "  \"disabled\": true,\n"
+                + "  \"created_at\": \"2024-01-15T09:30:00Z\",\n"
+                + "  \"updated_at\": \"2024-01-15T09:30:00Z\"\n"
                 + "}";
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
@@ -282,7 +287,7 @@ public class BrandingPhoneTemplatesWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true}"));
+                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true,\"created_at\":\"2024-01-15T09:30:00Z\",\"updated_at\":\"2024-01-15T09:30:00Z\"}"));
         UpdatePhoneTemplateResponseContent response = client.branding()
                 .phone()
                 .templates()
@@ -338,7 +343,9 @@ public class BrandingPhoneTemplatesWireTest {
                 + "    }\n"
                 + "  },\n"
                 + "  \"type\": \"otp_verify\",\n"
-                + "  \"disabled\": true\n"
+                + "  \"disabled\": true,\n"
+                + "  \"created_at\": \"2024-01-15T09:30:00Z\",\n"
+                + "  \"updated_at\": \"2024-01-15T09:30:00Z\"\n"
                 + "}";
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
@@ -377,21 +384,17 @@ public class BrandingPhoneTemplatesWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"id\":\"x\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"x\",\"content\":{\"syntax\":\"syntax\",\"from\":\"x\",\"body\":{\"text\":\"x\",\"voice\":\"x\"}},\"type\":\"otp_verify\",\"disabled\":true}"));
+                                "{\"id\":\"id\",\"channel\":\"channel\",\"customizable\":true,\"tenant\":\"tenant\",\"content\":{\"syntax\":\"syntax\",\"from\":\"from\",\"body\":{\"text\":\"text\",\"voice\":\"voice\"}},\"type\":\"otp_verify\",\"disabled\":true,\"created_at\":\"2024-01-15T09:30:00Z\",\"updated_at\":\"2024-01-15T09:30:00Z\"}"));
         ResetPhoneTemplateResponseContent response = client.branding()
                 .phone()
                 .templates()
-                .reset("id", ResetPhoneTemplateRequestContent.of(new HashMap<String, Object>() {
-                    {
-                        put("key", "value");
-                    }
-                }));
+                .reset("id", ResetPhoneTemplateRequestContent.builder().build());
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("PATCH", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"key\": \"value\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -424,20 +427,22 @@ public class BrandingPhoneTemplatesWireTest {
         String actualResponseJson = objectMapper.writeValueAsString(response);
         String expectedResponseBody = ""
                 + "{\n"
-                + "  \"id\": \"x\",\n"
+                + "  \"id\": \"id\",\n"
                 + "  \"channel\": \"channel\",\n"
                 + "  \"customizable\": true,\n"
-                + "  \"tenant\": \"x\",\n"
+                + "  \"tenant\": \"tenant\",\n"
                 + "  \"content\": {\n"
                 + "    \"syntax\": \"syntax\",\n"
-                + "    \"from\": \"x\",\n"
+                + "    \"from\": \"from\",\n"
                 + "    \"body\": {\n"
-                + "      \"text\": \"x\",\n"
-                + "      \"voice\": \"x\"\n"
+                + "      \"text\": \"text\",\n"
+                + "      \"voice\": \"voice\"\n"
                 + "    }\n"
                 + "  },\n"
                 + "  \"type\": \"otp_verify\",\n"
-                + "  \"disabled\": true\n"
+                + "  \"disabled\": true,\n"
+                + "  \"created_at\": \"2024-01-15T09:30:00Z\",\n"
+                + "  \"updated_at\": \"2024-01-15T09:30:00Z\"\n"
                 + "}";
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);

@@ -42,6 +42,9 @@ public final class OauthScope {
 
     public static final OauthScope UPDATE_ROLES = new OauthScope(Value.UPDATE_ROLES, "update:roles");
 
+    public static final OauthScope READ_WORKLOAD_IDENTITY_ISSUERS =
+            new OauthScope(Value.READ_WORKLOAD_IDENTITY_ISSUERS, "read:workload_identity_issuers");
+
     public static final OauthScope CREATE_ORGANIZATIONS =
             new OauthScope(Value.CREATE_ORGANIZATIONS, "create:organizations");
 
@@ -278,6 +281,9 @@ public final class OauthScope {
 
     public static final OauthScope CREATE_FORMS = new OauthScope(Value.CREATE_FORMS, "create:forms");
 
+    public static final OauthScope DELETE_WORKLOAD_IDENTITY_ISSUERS =
+            new OauthScope(Value.DELETE_WORKLOAD_IDENTITY_ISSUERS, "delete:workload_identity_issuers");
+
     public static final OauthScope READ_CLIENT_SUMMARY =
             new OauthScope(Value.READ_CLIENT_SUMMARY, "read:client_summary");
 
@@ -385,6 +391,9 @@ public final class OauthScope {
     public static final OauthScope DELETE_EMAIL_PROVIDER =
             new OauthScope(Value.DELETE_EMAIL_PROVIDER, "delete:email_provider");
 
+    public static final OauthScope UPDATE_ORGANIZATION_TEMPLATES =
+            new OauthScope(Value.UPDATE_ORGANIZATION_TEMPLATES, "update:organization_templates");
+
     public static final OauthScope DELETE_CUSTOM_DOMAINS =
             new OauthScope(Value.DELETE_CUSTOM_DOMAINS, "delete:custom_domains");
 
@@ -408,6 +417,9 @@ public final class OauthScope {
     public static final OauthScope READ_CLIENT_PROFILES =
             new OauthScope(Value.READ_CLIENT_PROFILES, "read:client_profiles");
 
+    public static final OauthScope UPDATE_WORKLOAD_IDENTITY_ISSUERS =
+            new OauthScope(Value.UPDATE_WORKLOAD_IDENTITY_ISSUERS, "update:workload_identity_issuers");
+
     public static final OauthScope CREATE_HOOKS = new OauthScope(Value.CREATE_HOOKS, "create:hooks");
 
     public static final OauthScope READ_CLIENT_KEYS = new OauthScope(Value.READ_CLIENT_KEYS, "read:client_keys");
@@ -425,6 +437,9 @@ public final class OauthScope {
     public static final OauthScope UPDATE_HOOKS = new OauthScope(Value.UPDATE_HOOKS, "update:hooks");
 
     public static final OauthScope READ_MFA_POLICIES = new OauthScope(Value.READ_MFA_POLICIES, "read:mfa_policies");
+
+    public static final OauthScope CREATE_WORKLOAD_IDENTITY_ISSUERS =
+            new OauthScope(Value.CREATE_WORKLOAD_IDENTITY_ISSUERS, "create:workload_identity_issuers");
 
     public static final OauthScope CREATE_CONNECTION_PROFILES =
             new OauthScope(Value.CREATE_CONNECTION_PROFILES, "create:connection_profiles");
@@ -472,6 +487,9 @@ public final class OauthScope {
 
     public static final OauthScope DELETE_RULES_CONFIGS =
             new OauthScope(Value.DELETE_RULES_CONFIGS, "delete:rules_configs");
+
+    public static final OauthScope READ_ORGANIZATION_TEMPLATES =
+            new OauthScope(Value.READ_ORGANIZATION_TEMPLATES, "read:organization_templates");
 
     public static final OauthScope READ_USER_ATTRIBUTE_PROFILES =
             new OauthScope(Value.READ_USER_ATTRIBUTE_PROFILES, "read:user_attribute_profiles");
@@ -609,6 +627,9 @@ public final class OauthScope {
             new OauthScope(Value.UPDATE_CONNECTION_PROFILES, "update:connection_profiles");
 
     public static final OauthScope READ_PROMPTS = new OauthScope(Value.READ_PROMPTS, "read:prompts");
+
+    public static final OauthScope CREATE_ORGANIZATION_TEMPLATES =
+            new OauthScope(Value.CREATE_ORGANIZATION_TEMPLATES, "create:organization_templates");
 
     public static final OauthScope DELETE_PORTALS = new OauthScope(Value.DELETE_PORTALS, "delete:portals");
 
@@ -757,6 +778,8 @@ public final class OauthScope {
                 return visitor.visitReadScimToken();
             case UPDATE_ROLES:
                 return visitor.visitUpdateRoles();
+            case READ_WORKLOAD_IDENTITY_ISSUERS:
+                return visitor.visitReadWorkloadIdentityIssuers();
             case CREATE_ORGANIZATIONS:
                 return visitor.visitCreateOrganizations();
             case READ_CONNECTIONS:
@@ -931,6 +954,8 @@ public final class OauthScope {
                 return visitor.visitUpdateClientTokenVaultPrivilegedAccess();
             case CREATE_FORMS:
                 return visitor.visitCreateForms();
+            case DELETE_WORKLOAD_IDENTITY_ISSUERS:
+                return visitor.visitDeleteWorkloadIdentityIssuers();
             case READ_CLIENT_SUMMARY:
                 return visitor.visitReadClientSummary();
             case CREATE_AUTHENTICATION_METHODS:
@@ -1013,6 +1038,8 @@ public final class OauthScope {
                 return visitor.visitCreateGuardianEnrollmentTickets();
             case DELETE_EMAIL_PROVIDER:
                 return visitor.visitDeleteEmailProvider();
+            case UPDATE_ORGANIZATION_TEMPLATES:
+                return visitor.visitUpdateOrganizationTemplates();
             case DELETE_CUSTOM_DOMAINS:
                 return visitor.visitDeleteCustomDomains();
             case CREATE_NETWORK_ACLS:
@@ -1031,6 +1058,8 @@ public final class OauthScope {
                 return visitor.visitUpdateSessions();
             case READ_CLIENT_PROFILES:
                 return visitor.visitReadClientProfiles();
+            case UPDATE_WORKLOAD_IDENTITY_ISSUERS:
+                return visitor.visitUpdateWorkloadIdentityIssuers();
             case CREATE_HOOKS:
                 return visitor.visitCreateHooks();
             case READ_CLIENT_KEYS:
@@ -1047,6 +1076,8 @@ public final class OauthScope {
                 return visitor.visitUpdateHooks();
             case READ_MFA_POLICIES:
                 return visitor.visitReadMfaPolicies();
+            case CREATE_WORKLOAD_IDENTITY_ISSUERS:
+                return visitor.visitCreateWorkloadIdentityIssuers();
             case CREATE_CONNECTION_PROFILES:
                 return visitor.visitCreateConnectionProfiles();
             case CREATE_ACTIONS:
@@ -1081,6 +1112,8 @@ public final class OauthScope {
                 return visitor.visitCreateOrganizationConnections();
             case DELETE_RULES_CONFIGS:
                 return visitor.visitDeleteRulesConfigs();
+            case READ_ORGANIZATION_TEMPLATES:
+                return visitor.visitReadOrganizationTemplates();
             case READ_USER_ATTRIBUTE_PROFILES:
                 return visitor.visitReadUserAttributeProfiles();
             case READ_EMAIL_PROVIDER:
@@ -1183,6 +1216,8 @@ public final class OauthScope {
                 return visitor.visitUpdateConnectionProfiles();
             case READ_PROMPTS:
                 return visitor.visitReadPrompts();
+            case CREATE_ORGANIZATION_TEMPLATES:
+                return visitor.visitCreateOrganizationTemplates();
             case DELETE_PORTALS:
                 return visitor.visitDeletePortals();
             case UPDATE_USERS_APP_METADATA:
@@ -1284,6 +1319,8 @@ public final class OauthScope {
                 return READ_SCIM_TOKEN;
             case "update:roles":
                 return UPDATE_ROLES;
+            case "read:workload_identity_issuers":
+                return READ_WORKLOAD_IDENTITY_ISSUERS;
             case "create:organizations":
                 return CREATE_ORGANIZATIONS;
             case "read:connections":
@@ -1458,6 +1495,8 @@ public final class OauthScope {
                 return UPDATE_CLIENT_TOKEN_VAULT_PRIVILEGED_ACCESS;
             case "create:forms":
                 return CREATE_FORMS;
+            case "delete:workload_identity_issuers":
+                return DELETE_WORKLOAD_IDENTITY_ISSUERS;
             case "read:client_summary":
                 return READ_CLIENT_SUMMARY;
             case "create:authentication_methods":
@@ -1540,6 +1579,8 @@ public final class OauthScope {
                 return CREATE_GUARDIAN_ENROLLMENT_TICKETS;
             case "delete:email_provider":
                 return DELETE_EMAIL_PROVIDER;
+            case "update:organization_templates":
+                return UPDATE_ORGANIZATION_TEMPLATES;
             case "delete:custom_domains":
                 return DELETE_CUSTOM_DOMAINS;
             case "create:network_acls":
@@ -1558,6 +1599,8 @@ public final class OauthScope {
                 return UPDATE_SESSIONS;
             case "read:client_profiles":
                 return READ_CLIENT_PROFILES;
+            case "update:workload_identity_issuers":
+                return UPDATE_WORKLOAD_IDENTITY_ISSUERS;
             case "create:hooks":
                 return CREATE_HOOKS;
             case "read:client_keys":
@@ -1574,6 +1617,8 @@ public final class OauthScope {
                 return UPDATE_HOOKS;
             case "read:mfa_policies":
                 return READ_MFA_POLICIES;
+            case "create:workload_identity_issuers":
+                return CREATE_WORKLOAD_IDENTITY_ISSUERS;
             case "create:connection_profiles":
                 return CREATE_CONNECTION_PROFILES;
             case "create:actions":
@@ -1608,6 +1653,8 @@ public final class OauthScope {
                 return CREATE_ORGANIZATION_CONNECTIONS;
             case "delete:rules_configs":
                 return DELETE_RULES_CONFIGS;
+            case "read:organization_templates":
+                return READ_ORGANIZATION_TEMPLATES;
             case "read:user_attribute_profiles":
                 return READ_USER_ATTRIBUTE_PROFILES;
             case "read:email_provider":
@@ -1710,6 +1757,8 @@ public final class OauthScope {
                 return UPDATE_CONNECTION_PROFILES;
             case "read:prompts":
                 return READ_PROMPTS;
+            case "create:organization_templates":
+                return CREATE_ORGANIZATION_TEMPLATES;
             case "delete:portals":
                 return DELETE_PORTALS;
             case "update:users_app_metadata":
@@ -2276,6 +2325,14 @@ public final class OauthScope {
 
         DELETE_CLIENT_PROFILES,
 
+        CREATE_WORKLOAD_IDENTITY_ISSUERS,
+
+        READ_WORKLOAD_IDENTITY_ISSUERS,
+
+        UPDATE_WORKLOAD_IDENTITY_ISSUERS,
+
+        DELETE_WORKLOAD_IDENTITY_ISSUERS,
+
         CREATE_ORGANIZATION_CLIENTS,
 
         READ_ORGANIZATION_CLIENTS,
@@ -2283,6 +2340,12 @@ public final class OauthScope {
         UPDATE_ORGANIZATION_CLIENTS,
 
         DELETE_ORGANIZATION_CLIENTS,
+
+        CREATE_ORGANIZATION_TEMPLATES,
+
+        READ_ORGANIZATION_TEMPLATES,
+
+        UPDATE_ORGANIZATION_TEMPLATES,
 
         CREATE_PORTALS,
 
@@ -2798,6 +2861,14 @@ public final class OauthScope {
 
         T visitDeleteClientProfiles();
 
+        T visitCreateWorkloadIdentityIssuers();
+
+        T visitReadWorkloadIdentityIssuers();
+
+        T visitUpdateWorkloadIdentityIssuers();
+
+        T visitDeleteWorkloadIdentityIssuers();
+
         T visitCreateOrganizationClients();
 
         T visitReadOrganizationClients();
@@ -2805,6 +2876,12 @@ public final class OauthScope {
         T visitUpdateOrganizationClients();
 
         T visitDeleteOrganizationClients();
+
+        T visitCreateOrganizationTemplates();
+
+        T visitReadOrganizationTemplates();
+
+        T visitUpdateOrganizationTemplates();
 
         T visitCreatePortals();
 

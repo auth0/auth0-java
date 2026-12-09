@@ -54,6 +54,7 @@ public class AsyncRawRolesClient {
     /**
      * Retrieve a list of roles. Includes roles created in your tenant and, when <code>owner_id=auth0</code> is supplied, Auth0-managed System Roles.
      * <p><strong>Note</strong>: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.</p>
+     * <p><strong>Note</strong>: When <code>include_totals=true</code>, the response may include a <code>total_is_capped</code> boolean. When <code>true</code>, <code>total</code> is a lower bound and the actual number of roles may be greater.</p>
      */
     public CompletableFuture<ManagementApiHttpResponse<SyncPagingIterable<Role>>> list() {
         return list(ListRolesRequestParameters.builder().build());
@@ -62,6 +63,7 @@ public class AsyncRawRolesClient {
     /**
      * Retrieve a list of roles. Includes roles created in your tenant and, when <code>owner_id=auth0</code> is supplied, Auth0-managed System Roles.
      * <p><strong>Note</strong>: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.</p>
+     * <p><strong>Note</strong>: When <code>include_totals=true</code>, the response may include a <code>total_is_capped</code> boolean. When <code>true</code>, <code>total</code> is a lower bound and the actual number of roles may be greater.</p>
      */
     public CompletableFuture<ManagementApiHttpResponse<SyncPagingIterable<Role>>> list(RequestOptions requestOptions) {
         return list(ListRolesRequestParameters.builder().build(), requestOptions);
@@ -70,6 +72,7 @@ public class AsyncRawRolesClient {
     /**
      * Retrieve a list of roles. Includes roles created in your tenant and, when <code>owner_id=auth0</code> is supplied, Auth0-managed System Roles.
      * <p><strong>Note</strong>: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.</p>
+     * <p><strong>Note</strong>: When <code>include_totals=true</code>, the response may include a <code>total_is_capped</code> boolean. When <code>true</code>, <code>total</code> is a lower bound and the actual number of roles may be greater.</p>
      */
     public CompletableFuture<ManagementApiHttpResponse<SyncPagingIterable<Role>>> list(
             ListRolesRequestParameters request) {
@@ -79,6 +82,7 @@ public class AsyncRawRolesClient {
     /**
      * Retrieve a list of roles. Includes roles created in your tenant and, when <code>owner_id=auth0</code> is supplied, Auth0-managed System Roles.
      * <p><strong>Note</strong>: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.</p>
+     * <p><strong>Note</strong>: When <code>include_totals=true</code>, the response may include a <code>total_is_capped</code> boolean. When <code>true</code>, <code>total</code> is a lower bound and the actual number of roles may be greater.</p>
      */
     public CompletableFuture<ManagementApiHttpResponse<SyncPagingIterable<Role>>> list(
             ListRolesRequestParameters request, RequestOptions requestOptions) {

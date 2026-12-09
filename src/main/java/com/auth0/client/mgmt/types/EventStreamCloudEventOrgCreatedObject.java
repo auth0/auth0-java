@@ -31,6 +31,8 @@ public final class EventStreamCloudEventOrgCreatedObject {
 
     private final Optional<EventStreamCloudEventOrgCreatedObjectBranding> branding;
 
+    private final Optional<Boolean> isAppEntitlementActive;
+
     private final Map<String, Object> additionalProperties;
 
     private EventStreamCloudEventOrgCreatedObject(
@@ -39,12 +41,14 @@ public final class EventStreamCloudEventOrgCreatedObject {
             Optional<String> displayName,
             Optional<Map<String, Object>> metadata,
             Optional<EventStreamCloudEventOrgCreatedObjectBranding> branding,
+            Optional<Boolean> isAppEntitlementActive,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.id = id;
         this.displayName = displayName;
         this.metadata = metadata;
         this.branding = branding;
+        this.isAppEntitlementActive = isAppEntitlementActive;
         this.additionalProperties = additionalProperties;
     }
 
@@ -82,6 +86,14 @@ public final class EventStreamCloudEventOrgCreatedObject {
         return branding;
     }
 
+    /**
+     * @return Whether app entitlement is active for this organization.
+     */
+    @JsonProperty("is_app_entitlement_active")
+    public Optional<Boolean> getIsAppEntitlementActive() {
+        return isAppEntitlementActive;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -99,12 +111,14 @@ public final class EventStreamCloudEventOrgCreatedObject {
                 && id.equals(other.id)
                 && displayName.equals(other.displayName)
                 && metadata.equals(other.metadata)
-                && branding.equals(other.branding);
+                && branding.equals(other.branding)
+                && isAppEntitlementActive.equals(other.isAppEntitlementActive);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.name, this.id, this.displayName, this.metadata, this.branding);
+        return Objects.hash(
+                this.name, this.id, this.displayName, this.metadata, this.branding, this.isAppEntitlementActive);
     }
 
     @java.lang.Override
@@ -153,11 +167,20 @@ public final class EventStreamCloudEventOrgCreatedObject {
         _FinalStage branding(Optional<EventStreamCloudEventOrgCreatedObjectBranding> branding);
 
         _FinalStage branding(EventStreamCloudEventOrgCreatedObjectBranding branding);
+
+        /**
+         * <p>Whether app entitlement is active for this organization.</p>
+         */
+        _FinalStage isAppEntitlementActive(Optional<Boolean> isAppEntitlementActive);
+
+        _FinalStage isAppEntitlementActive(Boolean isAppEntitlementActive);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements IdStage, _FinalStage {
         private String id;
+
+        private Optional<Boolean> isAppEntitlementActive = Optional.empty();
 
         private Optional<EventStreamCloudEventOrgCreatedObjectBranding> branding = Optional.empty();
 
@@ -179,6 +202,7 @@ public final class EventStreamCloudEventOrgCreatedObject {
             displayName(other.getDisplayName());
             metadata(other.getMetadata());
             branding(other.getBranding());
+            isAppEntitlementActive(other.getIsAppEntitlementActive());
             return this;
         }
 
@@ -190,6 +214,26 @@ public final class EventStreamCloudEventOrgCreatedObject {
         @JsonSetter("id")
         public _FinalStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether app entitlement is active for this organization.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage isAppEntitlementActive(Boolean isAppEntitlementActive) {
+            this.isAppEntitlementActive = Optional.ofNullable(isAppEntitlementActive);
+            return this;
+        }
+
+        /**
+         * <p>Whether app entitlement is active for this organization.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "is_app_entitlement_active", nulls = Nulls.SKIP)
+        public _FinalStage isAppEntitlementActive(Optional<Boolean> isAppEntitlementActive) {
+            this.isAppEntitlementActive = isAppEntitlementActive;
             return this;
         }
 
@@ -262,7 +306,7 @@ public final class EventStreamCloudEventOrgCreatedObject {
         @java.lang.Override
         public EventStreamCloudEventOrgCreatedObject build() {
             return new EventStreamCloudEventOrgCreatedObject(
-                    name, id, displayName, metadata, branding, additionalProperties);
+                    name, id, displayName, metadata, branding, isAppEntitlementActive, additionalProperties);
         }
 
         @java.lang.Override

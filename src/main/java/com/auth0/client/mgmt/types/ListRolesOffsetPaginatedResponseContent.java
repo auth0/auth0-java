@@ -27,6 +27,8 @@ public final class ListRolesOffsetPaginatedResponseContent {
 
     private final double total;
 
+    private final Optional<Boolean> totalIsCapped;
+
     private final Optional<List<Role>> roles;
 
     private final Map<String, Object> additionalProperties;
@@ -35,11 +37,13 @@ public final class ListRolesOffsetPaginatedResponseContent {
             double start,
             double limit,
             double total,
+            Optional<Boolean> totalIsCapped,
             Optional<List<Role>> roles,
             Map<String, Object> additionalProperties) {
         this.start = start;
         this.limit = limit;
         this.total = total;
+        this.totalIsCapped = totalIsCapped;
         this.roles = roles;
         this.additionalProperties = additionalProperties;
     }
@@ -57,6 +61,14 @@ public final class ListRolesOffsetPaginatedResponseContent {
     @JsonProperty("total")
     public double getTotal() {
         return total;
+    }
+
+    /**
+     * @return True if counting stopped before reaching the true size of the result set, in which case <code>total</code> is a lower bound (the true size is <code>total</code> or greater). When false, <code>total</code> is the full count. This field may be omitted.
+     */
+    @JsonProperty("total_is_capped")
+    public Optional<Boolean> getTotalIsCapped() {
+        return totalIsCapped;
     }
 
     @JsonProperty("roles")
@@ -77,12 +89,16 @@ public final class ListRolesOffsetPaginatedResponseContent {
     }
 
     private boolean equalTo(ListRolesOffsetPaginatedResponseContent other) {
-        return start == other.start && limit == other.limit && total == other.total && roles.equals(other.roles);
+        return start == other.start
+                && limit == other.limit
+                && total == other.total
+                && totalIsCapped.equals(other.totalIsCapped)
+                && roles.equals(other.roles);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.start, this.limit, this.total, this.roles);
+        return Objects.hash(this.start, this.limit, this.total, this.totalIsCapped, this.roles);
     }
 
     @java.lang.Override
@@ -115,6 +131,13 @@ public final class ListRolesOffsetPaginatedResponseContent {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>True if counting stopped before reaching the true size of the result set, in which case <code>total</code> is a lower bound (the true size is <code>total</code> or greater). When false, <code>total</code> is the full count. This field may be omitted.</p>
+         */
+        _FinalStage totalIsCapped(Optional<Boolean> totalIsCapped);
+
+        _FinalStage totalIsCapped(Boolean totalIsCapped);
+
         _FinalStage roles(Optional<List<Role>> roles);
 
         _FinalStage roles(List<Role> roles);
@@ -130,6 +153,8 @@ public final class ListRolesOffsetPaginatedResponseContent {
 
         private Optional<List<Role>> roles = Optional.empty();
 
+        private Optional<Boolean> totalIsCapped = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -140,6 +165,7 @@ public final class ListRolesOffsetPaginatedResponseContent {
             start(other.getStart());
             limit(other.getLimit());
             total(other.getTotal());
+            totalIsCapped(other.getTotalIsCapped());
             roles(other.getRoles());
             return this;
         }
@@ -178,9 +204,30 @@ public final class ListRolesOffsetPaginatedResponseContent {
             return this;
         }
 
+        /**
+         * <p>True if counting stopped before reaching the true size of the result set, in which case <code>total</code> is a lower bound (the true size is <code>total</code> or greater). When false, <code>total</code> is the full count. This field may be omitted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage totalIsCapped(Boolean totalIsCapped) {
+            this.totalIsCapped = Optional.ofNullable(totalIsCapped);
+            return this;
+        }
+
+        /**
+         * <p>True if counting stopped before reaching the true size of the result set, in which case <code>total</code> is a lower bound (the true size is <code>total</code> or greater). When false, <code>total</code> is the full count. This field may be omitted.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "total_is_capped", nulls = Nulls.SKIP)
+        public _FinalStage totalIsCapped(Optional<Boolean> totalIsCapped) {
+            this.totalIsCapped = totalIsCapped;
+            return this;
+        }
+
         @java.lang.Override
         public ListRolesOffsetPaginatedResponseContent build() {
-            return new ListRolesOffsetPaginatedResponseContent(start, limit, total, roles, additionalProperties);
+            return new ListRolesOffsetPaginatedResponseContent(
+                    start, limit, total, totalIsCapped, roles, additionalProperties);
         }
 
         @java.lang.Override

@@ -25,7 +25,7 @@ public final class GetBrandingDefaultThemeResponseContent {
 
     private final BrandingThemeColors colors;
 
-    private final String displayName;
+    private final Optional<String> displayName;
 
     private final BrandingThemeFonts fonts;
 
@@ -42,7 +42,7 @@ public final class GetBrandingDefaultThemeResponseContent {
     private GetBrandingDefaultThemeResponseContent(
             BrandingThemeBorders borders,
             BrandingThemeColors colors,
-            String displayName,
+            Optional<String> displayName,
             BrandingThemeFonts fonts,
             Optional<BrandingThemeIdentifiers> identifiers,
             BrandingThemePageBackground pageBackground,
@@ -74,7 +74,7 @@ public final class GetBrandingDefaultThemeResponseContent {
      * @return Display Name
      */
     @JsonProperty("displayName")
-    public String getDisplayName() {
+    public Optional<String> getDisplayName() {
         return displayName;
     }
 
@@ -158,14 +158,7 @@ public final class GetBrandingDefaultThemeResponseContent {
     }
 
     public interface ColorsStage {
-        DisplayNameStage colors(@NotNull BrandingThemeColors colors);
-    }
-
-    public interface DisplayNameStage {
-        /**
-         * <p>Display Name</p>
-         */
-        FontsStage displayName(@NotNull String displayName);
+        FontsStage colors(@NotNull BrandingThemeColors colors);
     }
 
     public interface FontsStage {
@@ -194,6 +187,13 @@ public final class GetBrandingDefaultThemeResponseContent {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>Display Name</p>
+         */
+        _FinalStage displayName(Optional<String> displayName);
+
+        _FinalStage displayName(String displayName);
+
         _FinalStage identifiers(Optional<BrandingThemeIdentifiers> identifiers);
 
         _FinalStage identifiers(BrandingThemeIdentifiers identifiers);
@@ -203,7 +203,6 @@ public final class GetBrandingDefaultThemeResponseContent {
     public static final class Builder
             implements BordersStage,
                     ColorsStage,
-                    DisplayNameStage,
                     FontsStage,
                     PageBackgroundStage,
                     ThemeIdStage,
@@ -212,8 +211,6 @@ public final class GetBrandingDefaultThemeResponseContent {
         private BrandingThemeBorders borders;
 
         private BrandingThemeColors colors;
-
-        private String displayName;
 
         private BrandingThemeFonts fonts;
 
@@ -224,6 +221,8 @@ public final class GetBrandingDefaultThemeResponseContent {
         private BrandingThemeWidget widget;
 
         private Optional<BrandingThemeIdentifiers> identifiers = Optional.empty();
+
+        private Optional<String> displayName = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -252,19 +251,8 @@ public final class GetBrandingDefaultThemeResponseContent {
 
         @java.lang.Override
         @JsonSetter("colors")
-        public DisplayNameStage colors(@NotNull BrandingThemeColors colors) {
+        public FontsStage colors(@NotNull BrandingThemeColors colors) {
             this.colors = Objects.requireNonNull(colors, "colors must not be null");
-            return this;
-        }
-
-        /**
-         * <p>Display Name</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("displayName")
-        public FontsStage displayName(@NotNull String displayName) {
-            this.displayName = Objects.requireNonNull(displayName, "displayName must not be null");
             return this;
         }
 
@@ -310,6 +298,26 @@ public final class GetBrandingDefaultThemeResponseContent {
         @JsonSetter(value = "identifiers", nulls = Nulls.SKIP)
         public _FinalStage identifiers(Optional<BrandingThemeIdentifiers> identifiers) {
             this.identifiers = identifiers;
+            return this;
+        }
+
+        /**
+         * <p>Display Name</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage displayName(String displayName) {
+            this.displayName = Optional.ofNullable(displayName);
+            return this;
+        }
+
+        /**
+         * <p>Display Name</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "displayName", nulls = Nulls.SKIP)
+        public _FinalStage displayName(Optional<String> displayName) {
+            this.displayName = displayName;
             return this;
         }
 
