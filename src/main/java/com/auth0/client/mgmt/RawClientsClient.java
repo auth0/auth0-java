@@ -220,6 +220,13 @@ public class RawClientsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "agent_id", request.getAgentId().orElse(null), false);
         }
+        if (!request.getWorkloadIdentityIssuerId().isAbsent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "workload_identity_issuer_id",
+                    request.getWorkloadIdentityIssuerId().orElse(null),
+                    false);
+        }
         if (!request.getQ().isAbsent()) {
             QueryStringMapper.addQueryParameter(httpUrl, "q", request.getQ().orElse(null), false);
         }

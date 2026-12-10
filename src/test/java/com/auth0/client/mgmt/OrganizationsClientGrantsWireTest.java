@@ -43,7 +43,7 @@ public class OrganizationsClientGrantsWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"start\":1.1,\"limit\":1.1,\"total\":1.1,\"client_grants\":[{\"id\":\"id\",\"client_id\":\"client_id\",\"audience\":\"audience\",\"scope\":[\"scope\"],\"organization_usage\":\"deny\",\"allow_any_organization\":true}]}"));
+                                "{\"start\":1.1,\"limit\":1.1,\"total\":1.1,\"client_grants\":[{\"id\":\"id\",\"client_id\":\"client_id\",\"audience\":\"audience\",\"scope\":[\"scope\"],\"organization_usage\":\"deny\",\"allow_any_organization\":true,\"subject_type\":\"client\",\"allow_all_scopes\":true}]}"));
         SyncPagingIterable<OrganizationClientGrant> response = client.organizations()
                 .clientGrants()
                 .list(
@@ -72,7 +72,7 @@ public class OrganizationsClientGrantsWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"id\":\"id\",\"client_id\":\"client_id\",\"audience\":\"audience\",\"scope\":[\"scope\"],\"organization_usage\":\"deny\",\"allow_any_organization\":true}"));
+                                "{\"grant_id\":\"grant_id\",\"client_id\":\"client_id\",\"audience\":\"audience\",\"scope\":[\"scope\"],\"organization_usage\":\"deny\",\"allow_any_organization\":true,\"subject_type\":\"client\",\"allow_all_scopes\":true}"));
         AssociateOrganizationClientGrantResponseContent response = client.organizations()
                 .clientGrants()
                 .create(
@@ -118,14 +118,16 @@ public class OrganizationsClientGrantsWireTest {
         String actualResponseJson = objectMapper.writeValueAsString(response);
         String expectedResponseBody = ""
                 + "{\n"
-                + "  \"id\": \"id\",\n"
+                + "  \"grant_id\": \"grant_id\",\n"
                 + "  \"client_id\": \"client_id\",\n"
                 + "  \"audience\": \"audience\",\n"
                 + "  \"scope\": [\n"
                 + "    \"scope\"\n"
                 + "  ],\n"
                 + "  \"organization_usage\": \"deny\",\n"
-                + "  \"allow_any_organization\": true\n"
+                + "  \"allow_any_organization\": true,\n"
+                + "  \"subject_type\": \"client\",\n"
+                + "  \"allow_all_scopes\": true\n"
                 + "}";
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);

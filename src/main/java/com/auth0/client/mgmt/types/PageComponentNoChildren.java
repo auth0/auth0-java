@@ -64,6 +64,11 @@ public final class PageComponentNoChildren {
         return new PageComponentNoChildren(new PageComponentAuth0MyOrganizationDetailsEditValue(value));
     }
 
+    public static PageComponentNoChildren pageComponentAuth0MyOrganizationSsoProviderManagement(
+            PageComponentAuth0MyOrganizationSsoProviderManagement value) {
+        return new PageComponentNoChildren(new PageComponentAuth0MyOrganizationSsoProviderManagementValue(value));
+    }
+
     public static PageComponentNoChildren pageComponentAuth0MyAccountPasskeyManagement(
             PageComponentAuth0MyAccountPasskeyManagement value) {
         return new PageComponentNoChildren(new PageComponentAuth0MyAccountPasskeyManagementValue(value));
@@ -104,6 +109,10 @@ public final class PageComponentNoChildren {
 
     public boolean isPageComponentAuth0MyOrganizationDetailsEdit() {
         return value instanceof PageComponentAuth0MyOrganizationDetailsEditValue;
+    }
+
+    public boolean isPageComponentAuth0MyOrganizationSsoProviderManagement() {
+        return value instanceof PageComponentAuth0MyOrganizationSsoProviderManagementValue;
     }
 
     public boolean isPageComponentAuth0MyAccountPasskeyManagement() {
@@ -175,6 +184,14 @@ public final class PageComponentNoChildren {
         return Optional.empty();
     }
 
+    public Optional<PageComponentAuth0MyOrganizationSsoProviderManagement>
+            getPageComponentAuth0MyOrganizationSsoProviderManagement() {
+        if (isPageComponentAuth0MyOrganizationSsoProviderManagement()) {
+            return Optional.of(((PageComponentAuth0MyOrganizationSsoProviderManagementValue) value).value);
+        }
+        return Optional.empty();
+    }
+
     public Optional<PageComponentAuth0MyAccountPasskeyManagement> getPageComponentAuth0MyAccountPasskeyManagement() {
         if (isPageComponentAuth0MyAccountPasskeyManagement()) {
             return Optional.of(((PageComponentAuth0MyAccountPasskeyManagementValue) value).value);
@@ -240,6 +257,10 @@ public final class PageComponentNoChildren {
         T visitPageComponentAuth0MyOrganizationDetailsEdit(
                 PageComponentAuth0MyOrganizationDetailsEdit pageComponentAuth0MyOrganizationDetailsEdit);
 
+        T visitPageComponentAuth0MyOrganizationSsoProviderManagement(
+                PageComponentAuth0MyOrganizationSsoProviderManagement
+                        pageComponentAuth0MyOrganizationSsoProviderManagement);
+
         T visitPageComponentAuth0MyAccountPasskeyManagement(
                 PageComponentAuth0MyAccountPasskeyManagement pageComponentAuth0MyAccountPasskeyManagement);
 
@@ -259,6 +280,7 @@ public final class PageComponentNoChildren {
         @JsonSubTypes.Type(PageComponentAuth0MyOrganizationDomainTableValue.class),
         @JsonSubTypes.Type(PageComponentAuth0MyOrganizationMemberManagementValue.class),
         @JsonSubTypes.Type(PageComponentAuth0MyOrganizationDetailsEditValue.class),
+        @JsonSubTypes.Type(PageComponentAuth0MyOrganizationSsoProviderManagementValue.class),
         @JsonSubTypes.Type(PageComponentAuth0MyAccountPasskeyManagementValue.class),
         @JsonSubTypes.Type(PageComponentAuth0MyAccountMfaManagementValue.class)
     })
@@ -581,6 +603,48 @@ public final class PageComponentNoChildren {
         }
 
         private boolean equalTo(PageComponentAuth0MyOrganizationDetailsEditValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "PageComponentNoChildren{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("page:component:auth0:my_organization:sso_provider_management")
+    @JsonIgnoreProperties("type")
+    private static final class PageComponentAuth0MyOrganizationSsoProviderManagementValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private PageComponentAuth0MyOrganizationSsoProviderManagement value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private PageComponentAuth0MyOrganizationSsoProviderManagementValue() {}
+
+        private PageComponentAuth0MyOrganizationSsoProviderManagementValue(
+                PageComponentAuth0MyOrganizationSsoProviderManagement value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitPageComponentAuth0MyOrganizationSsoProviderManagement(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof PageComponentAuth0MyOrganizationSsoProviderManagementValue
+                    && equalTo((PageComponentAuth0MyOrganizationSsoProviderManagementValue) other);
+        }
+
+        private boolean equalTo(PageComponentAuth0MyOrganizationSsoProviderManagementValue other) {
             return value.equals(other.value);
         }
 

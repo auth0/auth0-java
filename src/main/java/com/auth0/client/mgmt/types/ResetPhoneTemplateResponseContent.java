@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -35,6 +36,10 @@ public final class ResetPhoneTemplateResponseContent {
 
     private final boolean disabled;
 
+    private final OffsetDateTime createdAt;
+
+    private final OffsetDateTime updatedAt;
+
     private final Map<String, Object> additionalProperties;
 
     private ResetPhoneTemplateResponseContent(
@@ -45,6 +50,8 @@ public final class ResetPhoneTemplateResponseContent {
             PhoneTemplateContent content,
             PhoneTemplateNotificationTypeEnum type,
             boolean disabled,
+            OffsetDateTime createdAt,
+            OffsetDateTime updatedAt,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.channel = channel;
@@ -53,6 +60,8 @@ public final class ResetPhoneTemplateResponseContent {
         this.content = content;
         this.type = type;
         this.disabled = disabled;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
 
@@ -94,6 +103,22 @@ public final class ResetPhoneTemplateResponseContent {
         return disabled;
     }
 
+    /**
+     * @return The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+     */
+    @JsonProperty("created_at")
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    /**
+     * @return The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+     */
+    @JsonProperty("updated_at")
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -112,13 +137,23 @@ public final class ResetPhoneTemplateResponseContent {
                 && tenant.equals(other.tenant)
                 && content.equals(other.content)
                 && type.equals(other.type)
-                && disabled == other.disabled;
+                && disabled == other.disabled
+                && createdAt.equals(other.createdAt)
+                && updatedAt.equals(other.updatedAt);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.id, this.channel, this.customizable, this.tenant, this.content, this.type, this.disabled);
+                this.id,
+                this.channel,
+                this.customizable,
+                this.tenant,
+                this.content,
+                this.type,
+                this.disabled,
+                this.createdAt,
+                this.updatedAt);
     }
 
     @java.lang.Override
@@ -144,7 +179,21 @@ public final class ResetPhoneTemplateResponseContent {
         /**
          * <p>Whether the template is enabled (false) or disabled (true).</p>
          */
-        _FinalStage disabled(boolean disabled);
+        CreatedAtStage disabled(boolean disabled);
+    }
+
+    public interface CreatedAtStage {
+        /**
+         * <p>The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.</p>
+         */
+        UpdatedAtStage createdAt(@NotNull OffsetDateTime createdAt);
+    }
+
+    public interface UpdatedAtStage {
+        /**
+         * <p>The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.</p>
+         */
+        _FinalStage updatedAt(@NotNull OffsetDateTime updatedAt);
     }
 
     public interface _FinalStage {
@@ -172,12 +221,17 @@ public final class ResetPhoneTemplateResponseContent {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements ContentStage, TypeStage, DisabledStage, _FinalStage {
+    public static final class Builder
+            implements ContentStage, TypeStage, DisabledStage, CreatedAtStage, UpdatedAtStage, _FinalStage {
         private PhoneTemplateContent content;
 
         private PhoneTemplateNotificationTypeEnum type;
 
         private boolean disabled;
+
+        private OffsetDateTime createdAt;
+
+        private OffsetDateTime updatedAt;
 
         private Optional<String> tenant = Optional.empty();
 
@@ -201,6 +255,8 @@ public final class ResetPhoneTemplateResponseContent {
             content(other.getContent());
             type(other.getType());
             disabled(other.getDisabled());
+            createdAt(other.getCreatedAt());
+            updatedAt(other.getUpdatedAt());
             return this;
         }
 
@@ -224,8 +280,30 @@ public final class ResetPhoneTemplateResponseContent {
          */
         @java.lang.Override
         @JsonSetter("disabled")
-        public _FinalStage disabled(boolean disabled) {
+        public CreatedAtStage disabled(boolean disabled) {
             this.disabled = disabled;
+            return this;
+        }
+
+        /**
+         * <p>The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("created_at")
+        public UpdatedAtStage createdAt(@NotNull OffsetDateTime createdAt) {
+            this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("updated_at")
+        public _FinalStage updatedAt(@NotNull OffsetDateTime updatedAt) {
+            this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
             return this;
         }
 
@@ -284,7 +362,16 @@ public final class ResetPhoneTemplateResponseContent {
         @java.lang.Override
         public ResetPhoneTemplateResponseContent build() {
             return new ResetPhoneTemplateResponseContent(
-                    id, channel, customizable, tenant, content, type, disabled, additionalProperties);
+                    id,
+                    channel,
+                    customizable,
+                    tenant,
+                    content,
+                    type,
+                    disabled,
+                    createdAt,
+                    updatedAt,
+                    additionalProperties);
         }
 
         @java.lang.Override

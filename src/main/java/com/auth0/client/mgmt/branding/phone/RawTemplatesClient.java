@@ -6,6 +6,7 @@ package com.auth0.client.mgmt.branding.phone;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.CreatePhoneTemplateTestNotificationRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.ListPhoneTemplatesRequestParameters;
+import com.auth0.client.mgmt.branding.phone.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.branding.phone.types.UpdatePhoneTemplateRequestContent;
 import com.auth0.client.mgmt.core.ClientOptions;
 import com.auth0.client.mgmt.core.ManagementApiException;
@@ -26,7 +27,6 @@ import com.auth0.client.mgmt.types.CreatePhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.CreatePhoneTemplateTestNotificationResponseContent;
 import com.auth0.client.mgmt.types.GetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.ListPhoneTemplatesResponseContent;
-import com.auth0.client.mgmt.types.ResetPhoneTemplateRequestContent;
 import com.auth0.client.mgmt.types.ResetPhoneTemplateResponseContent;
 import com.auth0.client.mgmt.types.UpdatePhoneTemplateResponseContent;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -453,6 +453,15 @@ public class RawTemplatesClient {
         }
     }
 
+    public ManagementApiHttpResponse<ResetPhoneTemplateResponseContent> reset(String id) {
+        return reset(id, ResetPhoneTemplateRequestContent.builder().build());
+    }
+
+    public ManagementApiHttpResponse<ResetPhoneTemplateResponseContent> reset(
+            String id, RequestOptions requestOptions) {
+        return reset(id, ResetPhoneTemplateRequestContent.builder().build(), requestOptions);
+    }
+
     public ManagementApiHttpResponse<ResetPhoneTemplateResponseContent> reset(
             String id, ResetPhoneTemplateRequestContent request) {
         return reset(id, request, null);
@@ -516,6 +525,9 @@ public class RawTemplatesClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 403:
                         throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 429:
                         throw new TooManyRequestsError(

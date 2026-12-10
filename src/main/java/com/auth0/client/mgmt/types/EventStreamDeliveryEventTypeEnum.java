@@ -26,6 +26,9 @@ public final class EventStreamDeliveryEventTypeEnum {
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_MEMBER_DELETED =
             new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_MEMBER_DELETED, "organization.member.deleted");
 
+    public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_CLIENT_UPDATED =
+            new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_CLIENT_UPDATED, "organization.client.updated");
+
     public static final EventStreamDeliveryEventTypeEnum USER_UPDATED =
             new EventStreamDeliveryEventTypeEnum(Value.USER_UPDATED, "user.updated");
 
@@ -34,6 +37,9 @@ public final class EventStreamDeliveryEventTypeEnum {
 
     public static final EventStreamDeliveryEventTypeEnum GROUP_MEMBER_ADDED =
             new EventStreamDeliveryEventTypeEnum(Value.GROUP_MEMBER_ADDED, "group.member.added");
+
+    public static final EventStreamDeliveryEventTypeEnum ROLE_UPDATED =
+            new EventStreamDeliveryEventTypeEnum(Value.ROLE_UPDATED, "role.updated");
 
     public static final EventStreamDeliveryEventTypeEnum CONNECTION_CREATED =
             new EventStreamDeliveryEventTypeEnum(Value.CONNECTION_CREATED, "connection.created");
@@ -48,8 +54,17 @@ public final class EventStreamDeliveryEventTypeEnum {
     public static final EventStreamDeliveryEventTypeEnum USER_CREATED =
             new EventStreamDeliveryEventTypeEnum(Value.USER_CREATED, "user.created");
 
+    public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_CLIENT_REMOVED =
+            new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_CLIENT_REMOVED, "organization.client.removed");
+
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_DELETED =
             new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_DELETED, "organization.deleted");
+
+    public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_CLIENT_ADDED =
+            new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_CLIENT_ADDED, "organization.client.added");
+
+    public static final EventStreamDeliveryEventTypeEnum USER_ROLE_ASSIGNED =
+            new EventStreamDeliveryEventTypeEnum(Value.USER_ROLE_ASSIGNED, "user.role.assigned");
 
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_MEMBER_ROLE_ASSIGNED =
             new EventStreamDeliveryEventTypeEnum(
@@ -60,6 +75,9 @@ public final class EventStreamDeliveryEventTypeEnum {
 
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_CREATED =
             new EventStreamDeliveryEventTypeEnum(Value.ORGANIZATION_CREATED, "organization.created");
+
+    public static final EventStreamDeliveryEventTypeEnum ROLE_CREATED =
+            new EventStreamDeliveryEventTypeEnum(Value.ROLE_CREATED, "role.created");
 
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_GROUP_ROLE_ASSIGNED =
             new EventStreamDeliveryEventTypeEnum(
@@ -83,6 +101,12 @@ public final class EventStreamDeliveryEventTypeEnum {
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_GROUP_ROLE_DELETED =
             new EventStreamDeliveryEventTypeEnum(
                     Value.ORGANIZATION_GROUP_ROLE_DELETED, "organization.group.role.deleted");
+
+    public static final EventStreamDeliveryEventTypeEnum ROLE_DELETED =
+            new EventStreamDeliveryEventTypeEnum(Value.ROLE_DELETED, "role.deleted");
+
+    public static final EventStreamDeliveryEventTypeEnum USER_ROLE_DELETED =
+            new EventStreamDeliveryEventTypeEnum(Value.USER_ROLE_DELETED, "user.role.deleted");
 
     public static final EventStreamDeliveryEventTypeEnum ORGANIZATION_MEMBER_ROLE_DELETED =
             new EventStreamDeliveryEventTypeEnum(
@@ -133,12 +157,16 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return visitor.visitGroupRoleDeleted();
             case ORGANIZATION_MEMBER_DELETED:
                 return visitor.visitOrganizationMemberDeleted();
+            case ORGANIZATION_CLIENT_UPDATED:
+                return visitor.visitOrganizationClientUpdated();
             case USER_UPDATED:
                 return visitor.visitUserUpdated();
             case ORGANIZATION_UPDATED:
                 return visitor.visitOrganizationUpdated();
             case GROUP_MEMBER_ADDED:
                 return visitor.visitGroupMemberAdded();
+            case ROLE_UPDATED:
+                return visitor.visitRoleUpdated();
             case CONNECTION_CREATED:
                 return visitor.visitConnectionCreated();
             case GROUP_CREATED:
@@ -147,14 +175,22 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return visitor.visitOrganizationConnectionRemoved();
             case USER_CREATED:
                 return visitor.visitUserCreated();
+            case ORGANIZATION_CLIENT_REMOVED:
+                return visitor.visitOrganizationClientRemoved();
             case ORGANIZATION_DELETED:
                 return visitor.visitOrganizationDeleted();
+            case ORGANIZATION_CLIENT_ADDED:
+                return visitor.visitOrganizationClientAdded();
+            case USER_ROLE_ASSIGNED:
+                return visitor.visitUserRoleAssigned();
             case ORGANIZATION_MEMBER_ROLE_ASSIGNED:
                 return visitor.visitOrganizationMemberRoleAssigned();
             case USER_DELETED:
                 return visitor.visitUserDeleted();
             case ORGANIZATION_CREATED:
                 return visitor.visitOrganizationCreated();
+            case ROLE_CREATED:
+                return visitor.visitRoleCreated();
             case ORGANIZATION_GROUP_ROLE_ASSIGNED:
                 return visitor.visitOrganizationGroupRoleAssigned();
             case CONNECTION_UPDATED:
@@ -169,6 +205,10 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return visitor.visitOrganizationMemberAdded();
             case ORGANIZATION_GROUP_ROLE_DELETED:
                 return visitor.visitOrganizationGroupRoleDeleted();
+            case ROLE_DELETED:
+                return visitor.visitRoleDeleted();
+            case USER_ROLE_DELETED:
+                return visitor.visitUserRoleDeleted();
             case ORGANIZATION_MEMBER_ROLE_DELETED:
                 return visitor.visitOrganizationMemberRoleDeleted();
             case UNKNOWN:
@@ -192,12 +232,16 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return GROUP_ROLE_DELETED;
             case "organization.member.deleted":
                 return ORGANIZATION_MEMBER_DELETED;
+            case "organization.client.updated":
+                return ORGANIZATION_CLIENT_UPDATED;
             case "user.updated":
                 return USER_UPDATED;
             case "organization.updated":
                 return ORGANIZATION_UPDATED;
             case "group.member.added":
                 return GROUP_MEMBER_ADDED;
+            case "role.updated":
+                return ROLE_UPDATED;
             case "connection.created":
                 return CONNECTION_CREATED;
             case "group.created":
@@ -206,14 +250,22 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return ORGANIZATION_CONNECTION_REMOVED;
             case "user.created":
                 return USER_CREATED;
+            case "organization.client.removed":
+                return ORGANIZATION_CLIENT_REMOVED;
             case "organization.deleted":
                 return ORGANIZATION_DELETED;
+            case "organization.client.added":
+                return ORGANIZATION_CLIENT_ADDED;
+            case "user.role.assigned":
+                return USER_ROLE_ASSIGNED;
             case "organization.member.role.assigned":
                 return ORGANIZATION_MEMBER_ROLE_ASSIGNED;
             case "user.deleted":
                 return USER_DELETED;
             case "organization.created":
                 return ORGANIZATION_CREATED;
+            case "role.created":
+                return ROLE_CREATED;
             case "organization.group.role.assigned":
                 return ORGANIZATION_GROUP_ROLE_ASSIGNED;
             case "connection.updated":
@@ -228,6 +280,10 @@ public final class EventStreamDeliveryEventTypeEnum {
                 return ORGANIZATION_MEMBER_ADDED;
             case "organization.group.role.deleted":
                 return ORGANIZATION_GROUP_ROLE_DELETED;
+            case "role.deleted":
+                return ROLE_DELETED;
+            case "user.role.deleted":
+                return USER_ROLE_DELETED;
             case "organization.member.role.deleted":
                 return ORGANIZATION_MEMBER_ROLE_DELETED;
             default:
@@ -256,6 +312,12 @@ public final class EventStreamDeliveryEventTypeEnum {
 
         GROUP_UPDATED,
 
+        ORGANIZATION_CLIENT_ADDED,
+
+        ORGANIZATION_CLIENT_REMOVED,
+
+        ORGANIZATION_CLIENT_UPDATED,
+
         ORGANIZATION_CONNECTION_ADDED,
 
         ORGANIZATION_CONNECTION_REMOVED,
@@ -280,9 +342,19 @@ public final class EventStreamDeliveryEventTypeEnum {
 
         ORGANIZATION_UPDATED,
 
+        ROLE_CREATED,
+
+        ROLE_DELETED,
+
+        ROLE_UPDATED,
+
         USER_CREATED,
 
         USER_DELETED,
+
+        USER_ROLE_ASSIGNED,
+
+        USER_ROLE_DELETED,
 
         USER_UPDATED,
 
@@ -310,6 +382,12 @@ public final class EventStreamDeliveryEventTypeEnum {
 
         T visitGroupUpdated();
 
+        T visitOrganizationClientAdded();
+
+        T visitOrganizationClientRemoved();
+
+        T visitOrganizationClientUpdated();
+
         T visitOrganizationConnectionAdded();
 
         T visitOrganizationConnectionRemoved();
@@ -334,9 +412,19 @@ public final class EventStreamDeliveryEventTypeEnum {
 
         T visitOrganizationUpdated();
 
+        T visitRoleCreated();
+
+        T visitRoleDeleted();
+
+        T visitRoleUpdated();
+
         T visitUserCreated();
 
         T visitUserDeleted();
+
+        T visitUserRoleAssigned();
+
+        T visitUserRoleDeleted();
 
         T visitUserUpdated();
 
