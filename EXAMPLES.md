@@ -6,6 +6,7 @@
 - [Verifying an ID token](#verifying-an-id-token)
 - [Organizations](#organizations)
 - [Token Vault](#token-vault)
+- [Client assertions (private key JWT)](#client-assertions-private-key-jwt)
 - [Logging](#logging)
 - [Asynchronous operations](#asynchronous-operations)
 
@@ -405,6 +406,132 @@ TokenHolder result = auth.getTokenForConnection(
     .execute()
     .getBody();
 ```
+
+## Client assertions (private key JWT)
+
+By default, `AuthAPI` authenticates your application with its client secret. Instead, it can authenticate with a signed JWT, called a client assertion. The Auth0 documentation calls this [Private Key JWT](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authenticate-with-private-key-jwt). To use it, build the `AuthAPI` with a `ClientAssertionSigner`: for the requests that authenticate the client, the SDK then sends the `client_assertion` and `client_assertion_type` parameters instead of `client_secret`. If both a client secret and a signer are configured, the assertion is sent and the client secret is not.
+
+The application must also be configured in Auth0 with the public key that belongs to your private key; see [Configure Private Key JWT Authentication](https://auth0.com/docs/get-started/applications/configure-private-key-jwt). The Auth0 documentation lists RS256, RS384 and PS256 as the supported values for the algorithm of that credential, and states that the `alg` of the assertion must match it.
+
+### Signing with RSAClientAssertionSigner
+
+`RSAClientAssertionSigner` signs the assertion with an `RSAPrivateKey`. It supports the RS256 (the default) and RS384 algorithms, selected with `RSASigningAlgorithm.RSA256` and `RSASigningAlgorithm.RSA384`.
+
+```java
+import com.auth0.client.auth.AuthAPI;
+import com.auth0.client.auth.RSAClientAssertionSigner;
+import com.auth0.json.auth.TokenHolder;
+import java.nio.file.Paths;
+import java.security.interfaces.RSAPrivateKey;
+
+RSAPrivateKey privateKey = loadPrivateKeyFromPem(Paths.get("{PATH_TO_PRIVATE_KEY_PEM}")); // see below
+
+AuthAPI auth = AuthAPI.newBuilder("{YOUR_DOMAIN}", "{YOUR_CLIENT_ID}", new RSAClientAssertionSigner(privateKey))
+        .build();
+
+TokenHolder holder = auth.requestToken("https://{YOUR_DOMAIN}/api/v2/").execute().getBody();
+```
+
+To sign with RS384 instead of RS256, pass the algorithm:
+
+```java
+import com.auth0.client.auth.ClientAssertionSigner;
+import com.auth0.client.auth.RSAClientAssertionSigner;
+import com.auth0.client.auth.RSAClientAssertionSigner.RSASigningAlgorithm;
+
+ClientAssertionSigner signer = new RSAClientAssertionSigner(privateKey, RSASigningAlgorithm.RSA384);
+
+AuthAPI auth = AuthAPI.newBuilder("{YOUR_DOMAIN}", "{YOUR_CLIENT_ID}", signer).build();
+```
+
+The assertion that `RSAClientAssertionSigner` creates has the `iss` and `sub` claims set to your client ID, the `aud` claim set to the URL of the domain you pass to the builder (for example `https://{YOUR_DOMAIN}/`), an `iat` claim, an `exp` claim 180 seconds after `iat`, and a random `jti` claim. It does not set a `kid` header; the Auth0 documentation marks `kid` as optional.
+
+A new assertion is created each time a request that authenticates the client is built, for example when you call `requestToken()`. The SDK's pushed authorization request methods (`pushedAuthorizationRequest()` and `pushedAuthorizationRequestWithJAR()`) are an exception: in this version they add the client secret when one is configured and do not add a client assertion.
+
+#### Loading the private key
+
+`RSAClientAssertionSigner` takes an `RSAPrivateKey`; how you load it is up to you. The following helpers load an unencrypted PKCS#8 PEM file (a file that starts with `-----BEGIN PRIVATE KEY-----`) and a key from a Java `KeyStore` such as a PKCS12 file:
+
+```java
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.KeyFactory;
+import java.security.KeyStore;
+import java.security.interfaces.RSAPrivateKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.util.Base64;
+
+static RSAPrivateKey loadPrivateKeyFromPem(Path pemFile) throws Exception {
+    String pem = new String(Files.readAllBytes(pemFile), StandardCharsets.US_ASCII)
+            .replace("-----BEGIN PRIVATE KEY-----", "")
+            .replace("-----END PRIVATE KEY-----", "")
+            .replaceAll("\\s", "");
+    byte[] der = Base64.getDecoder().decode(pem);
+    return (RSAPrivateKey) KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(der));
+}
+
+static RSAPrivateKey loadPrivateKeyFromKeyStore(Path keyStoreFile, char[] password, String alias) throws Exception {
+    KeyStore keyStore = KeyStore.getInstance("PKCS12");
+    try (InputStream in = Files.newInputStream(keyStoreFile)) {
+        keyStore.load(in, password);
+    }
+    return (RSAPrivateKey) keyStore.getKey(alias, password);
+}
+```
+
+### Signing with a different algorithm or key store
+
+`ClientAssertionSigner` is a public interface with one method, `createSignedClientAssertion(String issuer, String audience, String subject)`. `AuthAPI` calls it with your client ID as the issuer, the URL of your domain as the audience and your client ID as the subject, and sends the returned JWT as the client assertion. Implement it when `RSAClientAssertionSigner` does not fit, for example for an algorithm it does not offer or when you want to control how and where the key is used. The interface only requires that the method returns the signed JWT.
+
+PS256 is one of the algorithm values the Auth0 documentation lists for the credential, and `RSAClientAssertionSigner` does not offer it. The following signer creates a PS256 assertion with `java-jwt`. This SDK declares `java-jwt` as a runtime dependency, so add `com.auth0:java-jwt` to your own build to compile against it.
+
+```java
+import com.auth0.client.auth.ClientAssertionSigner;
+import com.auth0.exception.ClientAssertionSigningException;
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.exceptions.JWTCreationException;
+import java.security.interfaces.RSAPrivateKey;
+import java.time.Instant;
+import java.util.UUID;
+
+public class PS256ClientAssertionSigner implements ClientAssertionSigner {
+
+    private final RSAPrivateKey privateKey;
+
+    public PS256ClientAssertionSigner(RSAPrivateKey privateKey) {
+        this.privateKey = privateKey;
+    }
+
+    @Override
+    public String createSignedClientAssertion(String issuer, String audience, String subject) {
+        Instant now = Instant.now();
+        try {
+            return JWT.create()
+                    .withIssuer(issuer)
+                    .withAudience(audience)
+                    .withSubject(subject)
+                    .withIssuedAt(now)
+                    .withExpiresAt(now.plusSeconds(60))
+                    .withJWTId(UUID.randomUUID().toString())
+                    .sign(Algorithm.RSA256PSS(null, privateKey));
+        } catch (JWTCreationException e) {
+            throw new ClientAssertionSigningException("Error creating the client assertion using PS256", e);
+        }
+    }
+}
+```
+
+Use it like any other signer:
+
+```java
+AuthAPI auth = AuthAPI.newBuilder("{YOUR_DOMAIN}", "{YOUR_CLIENT_ID}", new PS256ClientAssertionSigner(privateKey))
+        .build();
+```
+
+For the claims Auth0 expects in the assertion and its limits (for example the maximum lifetime and the maximum size), see [Authenticate with Private Key JWT](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authenticate-with-private-key-jwt).
 
 ## Logging
 
