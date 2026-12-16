@@ -21,7 +21,7 @@ logger.lifecycle("Using version ${version} for ${name} group $group")
 
 dependencies {
   // Core dependencies
-  api 'com.squareup.okhttp3:okhttp:5.2.1'
+  api 'com.squareup.okhttp3:okhttp:5.5.1'
   api 'com.fasterxml.jackson.core:jackson-databind:2.22.4'
   api 'com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.22.4'
   api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.4'
