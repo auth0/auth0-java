@@ -12,7 +12,6 @@ import com.auth0.client.mgmt.experimentation.ExperimentationClient;
 import com.auth0.client.mgmt.keys.KeysClient;
 import com.auth0.client.mgmt.riskassessments.RiskAssessmentsClient;
 import com.auth0.client.mgmt.tenants.TenantsClient;
-import com.auth0.client.mgmt.verifiablecredentials.VerifiableCredentialsClient;
 import java.util.function.Supplier;
 
 public class ManagementApi {
@@ -120,8 +119,6 @@ public class ManagementApi {
 
     protected final Supplier<TenantsClient> tenantsClient;
 
-    protected final Supplier<VerifiableCredentialsClient> verifiableCredentialsClient;
-
     public ManagementApi(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.actionsClient = Suppliers.memoize(() -> new ActionsClient(clientOptions));
@@ -175,7 +172,6 @@ public class ManagementApi {
         this.keysClient = Suppliers.memoize(() -> new KeysClient(clientOptions));
         this.riskAssessmentsClient = Suppliers.memoize(() -> new RiskAssessmentsClient(clientOptions));
         this.tenantsClient = Suppliers.memoize(() -> new TenantsClient(clientOptions));
-        this.verifiableCredentialsClient = Suppliers.memoize(() -> new VerifiableCredentialsClient(clientOptions));
     }
 
     public ActionsClient actions() {
@@ -380,10 +376,6 @@ public class ManagementApi {
 
     public TenantsClient tenants() {
         return this.tenantsClient.get();
-    }
-
-    public VerifiableCredentialsClient verifiableCredentials() {
-        return this.verifiableCredentialsClient.get();
     }
 
     public static ManagementApiBuilder builder() {

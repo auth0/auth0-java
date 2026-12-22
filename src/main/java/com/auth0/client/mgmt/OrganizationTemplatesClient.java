@@ -89,6 +89,20 @@ public class OrganizationTemplatesClient {
     }
 
     /**
+     * Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+     */
+    public void delete(String id) {
+        this.rawClient.delete(id).body();
+    }
+
+    /**
+     * Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+     */
+    public void delete(String id, RequestOptions requestOptions) {
+        this.rawClient.delete(id, requestOptions).body();
+    }
+
+    /**
      * Update the details of a specific Organization Template.
      */
     public OrganizationTemplate update(String id) {

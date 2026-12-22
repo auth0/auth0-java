@@ -29,7 +29,7 @@ public final class EventStreamCloudEventOrgClientRemovedObjectClient {
     }
 
     /**
-     * @return The ID of the client.
+     * @return The client identifier.
      */
     @JsonProperty("id")
     public String getId() {
@@ -68,7 +68,7 @@ public final class EventStreamCloudEventOrgClientRemovedObjectClient {
 
     public interface IdStage {
         /**
-         * <p>The ID of the client.</p>
+         * <p>The client identifier.</p>
          */
         _FinalStage id(@NotNull String id);
 
@@ -99,7 +99,7 @@ public final class EventStreamCloudEventOrgClientRemovedObjectClient {
         }
 
         /**
-         * <p>The ID of the client.</p>
+         * <p>The client identifier.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

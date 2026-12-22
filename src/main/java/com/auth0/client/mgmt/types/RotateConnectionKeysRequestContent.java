@@ -24,14 +24,18 @@ public final class RotateConnectionKeysRequestContent {
 
     private final Optional<RotateConnectionKeysSigningAlgEnum> signingAlg;
 
+    private final Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg;
+
     private final Map<String, Object> additionalProperties;
 
     private RotateConnectionKeysRequestContent(
             Optional<ConnectionKeyUseEnum> keyUse,
             Optional<RotateConnectionKeysSigningAlgEnum> signingAlg,
+            Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg,
             Map<String, Object> additionalProperties) {
         this.keyUse = keyUse;
         this.signingAlg = signingAlg;
+        this.encryptionAlg = encryptionAlg;
         this.additionalProperties = additionalProperties;
     }
 
@@ -48,6 +52,14 @@ public final class RotateConnectionKeysRequestContent {
         return signingAlg;
     }
 
+    /**
+     * @return Selected key-management algorithm for the encryption key. Only applicable when key_use is &quot;encryption&quot;.
+     */
+    @JsonProperty("encryption_alg")
+    public Optional<ConnectionIdTokenEncryptedResponseAlgEnum> getEncryptionAlg() {
+        return encryptionAlg;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -61,12 +73,14 @@ public final class RotateConnectionKeysRequestContent {
     }
 
     private boolean equalTo(RotateConnectionKeysRequestContent other) {
-        return keyUse.equals(other.keyUse) && signingAlg.equals(other.signingAlg);
+        return keyUse.equals(other.keyUse)
+                && signingAlg.equals(other.signingAlg)
+                && encryptionAlg.equals(other.encryptionAlg);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.keyUse, this.signingAlg);
+        return Objects.hash(this.keyUse, this.signingAlg, this.encryptionAlg);
     }
 
     @java.lang.Override
@@ -84,6 +98,8 @@ public final class RotateConnectionKeysRequestContent {
 
         private Optional<RotateConnectionKeysSigningAlgEnum> signingAlg = Optional.empty();
 
+        private Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -92,6 +108,7 @@ public final class RotateConnectionKeysRequestContent {
         public Builder from(RotateConnectionKeysRequestContent other) {
             keyUse(other.getKeyUse());
             signingAlg(other.getSigningAlg());
+            encryptionAlg(other.getEncryptionAlg());
             return this;
         }
 
@@ -120,8 +137,22 @@ public final class RotateConnectionKeysRequestContent {
             return this;
         }
 
+        /**
+         * <p>Selected key-management algorithm for the encryption key. Only applicable when key_use is &quot;encryption&quot;.</p>
+         */
+        @JsonSetter(value = "encryption_alg", nulls = Nulls.SKIP)
+        public Builder encryptionAlg(Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg) {
+            this.encryptionAlg = encryptionAlg;
+            return this;
+        }
+
+        public Builder encryptionAlg(ConnectionIdTokenEncryptedResponseAlgEnum encryptionAlg) {
+            this.encryptionAlg = Optional.ofNullable(encryptionAlg);
+            return this;
+        }
+
         public RotateConnectionKeysRequestContent build() {
-            return new RotateConnectionKeysRequestContent(keyUse, signingAlg, additionalProperties);
+            return new RotateConnectionKeysRequestContent(keyUse, signingAlg, encryptionAlg, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

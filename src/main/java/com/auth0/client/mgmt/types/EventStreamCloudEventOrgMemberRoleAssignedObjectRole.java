@@ -10,10 +10,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -23,12 +25,22 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
 
     private final String name;
 
+    private final Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> type;
+
+    private final Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> ownerId;
+
     private final Map<String, Object> additionalProperties;
 
     private EventStreamCloudEventOrgMemberRoleAssignedObjectRole(
-            String id, String name, Map<String, Object> additionalProperties) {
+            String id,
+            String name,
+            Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> type,
+            Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> ownerId,
+            Map<String, Object> additionalProperties) {
         this.id = id;
         this.name = name;
+        this.type = type;
+        this.ownerId = ownerId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -48,6 +60,16 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
         return name;
     }
 
+    @JsonProperty("type")
+    public Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> getType() {
+        return type;
+    }
+
+    @JsonProperty("owner_id")
+    public Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> getOwnerId() {
+        return ownerId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -61,12 +83,15 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
     }
 
     private boolean equalTo(EventStreamCloudEventOrgMemberRoleAssignedObjectRole other) {
-        return id.equals(other.id) && name.equals(other.name);
+        return id.equals(other.id)
+                && name.equals(other.name)
+                && type.equals(other.type)
+                && ownerId.equals(other.ownerId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id, this.name);
+        return Objects.hash(this.id, this.name, this.type, this.ownerId);
     }
 
     @java.lang.Override
@@ -100,6 +125,14 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage type(Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> type);
+
+        _FinalStage type(EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType type);
+
+        _FinalStage ownerId(Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> ownerId);
+
+        _FinalStage ownerId(EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId ownerId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -107,6 +140,10 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
         private String id;
 
         private String name;
+
+        private Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> ownerId = Optional.empty();
+
+        private Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> type = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -117,6 +154,8 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
         public Builder from(EventStreamCloudEventOrgMemberRoleAssignedObjectRole other) {
             id(other.getId());
             name(other.getName());
+            type(other.getType());
+            ownerId(other.getOwnerId());
             return this;
         }
 
@@ -143,8 +182,35 @@ public final class EventStreamCloudEventOrgMemberRoleAssignedObjectRole {
         }
 
         @java.lang.Override
+        public _FinalStage ownerId(EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId ownerId) {
+            this.ownerId = Optional.ofNullable(ownerId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "owner_id", nulls = Nulls.SKIP)
+        public _FinalStage ownerId(Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId> ownerId) {
+            this.ownerId = ownerId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage type(EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType type) {
+            this.type = Optional.ofNullable(type);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "type", nulls = Nulls.SKIP)
+        public _FinalStage type(Optional<EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType> type) {
+            this.type = type;
+            return this;
+        }
+
+        @java.lang.Override
         public EventStreamCloudEventOrgMemberRoleAssignedObjectRole build() {
-            return new EventStreamCloudEventOrgMemberRoleAssignedObjectRole(id, name, additionalProperties);
+            return new EventStreamCloudEventOrgMemberRoleAssignedObjectRole(
+                    id, name, type, ownerId, additionalProperties);
         }
 
         @java.lang.Override

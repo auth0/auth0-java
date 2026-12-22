@@ -261,6 +261,15 @@ public class OrganizationTemplatesWireTest {
     }
 
     @Test
+    public void testDelete() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(200).setBody("{}"));
+        client.organizationTemplates().delete("id");
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("DELETE", request.getMethod());
+    }
+
+    @Test
     public void testUpdate() throws Exception {
         server.enqueue(
                 new MockResponse()

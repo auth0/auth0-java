@@ -189,9 +189,6 @@ public final class OauthScope {
     public static final OauthScope UPDATE_USER_ATTRIBUTE_PROFILES =
             new OauthScope(Value.UPDATE_USER_ATTRIBUTE_PROFILES, "update:user_attribute_profiles");
 
-    public static final OauthScope CREATE_VDCS_TEMPLATES =
-            new OauthScope(Value.CREATE_VDCS_TEMPLATES, "create:vdcs_templates");
-
     public static final OauthScope CREATE_CUSTOM_DOMAINS =
             new OauthScope(Value.CREATE_CUSTOM_DOMAINS, "create:custom_domains");
 
@@ -400,9 +397,6 @@ public final class OauthScope {
     public static final OauthScope CREATE_NETWORK_ACLS =
             new OauthScope(Value.CREATE_NETWORK_ACLS, "create:network_acls");
 
-    public static final OauthScope DELETE_VDCS_TEMPLATES =
-            new OauthScope(Value.DELETE_VDCS_TEMPLATES, "delete:vdcs_templates");
-
     public static final OauthScope READ_EVENTS = new OauthScope(Value.READ_EVENTS, "read:events");
 
     public static final OauthScope READ_FLOWS = new OauthScope(Value.READ_FLOWS, "read:flows");
@@ -509,9 +503,6 @@ public final class OauthScope {
     public static final OauthScope DELETE_ORGANIZATION_MEMBER_ROLES =
             new OauthScope(Value.DELETE_ORGANIZATION_MEMBER_ROLES, "delete:organization_member_roles");
 
-    public static final OauthScope UPDATE_VDCS_TEMPLATES =
-            new OauthScope(Value.UPDATE_VDCS_TEMPLATES, "update:vdcs_templates");
-
     public static final OauthScope READ_ORGANIZATIONS = new OauthScope(Value.READ_ORGANIZATIONS, "read:organizations");
 
     public static final OauthScope CREATE_ORGANIZATION_CLIENTS =
@@ -521,6 +512,9 @@ public final class OauthScope {
             new OauthScope(Value.READ_CUSTOM_DOMAINS, "read:custom_domains");
 
     public static final OauthScope CREATE_SCIM_CONFIG = new OauthScope(Value.CREATE_SCIM_CONFIG, "create:scim_config");
+
+    public static final OauthScope DELETE_ORGANIZATION_TEMPLATES =
+            new OauthScope(Value.DELETE_ORGANIZATION_TEMPLATES, "delete:organization_templates");
 
     public static final OauthScope DELETE_CUSTOM_SIGNING_KEYS =
             new OauthScope(Value.DELETE_CUSTOM_SIGNING_KEYS, "delete:custom_signing_keys");
@@ -708,9 +702,6 @@ public final class OauthScope {
     public static final OauthScope UPDATE_ORGANIZATION_CONNECTIONS =
             new OauthScope(Value.UPDATE_ORGANIZATION_CONNECTIONS, "update:organization_connections");
 
-    public static final OauthScope READ_VDCS_TEMPLATES =
-            new OauthScope(Value.READ_VDCS_TEMPLATES, "read:vdcs_templates");
-
     public static final OauthScope READ_ORGANIZATION_INVITATIONS =
             new OauthScope(Value.READ_ORGANIZATION_INVITATIONS, "read:organization_invitations");
 
@@ -886,8 +877,6 @@ public final class OauthScope {
                 return visitor.visitCreateSelfServiceProfiles();
             case UPDATE_USER_ATTRIBUTE_PROFILES:
                 return visitor.visitUpdateUserAttributeProfiles();
-            case CREATE_VDCS_TEMPLATES:
-                return visitor.visitCreateVdcsTemplates();
             case CREATE_CUSTOM_DOMAINS:
                 return visitor.visitCreateCustomDomains();
             case READ_ORGANIZATION_DISCOVERY_DOMAINS:
@@ -1044,8 +1033,6 @@ public final class OauthScope {
                 return visitor.visitDeleteCustomDomains();
             case CREATE_NETWORK_ACLS:
                 return visitor.visitCreateNetworkAcls();
-            case DELETE_VDCS_TEMPLATES:
-                return visitor.visitDeleteVdcsTemplates();
             case READ_EVENTS:
                 return visitor.visitReadEvents();
             case READ_FLOWS:
@@ -1126,8 +1113,6 @@ public final class OauthScope {
                 return visitor.visitUpdateClientGrants();
             case DELETE_ORGANIZATION_MEMBER_ROLES:
                 return visitor.visitDeleteOrganizationMemberRoles();
-            case UPDATE_VDCS_TEMPLATES:
-                return visitor.visitUpdateVdcsTemplates();
             case READ_ORGANIZATIONS:
                 return visitor.visitReadOrganizations();
             case CREATE_ORGANIZATION_CLIENTS:
@@ -1136,6 +1121,8 @@ public final class OauthScope {
                 return visitor.visitReadCustomDomains();
             case CREATE_SCIM_CONFIG:
                 return visitor.visitCreateScimConfig();
+            case DELETE_ORGANIZATION_TEMPLATES:
+                return visitor.visitDeleteOrganizationTemplates();
             case DELETE_CUSTOM_SIGNING_KEYS:
                 return visitor.visitDeleteCustomSigningKeys();
             case UPDATE_ORGANIZATIONS:
@@ -1274,8 +1261,6 @@ public final class OauthScope {
                 return visitor.visitUpdateEventDeliveries();
             case UPDATE_ORGANIZATION_CONNECTIONS:
                 return visitor.visitUpdateOrganizationConnections();
-            case READ_VDCS_TEMPLATES:
-                return visitor.visitReadVdcsTemplates();
             case READ_ORGANIZATION_INVITATIONS:
                 return visitor.visitReadOrganizationInvitations();
             case READ_PHONE_PROVIDERS:
@@ -1427,8 +1412,6 @@ public final class OauthScope {
                 return CREATE_SELF_SERVICE_PROFILES;
             case "update:user_attribute_profiles":
                 return UPDATE_USER_ATTRIBUTE_PROFILES;
-            case "create:vdcs_templates":
-                return CREATE_VDCS_TEMPLATES;
             case "create:custom_domains":
                 return CREATE_CUSTOM_DOMAINS;
             case "read:organization_discovery_domains":
@@ -1585,8 +1568,6 @@ public final class OauthScope {
                 return DELETE_CUSTOM_DOMAINS;
             case "create:network_acls":
                 return CREATE_NETWORK_ACLS;
-            case "delete:vdcs_templates":
-                return DELETE_VDCS_TEMPLATES;
             case "read:events":
                 return READ_EVENTS;
             case "read:flows":
@@ -1667,8 +1648,6 @@ public final class OauthScope {
                 return UPDATE_CLIENT_GRANTS;
             case "delete:organization_member_roles":
                 return DELETE_ORGANIZATION_MEMBER_ROLES;
-            case "update:vdcs_templates":
-                return UPDATE_VDCS_TEMPLATES;
             case "read:organizations":
                 return READ_ORGANIZATIONS;
             case "create:organization_clients":
@@ -1677,6 +1656,8 @@ public final class OauthScope {
                 return READ_CUSTOM_DOMAINS;
             case "create:scim_config":
                 return CREATE_SCIM_CONFIG;
+            case "delete:organization_templates":
+                return DELETE_ORGANIZATION_TEMPLATES;
             case "delete:custom_signing_keys":
                 return DELETE_CUSTOM_SIGNING_KEYS;
             case "update:organizations":
@@ -1815,8 +1796,6 @@ public final class OauthScope {
                 return UPDATE_EVENT_DELIVERIES;
             case "update:organization_connections":
                 return UPDATE_ORGANIZATION_CONNECTIONS;
-            case "read:vdcs_templates":
-                return READ_VDCS_TEMPLATES;
             case "read:organization_invitations":
                 return READ_ORGANIZATION_INVITATIONS;
             case "read:phone_providers":
@@ -2309,14 +2288,6 @@ public final class OauthScope {
 
         UPDATE_USERS_APP_METADATA,
 
-        CREATE_VDCS_TEMPLATES,
-
-        READ_VDCS_TEMPLATES,
-
-        UPDATE_VDCS_TEMPLATES,
-
-        DELETE_VDCS_TEMPLATES,
-
         CREATE_CLIENT_PROFILES,
 
         READ_CLIENT_PROFILES,
@@ -2346,6 +2317,8 @@ public final class OauthScope {
         READ_ORGANIZATION_TEMPLATES,
 
         UPDATE_ORGANIZATION_TEMPLATES,
+
+        DELETE_ORGANIZATION_TEMPLATES,
 
         CREATE_PORTALS,
 
@@ -2845,14 +2818,6 @@ public final class OauthScope {
 
         T visitUpdateUsersAppMetadata();
 
-        T visitCreateVdcsTemplates();
-
-        T visitReadVdcsTemplates();
-
-        T visitUpdateVdcsTemplates();
-
-        T visitDeleteVdcsTemplates();
-
         T visitCreateClientProfiles();
 
         T visitReadClientProfiles();
@@ -2882,6 +2847,8 @@ public final class OauthScope {
         T visitReadOrganizationTemplates();
 
         T visitUpdateOrganizationTemplates();
+
+        T visitDeleteOrganizationTemplates();
 
         T visitCreatePortals();
 

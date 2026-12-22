@@ -25,6 +25,10 @@ public interface IConnectionOptionsCommonOidc {
 
     Optional<String> getIconUrl();
 
+    Optional<ConnectionIdTokenEncryptedResponseAlgEnum> getIdTokenEncryptedResponseAlg();
+
+    Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> getIdTokenEncryptedResponseEncs();
+
     Optional<Boolean> getIdTokenSessionExpirySupported();
 
     OptionalNullable<List<ConnectionIdTokenSignedResponseAlgEnum>> getIdTokenSignedResponseAlgs();
@@ -36,6 +40,8 @@ public interface IConnectionOptionsCommonOidc {
     Optional<ConnectionOptionsOidcMetadata> getOidcMetadata();
 
     Optional<String> getPushedAuthorizationRequestEndpoint();
+
+    Optional<Boolean> getRequireIdTokenEncryptedResponse();
 
     Optional<String> getScope();
 

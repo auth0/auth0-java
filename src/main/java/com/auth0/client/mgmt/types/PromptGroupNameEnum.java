@@ -55,6 +55,8 @@ public final class PromptGroupNameEnum {
 
     public static final PromptGroupNameEnum CONFIRMATION = new PromptGroupNameEnum(Value.CONFIRMATION, "confirmation");
 
+    public static final PromptGroupNameEnum MFA_PASSKEY = new PromptGroupNameEnum(Value.MFA_PASSKEY, "mfa-passkey");
+
     public static final PromptGroupNameEnum STATUS = new PromptGroupNameEnum(Value.STATUS, "status");
 
     public static final PromptGroupNameEnum EMAIL_OTP_CHALLENGE =
@@ -168,6 +170,8 @@ public final class PromptGroupNameEnum {
                 return visitor.visitOrganizations();
             case CONFIRMATION:
                 return visitor.visitConfirmation();
+            case MFA_PASSKEY:
+                return visitor.visitMfaPasskey();
             case STATUS:
                 return visitor.visitStatus();
             case EMAIL_OTP_CHALLENGE:
@@ -251,6 +255,8 @@ public final class PromptGroupNameEnum {
                 return ORGANIZATIONS;
             case "confirmation":
                 return CONFIRMATION;
+            case "mfa-passkey":
+                return MFA_PASSKEY;
             case "status":
                 return STATUS;
             case "email-otp-challenge":
@@ -333,6 +339,8 @@ public final class PromptGroupNameEnum {
 
         MFA_WEBAUTHN,
 
+        MFA_PASSKEY,
+
         MFA_SMS,
 
         MFA_EMAIL,
@@ -410,6 +418,8 @@ public final class PromptGroupNameEnum {
         T visitMfaPhone();
 
         T visitMfaWebauthn();
+
+        T visitMfaPasskey();
 
         T visitMfaSms();
 

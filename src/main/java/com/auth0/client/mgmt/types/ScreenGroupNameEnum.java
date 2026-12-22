@@ -66,6 +66,9 @@ public final class ScreenGroupNameEnum {
     public static final ScreenGroupNameEnum PASSKEY_ENROLLMENT_LOCAL =
             new ScreenGroupNameEnum(Value.PASSKEY_ENROLLMENT_LOCAL, "passkey-enrollment-local");
 
+    public static final ScreenGroupNameEnum MFA_PASSKEY_NOT_AVAILABLE_ERROR =
+            new ScreenGroupNameEnum(Value.MFA_PASSKEY_NOT_AVAILABLE_ERROR, "mfa-passkey-not-available-error");
+
     public static final ScreenGroupNameEnum MFA_VOICE_CHALLENGE =
             new ScreenGroupNameEnum(Value.MFA_VOICE_CHALLENGE, "mfa-voice-challenge");
 
@@ -159,6 +162,9 @@ public final class ScreenGroupNameEnum {
     public static final ScreenGroupNameEnum MFA_PHONE_CHALLENGE =
             new ScreenGroupNameEnum(Value.MFA_PHONE_CHALLENGE, "mfa-phone-challenge");
 
+    public static final ScreenGroupNameEnum MFA_PASSKEY_CHALLENGE =
+            new ScreenGroupNameEnum(Value.MFA_PASSKEY_CHALLENGE, "mfa-passkey-challenge");
+
     public static final ScreenGroupNameEnum PENDING_CONSENT =
             new ScreenGroupNameEnum(Value.PENDING_CONSENT, "pending-consent");
 
@@ -237,6 +243,9 @@ public final class ScreenGroupNameEnum {
     public static final ScreenGroupNameEnum MFA_WEBAUTHN_PLATFORM_CHALLENGE =
             new ScreenGroupNameEnum(Value.MFA_WEBAUTHN_PLATFORM_CHALLENGE, "mfa-webauthn-platform-challenge");
 
+    public static final ScreenGroupNameEnum RESET_PASSWORD_MFA_PASSKEY_CHALLENGE =
+            new ScreenGroupNameEnum(Value.RESET_PASSWORD_MFA_PASSKEY_CHALLENGE, "reset-password-mfa-passkey-challenge");
+
     public static final ScreenGroupNameEnum ORGANIZATION_SELECTION =
             new ScreenGroupNameEnum(Value.ORGANIZATION_SELECTION, "organization-selection");
 
@@ -245,6 +254,9 @@ public final class ScreenGroupNameEnum {
 
     public static final ScreenGroupNameEnum RESET_PASSWORD_MFA_WEBAUTHN_PLATFORM_CHALLENGE = new ScreenGroupNameEnum(
             Value.RESET_PASSWORD_MFA_WEBAUTHN_PLATFORM_CHALLENGE, "reset-password-mfa-webauthn-platform-challenge");
+
+    public static final ScreenGroupNameEnum MFA_PASSKEY_ERROR =
+            new ScreenGroupNameEnum(Value.MFA_PASSKEY_ERROR, "mfa-passkey-error");
 
     public static final ScreenGroupNameEnum RESET_PASSWORD_MFA_PHONE_CHALLENGE =
             new ScreenGroupNameEnum(Value.RESET_PASSWORD_MFA_PHONE_CHALLENGE, "reset-password-mfa-phone-challenge");
@@ -347,6 +359,8 @@ public final class ScreenGroupNameEnum {
                 return visitor.visitResetPasswordMfaRecoveryCodeChallenge();
             case PASSKEY_ENROLLMENT_LOCAL:
                 return visitor.visitPasskeyEnrollmentLocal();
+            case MFA_PASSKEY_NOT_AVAILABLE_ERROR:
+                return visitor.visitMfaPasskeyNotAvailableError();
             case MFA_VOICE_CHALLENGE:
                 return visitor.visitMfaVoiceChallenge();
             case CONFIRMATION:
@@ -411,6 +425,8 @@ public final class ScreenGroupNameEnum {
                 return visitor.visitResetPasswordEmail();
             case MFA_PHONE_CHALLENGE:
                 return visitor.visitMfaPhoneChallenge();
+            case MFA_PASSKEY_CHALLENGE:
+                return visitor.visitMfaPasskeyChallenge();
             case PENDING_CONSENT:
                 return visitor.visitPendingConsent();
             case SIGNUP:
@@ -465,12 +481,16 @@ public final class ScreenGroupNameEnum {
                 return visitor.visitMfaOtpChallenge();
             case MFA_WEBAUTHN_PLATFORM_CHALLENGE:
                 return visitor.visitMfaWebauthnPlatformChallenge();
+            case RESET_PASSWORD_MFA_PASSKEY_CHALLENGE:
+                return visitor.visitResetPasswordMfaPasskeyChallenge();
             case ORGANIZATION_SELECTION:
                 return visitor.visitOrganizationSelection();
             case LOGIN_PASSWORDLESS_EMAIL_LINK:
                 return visitor.visitLoginPasswordlessEmailLink();
             case RESET_PASSWORD_MFA_WEBAUTHN_PLATFORM_CHALLENGE:
                 return visitor.visitResetPasswordMfaWebauthnPlatformChallenge();
+            case MFA_PASSKEY_ERROR:
+                return visitor.visitMfaPasskeyError();
             case RESET_PASSWORD_MFA_PHONE_CHALLENGE:
                 return visitor.visitResetPasswordMfaPhoneChallenge();
             case MFA_OTP_ENROLLMENT_CODE:
@@ -540,6 +560,8 @@ public final class ScreenGroupNameEnum {
                 return RESET_PASSWORD_MFA_RECOVERY_CODE_CHALLENGE;
             case "passkey-enrollment-local":
                 return PASSKEY_ENROLLMENT_LOCAL;
+            case "mfa-passkey-not-available-error":
+                return MFA_PASSKEY_NOT_AVAILABLE_ERROR;
             case "mfa-voice-challenge":
                 return MFA_VOICE_CHALLENGE;
             case "confirmation":
@@ -604,6 +626,8 @@ public final class ScreenGroupNameEnum {
                 return RESET_PASSWORD_EMAIL;
             case "mfa-phone-challenge":
                 return MFA_PHONE_CHALLENGE;
+            case "mfa-passkey-challenge":
+                return MFA_PASSKEY_CHALLENGE;
             case "pending-consent":
                 return PENDING_CONSENT;
             case "signup":
@@ -658,12 +682,16 @@ public final class ScreenGroupNameEnum {
                 return MFA_OTP_CHALLENGE;
             case "mfa-webauthn-platform-challenge":
                 return MFA_WEBAUTHN_PLATFORM_CHALLENGE;
+            case "reset-password-mfa-passkey-challenge":
+                return RESET_PASSWORD_MFA_PASSKEY_CHALLENGE;
             case "organization-selection":
                 return ORGANIZATION_SELECTION;
             case "login-passwordless-email-link":
                 return LOGIN_PASSWORDLESS_EMAIL_LINK;
             case "reset-password-mfa-webauthn-platform-challenge":
                 return RESET_PASSWORD_MFA_WEBAUTHN_PLATFORM_CHALLENGE;
+            case "mfa-passkey-error":
+                return MFA_PASSKEY_ERROR;
             case "reset-password-mfa-phone-challenge":
                 return RESET_PASSWORD_MFA_PHONE_CHALLENGE;
             case "mfa-otp-enrollment-code":
@@ -740,6 +768,8 @@ public final class ScreenGroupNameEnum {
 
         RESET_PASSWORD_MFA_WEBAUTHN_PLATFORM_CHALLENGE,
 
+        RESET_PASSWORD_MFA_PASSKEY_CHALLENGE,
+
         RESET_PASSWORD_MFA_WEBAUTHN_ROAMING_CHALLENGE,
 
         CUSTOM_FORM,
@@ -799,6 +829,12 @@ public final class ScreenGroupNameEnum {
         MFA_WEBAUTHN_ERROR,
 
         MFA_WEBAUTHN_NOT_AVAILABLE_ERROR,
+
+        MFA_PASSKEY_CHALLENGE,
+
+        MFA_PASSKEY_ERROR,
+
+        MFA_PASSKEY_NOT_AVAILABLE_ERROR,
 
         MFA_COUNTRY_CODES,
 
@@ -928,6 +964,8 @@ public final class ScreenGroupNameEnum {
 
         T visitResetPasswordMfaWebauthnPlatformChallenge();
 
+        T visitResetPasswordMfaPasskeyChallenge();
+
         T visitResetPasswordMfaWebauthnRoamingChallenge();
 
         T visitCustomForm();
@@ -987,6 +1025,12 @@ public final class ScreenGroupNameEnum {
         T visitMfaWebauthnError();
 
         T visitMfaWebauthnNotAvailableError();
+
+        T visitMfaPasskeyChallenge();
+
+        T visitMfaPasskeyError();
+
+        T visitMfaPasskeyNotAvailableError();
 
         T visitMfaCountryCodes();
 

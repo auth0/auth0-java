@@ -41,6 +41,10 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
 
     private final Optional<String> iconUrl;
 
+    private final Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg;
+
+    private final Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs;
+
     private final Optional<Boolean> idTokenSessionExpirySupported;
 
     private final OptionalNullable<List<ConnectionIdTokenSignedResponseAlgEnum>> idTokenSignedResponseAlgs;
@@ -52,6 +56,8 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
     private final Optional<ConnectionOptionsOidcMetadata> oidcMetadata;
 
     private final Optional<String> pushedAuthorizationRequestEndpoint;
+
+    private final Optional<Boolean> requireIdTokenEncryptedResponse;
 
     private final Optional<String> scope;
 
@@ -87,12 +93,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
             Optional<ConnectionDpopSigningAlgEnum> dpopSigningAlg,
             Optional<Boolean> enablePushedAuthorizationRequests,
             Optional<String> iconUrl,
+            Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg,
+            Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs,
             Optional<Boolean> idTokenSessionExpirySupported,
             OptionalNullable<List<ConnectionIdTokenSignedResponseAlgEnum>> idTokenSignedResponseAlgs,
             Optional<String> issuer,
             Optional<String> jwksUri,
             Optional<ConnectionOptionsOidcMetadata> oidcMetadata,
             Optional<String> pushedAuthorizationRequestEndpoint,
+            Optional<Boolean> requireIdTokenEncryptedResponse,
             Optional<String> scope,
             Optional<Boolean> sendBackChannelNonce,
             Optional<ConnectionSetUserRootAttributesEnum> setUserRootAttributes,
@@ -113,12 +122,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
         this.dpopSigningAlg = dpopSigningAlg;
         this.enablePushedAuthorizationRequests = enablePushedAuthorizationRequests;
         this.iconUrl = iconUrl;
+        this.idTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg;
+        this.idTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs;
         this.idTokenSessionExpirySupported = idTokenSessionExpirySupported;
         this.idTokenSignedResponseAlgs = idTokenSignedResponseAlgs;
         this.issuer = issuer;
         this.jwksUri = jwksUri;
         this.oidcMetadata = oidcMetadata;
         this.pushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint;
+        this.requireIdTokenEncryptedResponse = requireIdTokenEncryptedResponse;
         this.scope = scope;
         this.sendBackChannelNonce = sendBackChannelNonce;
         this.setUserRootAttributes = setUserRootAttributes;
@@ -181,6 +193,18 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
         return iconUrl;
     }
 
+    @JsonProperty("id_token_encrypted_response_alg")
+    @java.lang.Override
+    public Optional<ConnectionIdTokenEncryptedResponseAlgEnum> getIdTokenEncryptedResponseAlg() {
+        return idTokenEncryptedResponseAlg;
+    }
+
+    @JsonProperty("id_token_encrypted_response_encs")
+    @java.lang.Override
+    public Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> getIdTokenEncryptedResponseEncs() {
+        return idTokenEncryptedResponseEncs;
+    }
+
     @JsonProperty("id_token_session_expiry_supported")
     @java.lang.Override
     public Optional<Boolean> getIdTokenSessionExpirySupported() {
@@ -219,6 +243,12 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
     @java.lang.Override
     public Optional<String> getPushedAuthorizationRequestEndpoint() {
         return pushedAuthorizationRequestEndpoint;
+    }
+
+    @JsonProperty("require_id_token_encrypted_response")
+    @java.lang.Override
+    public Optional<Boolean> getRequireIdTokenEncryptedResponse() {
+        return requireIdTokenEncryptedResponse;
     }
 
     @JsonProperty("scope")
@@ -344,12 +374,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
                 && dpopSigningAlg.equals(other.dpopSigningAlg)
                 && enablePushedAuthorizationRequests.equals(other.enablePushedAuthorizationRequests)
                 && iconUrl.equals(other.iconUrl)
+                && idTokenEncryptedResponseAlg.equals(other.idTokenEncryptedResponseAlg)
+                && idTokenEncryptedResponseEncs.equals(other.idTokenEncryptedResponseEncs)
                 && idTokenSessionExpirySupported.equals(other.idTokenSessionExpirySupported)
                 && idTokenSignedResponseAlgs.equals(other.idTokenSignedResponseAlgs)
                 && issuer.equals(other.issuer)
                 && jwksUri.equals(other.jwksUri)
                 && oidcMetadata.equals(other.oidcMetadata)
                 && pushedAuthorizationRequestEndpoint.equals(other.pushedAuthorizationRequestEndpoint)
+                && requireIdTokenEncryptedResponse.equals(other.requireIdTokenEncryptedResponse)
                 && scope.equals(other.scope)
                 && sendBackChannelNonce.equals(other.sendBackChannelNonce)
                 && setUserRootAttributes.equals(other.setUserRootAttributes)
@@ -374,12 +407,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
                 this.dpopSigningAlg,
                 this.enablePushedAuthorizationRequests,
                 this.iconUrl,
+                this.idTokenEncryptedResponseAlg,
+                this.idTokenEncryptedResponseEncs,
                 this.idTokenSessionExpirySupported,
                 this.idTokenSignedResponseAlgs,
                 this.issuer,
                 this.jwksUri,
                 this.oidcMetadata,
                 this.pushedAuthorizationRequestEndpoint,
+                this.requireIdTokenEncryptedResponse,
                 this.scope,
                 this.sendBackChannelNonce,
                 this.setUserRootAttributes,
@@ -443,6 +479,17 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
 
         _FinalStage iconUrl(String iconUrl);
 
+        _FinalStage idTokenEncryptedResponseAlg(
+                Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg);
+
+        _FinalStage idTokenEncryptedResponseAlg(ConnectionIdTokenEncryptedResponseAlgEnum idTokenEncryptedResponseAlg);
+
+        _FinalStage idTokenEncryptedResponseEncs(
+                Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs);
+
+        _FinalStage idTokenEncryptedResponseEncs(
+                List<ConnectionIdTokenEncryptedResponseEncEnum> idTokenEncryptedResponseEncs);
+
         _FinalStage idTokenSessionExpirySupported(Optional<Boolean> idTokenSessionExpirySupported);
 
         _FinalStage idTokenSessionExpirySupported(Boolean idTokenSessionExpirySupported);
@@ -474,6 +521,10 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
         _FinalStage pushedAuthorizationRequestEndpoint(Optional<String> pushedAuthorizationRequestEndpoint);
 
         _FinalStage pushedAuthorizationRequestEndpoint(String pushedAuthorizationRequestEndpoint);
+
+        _FinalStage requireIdTokenEncryptedResponse(Optional<Boolean> requireIdTokenEncryptedResponse);
+
+        _FinalStage requireIdTokenEncryptedResponse(Boolean requireIdTokenEncryptedResponse);
 
         _FinalStage scope(Optional<String> scope);
 
@@ -577,6 +628,8 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
 
         private Optional<String> scope = Optional.empty();
 
+        private Optional<Boolean> requireIdTokenEncryptedResponse = Optional.empty();
+
         private Optional<String> pushedAuthorizationRequestEndpoint = Optional.empty();
 
         private Optional<ConnectionOptionsOidcMetadata> oidcMetadata = Optional.empty();
@@ -589,6 +642,11 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
                 OptionalNullable.absent();
 
         private Optional<Boolean> idTokenSessionExpirySupported = Optional.empty();
+
+        private Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs =
+                Optional.empty();
+
+        private Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg = Optional.empty();
 
         private Optional<String> iconUrl = Optional.empty();
 
@@ -619,12 +677,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
             dpopSigningAlg(other.getDpopSigningAlg());
             enablePushedAuthorizationRequests(other.getEnablePushedAuthorizationRequests());
             iconUrl(other.getIconUrl());
+            idTokenEncryptedResponseAlg(other.getIdTokenEncryptedResponseAlg());
+            idTokenEncryptedResponseEncs(other.getIdTokenEncryptedResponseEncs());
             idTokenSessionExpirySupported(other.getIdTokenSessionExpirySupported());
             idTokenSignedResponseAlgs(other.getIdTokenSignedResponseAlgs());
             issuer(other.getIssuer());
             jwksUri(other.getJwksUri());
             oidcMetadata(other.getOidcMetadata());
             pushedAuthorizationRequestEndpoint(other.getPushedAuthorizationRequestEndpoint());
+            requireIdTokenEncryptedResponse(other.getRequireIdTokenEncryptedResponse());
             scope(other.getScope());
             sendBackChannelNonce(other.getSendBackChannelNonce());
             setUserRootAttributes(other.getSetUserRootAttributes());
@@ -874,6 +935,19 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
         }
 
         @java.lang.Override
+        public _FinalStage requireIdTokenEncryptedResponse(Boolean requireIdTokenEncryptedResponse) {
+            this.requireIdTokenEncryptedResponse = Optional.ofNullable(requireIdTokenEncryptedResponse);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "require_id_token_encrypted_response", nulls = Nulls.SKIP)
+        public _FinalStage requireIdTokenEncryptedResponse(Optional<Boolean> requireIdTokenEncryptedResponse) {
+            this.requireIdTokenEncryptedResponse = requireIdTokenEncryptedResponse;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage pushedAuthorizationRequestEndpoint(String pushedAuthorizationRequestEndpoint) {
             this.pushedAuthorizationRequestEndpoint = Optional.ofNullable(pushedAuthorizationRequestEndpoint);
             return this;
@@ -979,6 +1053,36 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
         }
 
         @java.lang.Override
+        public _FinalStage idTokenEncryptedResponseEncs(
+                List<ConnectionIdTokenEncryptedResponseEncEnum> idTokenEncryptedResponseEncs) {
+            this.idTokenEncryptedResponseEncs = Optional.ofNullable(idTokenEncryptedResponseEncs);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "id_token_encrypted_response_encs", nulls = Nulls.SKIP)
+        public _FinalStage idTokenEncryptedResponseEncs(
+                Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs) {
+            this.idTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage idTokenEncryptedResponseAlg(
+                ConnectionIdTokenEncryptedResponseAlgEnum idTokenEncryptedResponseAlg) {
+            this.idTokenEncryptedResponseAlg = Optional.ofNullable(idTokenEncryptedResponseAlg);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "id_token_encrypted_response_alg", nulls = Nulls.SKIP)
+        public _FinalStage idTokenEncryptedResponseAlg(
+                Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg) {
+            this.idTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage iconUrl(String iconUrl) {
             this.iconUrl = Optional.ofNullable(iconUrl);
             return this;
@@ -1080,12 +1184,15 @@ public final class ConnectionOptionsCommonOidc implements IConnectionOptionsComm
                     dpopSigningAlg,
                     enablePushedAuthorizationRequests,
                     iconUrl,
+                    idTokenEncryptedResponseAlg,
+                    idTokenEncryptedResponseEncs,
                     idTokenSessionExpirySupported,
                     idTokenSignedResponseAlgs,
                     issuer,
                     jwksUri,
                     oidcMetadata,
                     pushedAuthorizationRequestEndpoint,
+                    requireIdTokenEncryptedResponse,
                     scope,
                     sendBackChannelNonce,
                     setUserRootAttributes,

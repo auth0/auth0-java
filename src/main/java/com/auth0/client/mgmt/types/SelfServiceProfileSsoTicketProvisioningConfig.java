@@ -57,7 +57,7 @@ public final class SelfServiceProfileSsoTicketProvisioningConfig {
     }
 
     /**
-     * @return Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+     * @return Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
      */
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("token_lifetime")
@@ -152,7 +152,7 @@ public final class SelfServiceProfileSsoTicketProvisioningConfig {
         }
 
         /**
-         * <p>Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.</p>
+         * <p>Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.</p>
          */
         @JsonSetter(value = "token_lifetime", nulls = Nulls.SKIP)
         public Builder tokenLifetime(@Nullable OptionalNullable<Integer> tokenLifetime) {

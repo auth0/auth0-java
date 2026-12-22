@@ -24,14 +24,18 @@ public final class PostConnectionKeysRequestContent {
 
     private final Optional<PostConnectionKeysAlgEnum> signingAlg;
 
+    private final Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg;
+
     private final Map<String, Object> additionalProperties;
 
     private PostConnectionKeysRequestContent(
             Optional<ConnectionKeyUseEnum> keyUse,
             Optional<PostConnectionKeysAlgEnum> signingAlg,
+            Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg,
             Map<String, Object> additionalProperties) {
         this.keyUse = keyUse;
         this.signingAlg = signingAlg;
+        this.encryptionAlg = encryptionAlg;
         this.additionalProperties = additionalProperties;
     }
 
@@ -48,6 +52,14 @@ public final class PostConnectionKeysRequestContent {
         return signingAlg;
     }
 
+    /**
+     * @return Selected key-management algorithm for the encryption key. Only applicable when key_use is &quot;encryption&quot;.
+     */
+    @JsonProperty("encryption_alg")
+    public Optional<ConnectionIdTokenEncryptedResponseAlgEnum> getEncryptionAlg() {
+        return encryptionAlg;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -60,12 +72,14 @@ public final class PostConnectionKeysRequestContent {
     }
 
     private boolean equalTo(PostConnectionKeysRequestContent other) {
-        return keyUse.equals(other.keyUse) && signingAlg.equals(other.signingAlg);
+        return keyUse.equals(other.keyUse)
+                && signingAlg.equals(other.signingAlg)
+                && encryptionAlg.equals(other.encryptionAlg);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.keyUse, this.signingAlg);
+        return Objects.hash(this.keyUse, this.signingAlg, this.encryptionAlg);
     }
 
     @java.lang.Override
@@ -83,6 +97,8 @@ public final class PostConnectionKeysRequestContent {
 
         private Optional<PostConnectionKeysAlgEnum> signingAlg = Optional.empty();
 
+        private Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -91,6 +107,7 @@ public final class PostConnectionKeysRequestContent {
         public Builder from(PostConnectionKeysRequestContent other) {
             keyUse(other.getKeyUse());
             signingAlg(other.getSigningAlg());
+            encryptionAlg(other.getEncryptionAlg());
             return this;
         }
 
@@ -119,8 +136,22 @@ public final class PostConnectionKeysRequestContent {
             return this;
         }
 
+        /**
+         * <p>Selected key-management algorithm for the encryption key. Only applicable when key_use is &quot;encryption&quot;.</p>
+         */
+        @JsonSetter(value = "encryption_alg", nulls = Nulls.SKIP)
+        public Builder encryptionAlg(Optional<ConnectionIdTokenEncryptedResponseAlgEnum> encryptionAlg) {
+            this.encryptionAlg = encryptionAlg;
+            return this;
+        }
+
+        public Builder encryptionAlg(ConnectionIdTokenEncryptedResponseAlgEnum encryptionAlg) {
+            this.encryptionAlg = Optional.ofNullable(encryptionAlg);
+            return this;
+        }
+
         public PostConnectionKeysRequestContent build() {
-            return new PostConnectionKeysRequestContent(keyUse, signingAlg, additionalProperties);
+            return new PostConnectionKeysRequestContent(keyUse, signingAlg, encryptionAlg, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {
