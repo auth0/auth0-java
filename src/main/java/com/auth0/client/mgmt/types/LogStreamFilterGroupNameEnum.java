@@ -28,6 +28,9 @@ public final class LogStreamFilterGroupNameEnum {
     public static final LogStreamFilterGroupNameEnum AGENT_GATEWAY_OPERATION_FAIL =
             new LogStreamFilterGroupNameEnum(Value.AGENT_GATEWAY_OPERATION_FAIL, "agent_gateway.operation.fail");
 
+    public static final LogStreamFilterGroupNameEnum EXPERIMENT_NOTIFICATION =
+            new LogStreamFilterGroupNameEnum(Value.EXPERIMENT_NOTIFICATION, "experiment.notification");
+
     public static final LogStreamFilterGroupNameEnum AUTH_LOGOUT_FAIL =
             new LogStreamFilterGroupNameEnum(Value.AUTH_LOGOUT_FAIL, "auth.logout.fail");
 
@@ -123,6 +126,8 @@ public final class LogStreamFilterGroupNameEnum {
                 return visitor.visitAuthSilentAuthFail();
             case AGENT_GATEWAY_OPERATION_FAIL:
                 return visitor.visitAgentGatewayOperationFail();
+            case EXPERIMENT_NOTIFICATION:
+                return visitor.visitExperimentNotification();
             case AUTH_LOGOUT_FAIL:
                 return visitor.visitAuthLogoutFail();
             case AGENT_GATEWAY_OPERATION_SUCCESS:
@@ -178,6 +183,8 @@ public final class LogStreamFilterGroupNameEnum {
                 return AUTH_SILENT_AUTH_FAIL;
             case "agent_gateway.operation.fail":
                 return AGENT_GATEWAY_OPERATION_FAIL;
+            case "experiment.notification":
+                return EXPERIMENT_NOTIFICATION;
             case "auth.logout.fail":
                 return AUTH_LOGOUT_FAIL;
             case "agent_gateway.operation.success":
@@ -260,6 +267,8 @@ public final class LogStreamFilterGroupNameEnum {
 
         AGENT_GATEWAY_OPERATION_SUCCESS,
 
+        EXPERIMENT_NOTIFICATION,
+
         OTHER,
 
         UNKNOWN
@@ -309,6 +318,8 @@ public final class LogStreamFilterGroupNameEnum {
         T visitAgentGatewayOperationFail();
 
         T visitAgentGatewayOperationSuccess();
+
+        T visitExperimentNotification();
 
         T visitOther();
 

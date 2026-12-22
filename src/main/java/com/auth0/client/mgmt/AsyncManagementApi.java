@@ -12,7 +12,6 @@ import com.auth0.client.mgmt.experimentation.AsyncExperimentationClient;
 import com.auth0.client.mgmt.keys.AsyncKeysClient;
 import com.auth0.client.mgmt.riskassessments.AsyncRiskAssessmentsClient;
 import com.auth0.client.mgmt.tenants.AsyncTenantsClient;
-import com.auth0.client.mgmt.verifiablecredentials.AsyncVerifiableCredentialsClient;
 import java.util.function.Supplier;
 
 public class AsyncManagementApi {
@@ -120,8 +119,6 @@ public class AsyncManagementApi {
 
     protected final Supplier<AsyncTenantsClient> tenantsClient;
 
-    protected final Supplier<AsyncVerifiableCredentialsClient> verifiableCredentialsClient;
-
     public AsyncManagementApi(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.actionsClient = Suppliers.memoize(() -> new AsyncActionsClient(clientOptions));
@@ -176,7 +173,6 @@ public class AsyncManagementApi {
         this.keysClient = Suppliers.memoize(() -> new AsyncKeysClient(clientOptions));
         this.riskAssessmentsClient = Suppliers.memoize(() -> new AsyncRiskAssessmentsClient(clientOptions));
         this.tenantsClient = Suppliers.memoize(() -> new AsyncTenantsClient(clientOptions));
-        this.verifiableCredentialsClient = Suppliers.memoize(() -> new AsyncVerifiableCredentialsClient(clientOptions));
     }
 
     public AsyncActionsClient actions() {
@@ -381,10 +377,6 @@ public class AsyncManagementApi {
 
     public AsyncTenantsClient tenants() {
         return this.tenantsClient.get();
-    }
-
-    public AsyncVerifiableCredentialsClient verifiableCredentials() {
-        return this.verifiableCredentialsClient.get();
     }
 
     public static AsyncManagementApiBuilder builder() {

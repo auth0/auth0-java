@@ -31,6 +31,8 @@ public final class EventStreamCloudEventContext {
 
     private final Optional<EventStreamCloudEventContextTransaction> transaction;
 
+    private final Optional<EventStreamCloudEventContextOrigin> origin;
+
     private final Map<String, Object> additionalProperties;
 
     private EventStreamCloudEventContext(
@@ -39,12 +41,14 @@ public final class EventStreamCloudEventContext {
             Optional<EventStreamCloudEventContextRequest> request,
             EventStreamCloudEventContextTenant tenant,
             Optional<EventStreamCloudEventContextTransaction> transaction,
+            Optional<EventStreamCloudEventContextOrigin> origin,
             Map<String, Object> additionalProperties) {
         this.client = client;
         this.connection = connection;
         this.request = request;
         this.tenant = tenant;
         this.transaction = transaction;
+        this.origin = origin;
         this.additionalProperties = additionalProperties;
     }
 
@@ -73,6 +77,11 @@ public final class EventStreamCloudEventContext {
         return transaction;
     }
 
+    @JsonProperty("origin")
+    public Optional<EventStreamCloudEventContextOrigin> getOrigin() {
+        return origin;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -89,12 +98,13 @@ public final class EventStreamCloudEventContext {
                 && connection.equals(other.connection)
                 && request.equals(other.request)
                 && tenant.equals(other.tenant)
-                && transaction.equals(other.transaction);
+                && transaction.equals(other.transaction)
+                && origin.equals(other.origin);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.client, this.connection, this.request, this.tenant, this.transaction);
+        return Objects.hash(this.client, this.connection, this.request, this.tenant, this.transaction, this.origin);
     }
 
     @java.lang.Override
@@ -134,11 +144,17 @@ public final class EventStreamCloudEventContext {
         _FinalStage transaction(Optional<EventStreamCloudEventContextTransaction> transaction);
 
         _FinalStage transaction(EventStreamCloudEventContextTransaction transaction);
+
+        _FinalStage origin(Optional<EventStreamCloudEventContextOrigin> origin);
+
+        _FinalStage origin(EventStreamCloudEventContextOrigin origin);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements TenantStage, _FinalStage {
         private EventStreamCloudEventContextTenant tenant;
+
+        private Optional<EventStreamCloudEventContextOrigin> origin = Optional.empty();
 
         private Optional<EventStreamCloudEventContextTransaction> transaction = Optional.empty();
 
@@ -160,6 +176,7 @@ public final class EventStreamCloudEventContext {
             request(other.getRequest());
             tenant(other.getTenant());
             transaction(other.getTransaction());
+            origin(other.getOrigin());
             return this;
         }
 
@@ -167,6 +184,19 @@ public final class EventStreamCloudEventContext {
         @JsonSetter("tenant")
         public _FinalStage tenant(@NotNull EventStreamCloudEventContextTenant tenant) {
             this.tenant = Objects.requireNonNull(tenant, "tenant must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage origin(EventStreamCloudEventContextOrigin origin) {
+            this.origin = Optional.ofNullable(origin);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "origin", nulls = Nulls.SKIP)
+        public _FinalStage origin(Optional<EventStreamCloudEventContextOrigin> origin) {
+            this.origin = origin;
             return this;
         }
 
@@ -225,7 +255,7 @@ public final class EventStreamCloudEventContext {
         @java.lang.Override
         public EventStreamCloudEventContext build() {
             return new EventStreamCloudEventContext(
-                    client, connection, request, tenant, transaction, additionalProperties);
+                    client, connection, request, tenant, transaction, origin, additionalProperties);
         }
 
         @java.lang.Override

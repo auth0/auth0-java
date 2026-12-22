@@ -93,6 +93,22 @@ public final class UpdateConnectionOptions {
 
     private final Optional<ConnectionDpopSigningAlgEnum> dpopSigningAlg;
 
+    private final Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg;
+
+    private final Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs;
+
+    private final Optional<Boolean> requireIdTokenEncryptedResponse;
+
+    private final Optional<Boolean> requireUserinfoEncryptedResponse;
+
+    private final Optional<Boolean> requireUserinfoSignedResponse;
+
+    private final Optional<ConnectionUserinfoEncryptedResponseAlgEnum> userinfoEncryptedResponseAlg;
+
+    private final Optional<List<ConnectionUserinfoEncryptedResponseEncEnum>> userinfoEncryptedResponseEncs;
+
+    private final Optional<List<ConnectionUserinfoSignedResponseAlgEnum>> userinfoSignedResponseAlgs;
+
     private final Optional<Boolean> enablePushedAuthorizationRequests;
 
     private final Optional<String> pushedAuthorizationRequestEndpoint;
@@ -156,6 +172,14 @@ public final class UpdateConnectionOptions {
             Optional<ConnectionAssertionDecryptionSettings> assertionDecryptionSettings,
             OptionalNullable<List<ConnectionIdTokenSignedResponseAlgEnum>> idTokenSignedResponseAlgs,
             Optional<ConnectionDpopSigningAlgEnum> dpopSigningAlg,
+            Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg,
+            Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs,
+            Optional<Boolean> requireIdTokenEncryptedResponse,
+            Optional<Boolean> requireUserinfoEncryptedResponse,
+            Optional<Boolean> requireUserinfoSignedResponse,
+            Optional<ConnectionUserinfoEncryptedResponseAlgEnum> userinfoEncryptedResponseAlg,
+            Optional<List<ConnectionUserinfoEncryptedResponseEncEnum>> userinfoEncryptedResponseEncs,
+            Optional<List<ConnectionUserinfoSignedResponseAlgEnum>> userinfoSignedResponseAlgs,
             Optional<Boolean> enablePushedAuthorizationRequests,
             Optional<String> pushedAuthorizationRequestEndpoint,
             OptionalNullable<ConnectionTokenEndpointAuthMethodEnum> tokenEndpointAuthMethod,
@@ -204,6 +228,14 @@ public final class UpdateConnectionOptions {
         this.assertionDecryptionSettings = assertionDecryptionSettings;
         this.idTokenSignedResponseAlgs = idTokenSignedResponseAlgs;
         this.dpopSigningAlg = dpopSigningAlg;
+        this.idTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg;
+        this.idTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs;
+        this.requireIdTokenEncryptedResponse = requireIdTokenEncryptedResponse;
+        this.requireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse;
+        this.requireUserinfoSignedResponse = requireUserinfoSignedResponse;
+        this.userinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg;
+        this.userinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs;
+        this.userinfoSignedResponseAlgs = userinfoSignedResponseAlgs;
         this.enablePushedAuthorizationRequests = enablePushedAuthorizationRequests;
         this.pushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint;
         this.tokenEndpointAuthMethod = tokenEndpointAuthMethod;
@@ -458,6 +490,46 @@ public final class UpdateConnectionOptions {
     @JsonProperty("dpop_signing_alg")
     public Optional<ConnectionDpopSigningAlgEnum> getDpopSigningAlg() {
         return dpopSigningAlg;
+    }
+
+    @JsonProperty("id_token_encrypted_response_alg")
+    public Optional<ConnectionIdTokenEncryptedResponseAlgEnum> getIdTokenEncryptedResponseAlg() {
+        return idTokenEncryptedResponseAlg;
+    }
+
+    @JsonProperty("id_token_encrypted_response_encs")
+    public Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> getIdTokenEncryptedResponseEncs() {
+        return idTokenEncryptedResponseEncs;
+    }
+
+    @JsonProperty("require_id_token_encrypted_response")
+    public Optional<Boolean> getRequireIdTokenEncryptedResponse() {
+        return requireIdTokenEncryptedResponse;
+    }
+
+    @JsonProperty("require_userinfo_encrypted_response")
+    public Optional<Boolean> getRequireUserinfoEncryptedResponse() {
+        return requireUserinfoEncryptedResponse;
+    }
+
+    @JsonProperty("require_userinfo_signed_response")
+    public Optional<Boolean> getRequireUserinfoSignedResponse() {
+        return requireUserinfoSignedResponse;
+    }
+
+    @JsonProperty("userinfo_encrypted_response_alg")
+    public Optional<ConnectionUserinfoEncryptedResponseAlgEnum> getUserinfoEncryptedResponseAlg() {
+        return userinfoEncryptedResponseAlg;
+    }
+
+    @JsonProperty("userinfo_encrypted_response_encs")
+    public Optional<List<ConnectionUserinfoEncryptedResponseEncEnum>> getUserinfoEncryptedResponseEncs() {
+        return userinfoEncryptedResponseEncs;
+    }
+
+    @JsonProperty("userinfo_signed_response_algs")
+    public Optional<List<ConnectionUserinfoSignedResponseAlgEnum>> getUserinfoSignedResponseAlgs() {
+        return userinfoSignedResponseAlgs;
     }
 
     @JsonProperty("enable_pushed_authorization_requests")
@@ -716,6 +788,14 @@ public final class UpdateConnectionOptions {
                 && assertionDecryptionSettings.equals(other.assertionDecryptionSettings)
                 && idTokenSignedResponseAlgs.equals(other.idTokenSignedResponseAlgs)
                 && dpopSigningAlg.equals(other.dpopSigningAlg)
+                && idTokenEncryptedResponseAlg.equals(other.idTokenEncryptedResponseAlg)
+                && idTokenEncryptedResponseEncs.equals(other.idTokenEncryptedResponseEncs)
+                && requireIdTokenEncryptedResponse.equals(other.requireIdTokenEncryptedResponse)
+                && requireUserinfoEncryptedResponse.equals(other.requireUserinfoEncryptedResponse)
+                && requireUserinfoSignedResponse.equals(other.requireUserinfoSignedResponse)
+                && userinfoEncryptedResponseAlg.equals(other.userinfoEncryptedResponseAlg)
+                && userinfoEncryptedResponseEncs.equals(other.userinfoEncryptedResponseEncs)
+                && userinfoSignedResponseAlgs.equals(other.userinfoSignedResponseAlgs)
                 && enablePushedAuthorizationRequests.equals(other.enablePushedAuthorizationRequests)
                 && pushedAuthorizationRequestEndpoint.equals(other.pushedAuthorizationRequestEndpoint)
                 && tokenEndpointAuthMethod.equals(other.tokenEndpointAuthMethod)
@@ -768,6 +848,14 @@ public final class UpdateConnectionOptions {
                 this.assertionDecryptionSettings,
                 this.idTokenSignedResponseAlgs,
                 this.dpopSigningAlg,
+                this.idTokenEncryptedResponseAlg,
+                this.idTokenEncryptedResponseEncs,
+                this.requireIdTokenEncryptedResponse,
+                this.requireUserinfoEncryptedResponse,
+                this.requireUserinfoSignedResponse,
+                this.userinfoEncryptedResponseAlg,
+                this.userinfoEncryptedResponseEncs,
+                this.userinfoSignedResponseAlgs,
                 this.enablePushedAuthorizationRequests,
                 this.pushedAuthorizationRequestEndpoint,
                 this.tokenEndpointAuthMethod,
@@ -866,6 +954,24 @@ public final class UpdateConnectionOptions {
 
         private Optional<ConnectionDpopSigningAlgEnum> dpopSigningAlg = Optional.empty();
 
+        private Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg = Optional.empty();
+
+        private Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs =
+                Optional.empty();
+
+        private Optional<Boolean> requireIdTokenEncryptedResponse = Optional.empty();
+
+        private Optional<Boolean> requireUserinfoEncryptedResponse = Optional.empty();
+
+        private Optional<Boolean> requireUserinfoSignedResponse = Optional.empty();
+
+        private Optional<ConnectionUserinfoEncryptedResponseAlgEnum> userinfoEncryptedResponseAlg = Optional.empty();
+
+        private Optional<List<ConnectionUserinfoEncryptedResponseEncEnum>> userinfoEncryptedResponseEncs =
+                Optional.empty();
+
+        private Optional<List<ConnectionUserinfoSignedResponseAlgEnum>> userinfoSignedResponseAlgs = Optional.empty();
+
         private Optional<Boolean> enablePushedAuthorizationRequests = Optional.empty();
 
         private Optional<String> pushedAuthorizationRequestEndpoint = Optional.empty();
@@ -934,6 +1040,14 @@ public final class UpdateConnectionOptions {
             assertionDecryptionSettings(other.getAssertionDecryptionSettings());
             idTokenSignedResponseAlgs(other.getIdTokenSignedResponseAlgs());
             dpopSigningAlg(other.getDpopSigningAlg());
+            idTokenEncryptedResponseAlg(other.getIdTokenEncryptedResponseAlg());
+            idTokenEncryptedResponseEncs(other.getIdTokenEncryptedResponseEncs());
+            requireIdTokenEncryptedResponse(other.getRequireIdTokenEncryptedResponse());
+            requireUserinfoEncryptedResponse(other.getRequireUserinfoEncryptedResponse());
+            requireUserinfoSignedResponse(other.getRequireUserinfoSignedResponse());
+            userinfoEncryptedResponseAlg(other.getUserinfoEncryptedResponseAlg());
+            userinfoEncryptedResponseEncs(other.getUserinfoEncryptedResponseEncs());
+            userinfoSignedResponseAlgs(other.getUserinfoSignedResponseAlgs());
             enablePushedAuthorizationRequests(other.getEnablePushedAuthorizationRequests());
             pushedAuthorizationRequestEndpoint(other.getPushedAuthorizationRequestEndpoint());
             tokenEndpointAuthMethod(other.getTokenEndpointAuthMethod());
@@ -1631,6 +1745,104 @@ public final class UpdateConnectionOptions {
             return this;
         }
 
+        @JsonSetter(value = "id_token_encrypted_response_alg", nulls = Nulls.SKIP)
+        public Builder idTokenEncryptedResponseAlg(
+                Optional<ConnectionIdTokenEncryptedResponseAlgEnum> idTokenEncryptedResponseAlg) {
+            this.idTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg;
+            return this;
+        }
+
+        public Builder idTokenEncryptedResponseAlg(
+                ConnectionIdTokenEncryptedResponseAlgEnum idTokenEncryptedResponseAlg) {
+            this.idTokenEncryptedResponseAlg = Optional.ofNullable(idTokenEncryptedResponseAlg);
+            return this;
+        }
+
+        @JsonSetter(value = "id_token_encrypted_response_encs", nulls = Nulls.SKIP)
+        public Builder idTokenEncryptedResponseEncs(
+                Optional<List<ConnectionIdTokenEncryptedResponseEncEnum>> idTokenEncryptedResponseEncs) {
+            this.idTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs;
+            return this;
+        }
+
+        public Builder idTokenEncryptedResponseEncs(
+                List<ConnectionIdTokenEncryptedResponseEncEnum> idTokenEncryptedResponseEncs) {
+            this.idTokenEncryptedResponseEncs = Optional.ofNullable(idTokenEncryptedResponseEncs);
+            return this;
+        }
+
+        @JsonSetter(value = "require_id_token_encrypted_response", nulls = Nulls.SKIP)
+        public Builder requireIdTokenEncryptedResponse(Optional<Boolean> requireIdTokenEncryptedResponse) {
+            this.requireIdTokenEncryptedResponse = requireIdTokenEncryptedResponse;
+            return this;
+        }
+
+        public Builder requireIdTokenEncryptedResponse(Boolean requireIdTokenEncryptedResponse) {
+            this.requireIdTokenEncryptedResponse = Optional.ofNullable(requireIdTokenEncryptedResponse);
+            return this;
+        }
+
+        @JsonSetter(value = "require_userinfo_encrypted_response", nulls = Nulls.SKIP)
+        public Builder requireUserinfoEncryptedResponse(Optional<Boolean> requireUserinfoEncryptedResponse) {
+            this.requireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse;
+            return this;
+        }
+
+        public Builder requireUserinfoEncryptedResponse(Boolean requireUserinfoEncryptedResponse) {
+            this.requireUserinfoEncryptedResponse = Optional.ofNullable(requireUserinfoEncryptedResponse);
+            return this;
+        }
+
+        @JsonSetter(value = "require_userinfo_signed_response", nulls = Nulls.SKIP)
+        public Builder requireUserinfoSignedResponse(Optional<Boolean> requireUserinfoSignedResponse) {
+            this.requireUserinfoSignedResponse = requireUserinfoSignedResponse;
+            return this;
+        }
+
+        public Builder requireUserinfoSignedResponse(Boolean requireUserinfoSignedResponse) {
+            this.requireUserinfoSignedResponse = Optional.ofNullable(requireUserinfoSignedResponse);
+            return this;
+        }
+
+        @JsonSetter(value = "userinfo_encrypted_response_alg", nulls = Nulls.SKIP)
+        public Builder userinfoEncryptedResponseAlg(
+                Optional<ConnectionUserinfoEncryptedResponseAlgEnum> userinfoEncryptedResponseAlg) {
+            this.userinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg;
+            return this;
+        }
+
+        public Builder userinfoEncryptedResponseAlg(
+                ConnectionUserinfoEncryptedResponseAlgEnum userinfoEncryptedResponseAlg) {
+            this.userinfoEncryptedResponseAlg = Optional.ofNullable(userinfoEncryptedResponseAlg);
+            return this;
+        }
+
+        @JsonSetter(value = "userinfo_encrypted_response_encs", nulls = Nulls.SKIP)
+        public Builder userinfoEncryptedResponseEncs(
+                Optional<List<ConnectionUserinfoEncryptedResponseEncEnum>> userinfoEncryptedResponseEncs) {
+            this.userinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs;
+            return this;
+        }
+
+        public Builder userinfoEncryptedResponseEncs(
+                List<ConnectionUserinfoEncryptedResponseEncEnum> userinfoEncryptedResponseEncs) {
+            this.userinfoEncryptedResponseEncs = Optional.ofNullable(userinfoEncryptedResponseEncs);
+            return this;
+        }
+
+        @JsonSetter(value = "userinfo_signed_response_algs", nulls = Nulls.SKIP)
+        public Builder userinfoSignedResponseAlgs(
+                Optional<List<ConnectionUserinfoSignedResponseAlgEnum>> userinfoSignedResponseAlgs) {
+            this.userinfoSignedResponseAlgs = userinfoSignedResponseAlgs;
+            return this;
+        }
+
+        public Builder userinfoSignedResponseAlgs(
+                List<ConnectionUserinfoSignedResponseAlgEnum> userinfoSignedResponseAlgs) {
+            this.userinfoSignedResponseAlgs = Optional.ofNullable(userinfoSignedResponseAlgs);
+            return this;
+        }
+
         @JsonSetter(value = "enable_pushed_authorization_requests", nulls = Nulls.SKIP)
         public Builder enablePushedAuthorizationRequests(Optional<Boolean> enablePushedAuthorizationRequests) {
             this.enablePushedAuthorizationRequests = enablePushedAuthorizationRequests;
@@ -1946,6 +2158,14 @@ public final class UpdateConnectionOptions {
                     assertionDecryptionSettings,
                     idTokenSignedResponseAlgs,
                     dpopSigningAlg,
+                    idTokenEncryptedResponseAlg,
+                    idTokenEncryptedResponseEncs,
+                    requireIdTokenEncryptedResponse,
+                    requireUserinfoEncryptedResponse,
+                    requireUserinfoSignedResponse,
+                    userinfoEncryptedResponseAlg,
+                    userinfoEncryptedResponseEncs,
+                    userinfoSignedResponseAlgs,
                     enablePushedAuthorizationRequests,
                     pushedAuthorizationRequestEndpoint,
                     tokenEndpointAuthMethod,

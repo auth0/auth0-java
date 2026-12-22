@@ -48,7 +48,7 @@ public final class CreateScimTokenRequestContent {
     }
 
     /**
-     * @return Lifetime of the token in seconds. Must be greater than 900
+     * @return Lifetime of the token in seconds. Must be greater than or equal to 900.
      */
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("token_lifetime")
@@ -126,7 +126,7 @@ public final class CreateScimTokenRequestContent {
         }
 
         /**
-         * <p>Lifetime of the token in seconds. Must be greater than 900</p>
+         * <p>Lifetime of the token in seconds. Must be greater than or equal to 900.</p>
          */
         @JsonSetter(value = "token_lifetime", nulls = Nulls.SKIP)
         public Builder tokenLifetime(@Nullable OptionalNullable<Integer> tokenLifetime) {

@@ -10566,6 +10566,60 @@ client.organizationTemplates().get("id");
 </dl>
 </details>
 
+<details><summary><code>client.organizationTemplates.delete(id)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.organizationTemplates().delete("id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.organizationTemplates.update(id, request) -> OrganizationTemplate</code></summary>
 <dl>
 <dd>
@@ -23681,7 +23735,7 @@ client.connections().scimConfiguration().tokens().create(
 <dl>
 <dd>
 
-**tokenLifetime:** `Optional<Integer>` — Lifetime of the token in seconds. Must be greater than 900
+**tokenLifetime:** `Optional<Integer>` — Lifetime of the token in seconds. Must be greater than or equal to 900.
     
 </dd>
 </dl>
@@ -39041,407 +39095,6 @@ client.users().effectiveRoles().sources().groups().list(
 <dd>
 
 **take:** `Optional<Integer>` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## VerifiableCredentials Verification Templates
-<details><summary><code>client.verifiableCredentials.verification.templates.list() -> SyncPagingIterable&amp;lt;VerifiableCredentialTemplateResponse&amp;gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List verifiable credential templates.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.verifiableCredentials().verification().templates().list(
-    ListVerifiableCredentialTemplatesRequestParameters
-        .builder()
-        .from("from")
-        .take(1)
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**from:** `Optional<String>` — Optional Id from which to start selection.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**take:** `Optional<Integer>` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.verifiableCredentials.verification.templates.create(request) -> CreateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.verifiableCredentials().verification().templates().create(
-    CreateVerifiableCredentialTemplateRequestContent
-        .builder()
-        .name("name")
-        .type("type")
-        .dialect("dialect")
-        .presentation(
-            MdlPresentationRequest
-                .builder()
-                .orgIso1801351MDl(
-                    MdlPresentationRequestProperties
-                        .builder()
-                        .orgIso1801351(
-                            MdlPresentationProperties
-                                .builder()
-                                .build()
-                        )
-                        .build()
-                )
-                .build()
-        )
-        .wellKnownTrustedIssuers("well_known_trusted_issuers")
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**type:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dialect:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**presentation:** `MdlPresentationRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customCertificateAuthority:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**wellKnownTrustedIssuers:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.verifiableCredentials.verification.templates.get(id) -> GetVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.verifiableCredentials().verification().templates().get("id");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.verifiableCredentials.verification.templates.delete(id)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.verifiableCredentials().verification().templates().delete("id");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.verifiableCredentials.verification.templates.update(id, request) -> UpdateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.verifiableCredentials().verification().templates().update(
-    "id",
-    UpdateVerifiableCredentialTemplateRequestContent
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**type:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dialect:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**presentation:** `Optional<MdlPresentationRequest>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**wellKnownTrustedIssuers:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**version:** `Optional<Double>` 
     
 </dd>
 </dl>
